@@ -69,11 +69,11 @@ document.body.style.fontSize=([16,18,20][P.size]||16)+'px';
 const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',['#F4F1EA','#E8F1F8','#FFF1EE'][P.look]);
 const snow=$('snowfall');if(snow){const enabled=P.look===1&&P.snow&&P.motion;snow.hidden=!enabled;if(enabled&&!snow.children?.length){snow.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--d:${3+i%5}px;--t:${8+i%8}s;--delay:-${(i*7)%17}s;--drift:${(i%2?1:-1)*(12+i%5*7)}px"></i>`).join('')}}
 }
-// Keep the first eight cards in the same order, including within a topic filter.
+// Keep the first six cards in the same order, including within a topic filter.
 function homeTopics(){
  const entries=cats.map((cat,i)=>({cat,i})).filter(({cat})=>!group||section(cat)===group);
  const render=({cat,i})=>{const a=W.filter(w=>w.cat===cat);return tile('cat:'+i,i,cat,a.filter(w=>w.ok||w.bad).length+' / '+a.length+' geübt')};
- const visible=entries.slice(0,8),extra=entries.slice(8);
+ const visible=entries.slice(0,6),extra=entries.slice(6);
  return '<div class="grid topic-grid">'+visible.map(render).join('')+'</div>'+
  (extra.length?`<details class="sneaky-topics"><summary class="sneaky-card">
  <span class="sneaky-peek" aria-hidden="true"><img src="/mascot-rebel-transparent.png" width="56" height="56" alt="" decoding="async"></span>
