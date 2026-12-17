@@ -1,0 +1,5 @@
+const C='wordcraft-springs-01',core=['/','/index.html','/engine.js','/springs.js','/springs.css','/apple-touch-icon.png','/manifest.webmanifest','/classic.html','/offline-ui-425.js','/theme-tests-434.js','/sentence-practice-425.js','/pdf-import.mjs','/pdf-pairs.mjs','/wordcraft-home-sharp-192.png','/wordcraft-home-sharp-180.png','/scene.svg','/still.svg'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(core)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('message',e=>{if(e.data?.type==='RUDI_OFFLINE_STATUS')e.ports[0]?.postMessage({ready:true,version:'4.36',revision:'4.65.4'})});
+self.addEventListener('fetch',e=>{let u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!core.includes(u.pathname))return;e.respondWith(fetch(e.request).catch(()=>caches.open(C).then(c=>c.match(u.pathname))))})

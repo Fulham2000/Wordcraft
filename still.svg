@@ -1,0 +1,14 @@
+<svg viewBox="0 0 360 232" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="tree"><path d="M-5 0Q4-63 1-112H4Q3-65 3 0Z"/><g class="fan" transform="translate(2 -110)"><path d="M0 0Q-16-37-41-22Q-27-25-15-10L-17-16-10-9ZM0 0Q-28-19-47 8L-26 0-28 3-14-2-16 1ZM0 0Q-22-2-27 31L-18 17-17 20-10 9-11 13ZM0 0Q-4-37 18-40L9-27 13-29 6-17 9-19ZM0 0Q19-36 45-18L29-19 31-16 19-16 23-13ZM0 0Q30-19 48 11L32 3 32 6 20 1 23 5ZM0 0Q26 0 22 33L14 17 13 21 5 8 5 12ZM0 0Q-17 14-1 35L1 20 4 22Z"/></g></g><pattern id="brick" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f3bd81"/><circle cx="4" cy="4" r="3" fill="#ad5735"/><path d="M0 4H8" stroke="#f3bd81"/></pattern></defs>
+<path fill="#f2d6af" d="M0 0H360V232H0Z"/><circle class="sun" cx="258" cy="74" r="47" fill="#f35328"/>
+<path fill="#d78a64" d="M0 147L98 126 144 128 201 95 219 101 246 86 289 111 350 70 360 73V174H0Z"/><path fill="#b35437" d="M117 154L206 113 228 121 254 109 268 115 308 94 360 120V167Z"/>
+<g fill="#183c39"><use href="#tree" transform="translate(214 155) scale(.69)"/><use href="#tree" transform="translate(329 163) scale(1.13)"/></g>
+<path fill="#fdf1cf" d="M0 157H360V199H0Z"/><path fill="#ef9a64" d="M112 144L245 125 360 143V174H112Z"/><path fill="#183535" d="M139 135H300V174H139Z"/>
+<path fill="#82bdb4" d="M144 140H181V174H144ZM184 140H212V174H184ZM249 139H270V174H249ZM273 139H293V174H273Z"/>
+<path fill="#fff3cd" d="M107 123L224 133 345 106 345 114 224 141 107 130Z"/><path fill="#202c27" d="M107 130L224 140 345 113V117L224 144 107 133Z"/>
+<path fill="#fb5829" d="M219 144H242V174H219Z"/><circle cx="237" cy="159" r="1.5" fill="#fff4d7"/><path fill="url(#brick)" d="M297 128H360V174H297Z"/>
+<path fill="#f7eed4" d="M0 151H135V180H0Z"/><path fill="#12635e" d="M0 150H95V180H0Z"/>
+<path fill="#fff9e2" d="M0 174H360V232H0Z"/><path fill="#44bab9" d="M57 183H360V232H156Z"/><path fill="#168a8b" d="M57 183H360V187H66L156 232Z"/>
+<path class="ripple" stroke="#fff4d9" stroke-width="1.5" d="M144 198h21m18 0h8m79 9h43m-128 8h34m78-23h24m-82 31h17"/>
+<g fill="#172f2b"><use href="#tree" transform="translate(29 198) scale(.53)"/><path d="M0 232V190L22 211 15 177 37 209 48 185 50 215 86 202 70 222 122 232Z"/></g>
+<g stroke="#172f2b" stroke-width="2" fill="none"><path d="M116 185L122 172H156L162 158M120 173L150 185"/><path stroke="#f25329" stroke-width="5" d="M117 171H154L163 157"/></g></svg>
