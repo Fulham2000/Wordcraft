@@ -6,7 +6,7 @@ const SEEN='wordcraft-presentations-v1';let seen=read(SEEN,{});if(!seen||typeof 
 let fav=read(F,[]),page='home',pane=0,group=0,g,tick,delay,msg,ctx,offset=0
 const icons={
  home:'M3 10L12 3 21 10V21H15V14H9V21H3Z',heart:'M12 21C9 18 2 14 2 8A5 5 0 0 1 12 7A5 5 0 0 1 22 8Q22 13 12 21Z',cup:'M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V20M7 21H17',chart:'M4 20V12M12 20V4M20 20V8',gear:'M3 7H8M12 7H21M3 17H13M17 17H21M12 7A2 2 0 1 1 8 7A2 2 0 1 1 12 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17',play:'M6 3L21 12 6 21Z',back:'M20 12H4M11 5L4 12 11 19',arrow:'M4 12H20M13 5L20 12 13 19',sound:'M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 4Q26 12 19 20'}
-const icon=(k,on=false)=>`<svg class="icon" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
+const icon=(k,on=false)=>`<svg class="icon" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
 const nav=[['home','Home'],['heart','Heartbeat'],['cup','Loot'],['chart','Charts'],['gear','Optionen']]
 const games={
  daily:['Daily Five','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
@@ -30,19 +30,19 @@ const cats=[...new Set(W.map(w=>w.cat))],groups=['Alle','Alltag','Reisen','Beruf
 const section=c=>/Flug|Bahn|Reis|Transport/.test(c)?2:/Business|Beruf|News|Zeitung|Nachrichten|Politics/.test(c)?3:/Film|Redewendung/.test(c)?4:1
 const key=w=>w.en.trim().toLowerCase()+'|'+w.de.trim().toLowerCase(),liked=w=>fav.some(f=>key(f)===key(w))
 const hits=()=>H.filter(a=>a.ok).length,day=()=>H.filter(a=>a.date===today()&&a.ok).length
-const bar=(n,max)=>`<div class="track"><i style="width:${Math.min(100,n*100/Math.max(1,max))}%"></i></div>`
+const bar=(n,max)=>`<div class="track" role="progressbar" aria-valuenow="${Math.min(n,max)}" aria-valuemin="0" aria-valuemax="${Math.max(1,max)}"><i style="width:${Math.min(100,n*100/Math.max(1,max))}%"></i></div>`
 const btn=(a,t,c='chip')=>`<button class="${c}" data-a="${a}">${t}</button>`
 const line=(a,t,s='',end=icon('arrow'))=>btn(a,`<span><strong>${E(t)}</strong><small>${E(s)}</small></span>${end}`,'line')
 const tile=(a,k,t,s)=>btn(a,`${typeof k==='string'?icon(k):`<i class="shape s${k%5}"></i>`}<span><b>${E(t)}</b><small>${E(s)}</small></span>`,'block')
-const tabs=(list,a,n)=>`<div class="tabs">${list.map((x,i)=>btn(a+':'+i,x,i===n?'on':'')).join('')}</div>`
-const title=t=>`<div class="row"><h1>${t}</h1>${btn('home','Home')}</div>`
+const tabs=(list,a,n)=>`<div class="tabs">${list.map((x,i)=>`<button data-a="${a}:${i}" class="${i===n?'on':''}" aria-pressed="${i===n}">${E(x)}</button>`).join('')}</div>`
+const title=t=>`<div class="row page-title"><h1>${t}</h1>${btn('home','Home')}</div>`
 const note=t=>`<p class="note">${E(t)}</p>`
 function toast(t){clearTimeout(msg);$('toast').textContent=t;msg=setTimeout(()=>$('toast').textContent='',2900)}
 function persist(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(F,JSON.stringify(fav));localStorage.setItem(SEEN,JSON.stringify(seen));save();if(!storageOK)throw Error()}catch{toast('Speicher voll. Bitte Lernstand sichern.')}}
 function style(){document.body.dataset.look=P.look;document.body.classList.toggle('still',!P.motion);document.body.style.fontSize=[16,18,20][P.size]+'px'}
 function home(){
-return `<section class="row" style="background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;flex-wrap:wrap;gap:8px"><div style="flex:1;min-width:105px"><h1 style="font-size:1.13em">${g?'Weiter?':'Quick Spin'}</h1><small style="font-size:.75em">${g?g.n+' von '+g.ids.length+' Karten':+P.len+' Karten · dein Mix'}</small></div>${btn(g?'resume':'start:mix',g?'Fortsetzen':'Starten','chip on')}</section>
-<button class="strip full" data-a="cup">Tagesziel ${bar(day(),data.goal)}${day()} / ${+data.goal}</button>
+return `<section class="quick-spin"><div class="quick-spin-copy"><h1>${g?'Weiter?':'Quick Spin'}</h1><small>${g?g.n+' von '+g.ids.length+' Karten':+P.len+' Karten · dein Mix'}</small></div>${btn(g?'resume':'start:mix',g?'Fortsetzen':'Starten','chip on')}</section>
+<button class="strip full goal-strip" data-a="cup"><span>Tagesziel</span>${bar(day(),data.goal)}<strong>${day()} / ${+data.goal}</strong></button>
 <div class="grid power">${tile('games','play','Playground','Mini-Games')}${tile('charts','cup','Charts','Statistik & Rekorde')}</div>
 ${line('start:daily','Daily Five','5 Karten · Fehler, Wiederholung, Neues','<i class="shape s1"></i>')}
 <div class="row"><h2>Deine Themen</h2>${btn('words','Alle '+W.length)}</div>
@@ -69,9 +69,9 @@ toggle('voice','Englisch vorlesen')+toggle('sound','Antworttöne')+toggle('hapti
 function charts(){return title('Charts')+window.wordcraftCharts(P,seen)}
 function show(p,stay=false){
 clearTimeout(delay);clearInterval(tick);window.speechSynthesis?.cancel();page=p;style()
-R.className='';D.hidden=false
-D.innerHTML=nav.map(([a,t])=>btn(a,icon(a)+t,(p===a||a==='chart'&&p==='charts')?'on':'')).join('')
-R.innerHTML=`<header>${btn('home','<img class="mark" src="/mascot-180.png" width="46" height="46" alt="">Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,heart,cup:loot,chart:brain,gear:options,charts,games:()=>title('Playground')+Object.entries(games).map(([m,[t,s]],i)=>line('start:'+m,t,s,`<i class="shape s${i}"></i>`)).join(''),words:()=>title('Wortschatz')+`<div class="row" style="margin:15px 0"><input placeholder="Englisch oder Deutsch" class="full" id="find">${btn('add','+ Neu')}</div><div id="results"></div>`,add:()=>title('Neue Karte')+`<form id="newWord" class="panel"><input class="full" required placeholder="Englisch" name="en"><input class="full" required placeholder="Deutsch" name="de"><input class="full" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
+R.className='page-'+p;D.hidden=false
+D.innerHTML=nav.map(([a,t])=>{const active=p===a||a==='chart'&&p==='charts';return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(a)}<span>${E(t)}</span></button>`}).join('')
+R.innerHTML=`<header>${btn('home','<img class="mark" src="/mascot-180.png" srcset="/mascot-180.png 180w, /mascot-192.png 192w, /mascot-512.png 512w" sizes="46px" width="46" height="46" alt="">Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,heart,cup:loot,chart:brain,gear:options,charts,games:()=>title('Playground')+Object.entries(games).map(([m,[t,s]],i)=>line('start:'+m,t,s,`<i class="shape s${i%5}"></i>`)).join(''),words:()=>title('Wortschatz')+`<div class="row" style="margin:15px 0"><input placeholder="Englisch oder Deutsch" class="full" id="find" type="search" aria-label="Wortschatz durchsuchen">${btn('add','+ Neu')}</div><div id="results"></div>`,add:()=>title('Neue Karte')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
 if(p==='words')listWords()
 if(p==='home'||p==='gear')R.querySelectorAll('.tabs .on').forEach(el=>{el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-50)})
 if(!stay)window.scrollTo(0,0)
@@ -131,7 +131,7 @@ R.innerHTML=`<header>${btn('back',icon('back'),'')}<b>${E(g.name)}</b><strong id
 <section class="question"><div class="row"><div class="kicker">${label}</div>${k==='talk'?'':btn('heartQ',icon('heart',liked(w)),'round')}</div>
 <h1 class="${prompt.length>29?'long':''}">${done?E(w.en):k==='listen'&&!text?btn('speak',icon('sound')+' Anhören') :E(prompt)}</h1>
 <div class="row"><small>${E(w.cat)}</small>${k==='listen'&&!text&&!done?btn('text','Als Text'):done||!['spell','gap','flip'].includes(k)?btn('speak',icon('sound'),'round'):''}</div></section>`+
-(done?`<div class="panel feedback" role="status"><b><i class="${ok?'win':'miss'}"></i>${ok?'Richtig!':'Lösung'}</b><h2>${E(w.de)}</h2>${w.ex?note(w.ex):''}</div>`+btn('next',g.i===g.ids.length-1||!ok&&g.m==='death'?'Ergebnis':'Weiter '+icon('arrow'),'primary'):k==='recall'?reveal?`<div class="panel">${E(w.de)}</div><div class="grid">${btn('fail','Noch üben','primary')}${btn('pass','Gewusst','primary')}</div>`:btn('reveal','Lösung aufdecken','primary'):k==='spell'?'<form id="spell"><input class="full" name="solution" required placeholder="Ganzes englisches Wort" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="primary">Prüfen</button></form>':options.map((s,i)=>btn('pick:'+i,`<i>${'AB'[i]}</i>${E(s)}`,'choice')).join(''))
+(done?`<div class="panel feedback" role="status"><b><i class="${ok?'win':'miss'}"></i>${ok?'Richtig!':'Lösung'}</b><h2>${E(w.de)}</h2>${w.ex?note(w.ex):''}</div>`+btn('next',g.i===g.ids.length-1||!ok&&g.m==='death'?'Ergebnis':'Weiter '+icon('arrow'),'primary'):k==='recall'?reveal?`<div class="panel">${E(w.de)}</div><div class="grid">${btn('fail','Noch üben','primary')}${btn('pass','Gewusst','primary')}</div>`:btn('reveal','Lösung aufdecken','primary'):k==='spell'?'<form id="spell"><input class="full" name="solution" required aria-label="Ganzes englisches Wort" placeholder="Ganzes englisches Wort" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="primary">Prüfen</button></form>':options.map((s,i)=>btn('pick:'+i,`<i>${'AB'[i]}</i>${E(s)}`,'choice')).join(''))
 R.querySelector('header button').ariaLabel='Zurück'
 R.querySelector('[data-a=heartQ]')?.setAttribute('aria-label','Favorit')
 R.querySelector('[data-a=speak]')?.setAttribute('aria-label','Anhören')
