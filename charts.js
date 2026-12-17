@@ -31,7 +31,7 @@ function collect(prefs,seen){
    previous.set(h.id,h.ok);
  }
  comeback=recovered.size;
- const records=arr(prefs.charts).filter(x=>x&&typeof x.name==='string'&&Number.isFinite(x.score)&&Number.isFinite(x.n)&&x.n>0&&x.score>=0&&x.score<=x.n);
+ const records=arr(prefs.charts).filter(x=>x&&typeof x.name==='string'&&Number.isFinite(x.score)&&Number.isFinite(x.n)&&x.n>0&&x.score>=0&&x.score<=x.n).map(x=>x.name==='Heartbeat'?{...x,name:'Heavy'}:x);
  const fromAttempts=(store,predicate,time)=>Object.values(store||{}).filter(a=>a&&predicate(a)&&arr(a.answers).length===20&&arr(a.questions).length===20).map(a=>({
    score:a.answers.reduce((n,x,i)=>n+(a.questions[i]?.options?.[x]?.ok===true?1:0),0),
    n:20,time:time(a),date:(Number.isFinite(a.finished456)&&a.finished456>0)?today(new Date(a.finished456)):(Number.isFinite(a.finished)&&a.finished>0)?today(new Date(a.finished)):(validDate(a.date)?a.date:''),name:''
