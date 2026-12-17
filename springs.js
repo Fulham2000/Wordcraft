@@ -10,16 +10,12 @@ if(![0,1,2].includes(P.size))P.size=0
 if(!Array.isArray(P.charts))P.charts=[]
 const themeNames=['Palm Springs','Denver','Miami'];
 const mascots=[
- {id:'original',name:'Original',src:'/mascot-180.png'},
- {id:'rebel',name:'Rebel',src:'/mascot-rebel.jpeg'},
- {id:'incognito',name:'Incognito',src:'/mascot-incognito.jpeg'},
- {id:'santa',name:'Santa',src:'/mascot-santa.webp'},
- {id:'human-ai',name:'Human & AI',src:'/mascot-human-ai.webp'}
+ {id:'original',name:'Original',src:'/mascot-original-transparent.png'},
+ {id:'rebel',name:'Rebel',src:'/mascot-rebel-transparent.png'}
 ];
 if(!mascots.some(m=>m.id===P.mascot))P.mascot='original';
 function mascotImage(id){
  const m=mascots.find(m=>m.id===id)||mascots[0];
- if(m.id==='original')return '<img class="mark" src="/mascot-180.png" srcset="/mascot-180.png 180w, /mascot-192.png 192w, /mascot-512.png 512w" sizes="46px" width="46" height="46" alt="">';
  return `<span class="mascot-frame mascot-${m.id}"><img src="${m.src}" width="46" height="46" alt="" decoding="async"></span>`;
 }
 const SEEN='wordcraft-presentations-v1';let seen=read(SEEN,{});if(!seen||typeof seen!=='object'||Array.isArray(seen))seen={};
