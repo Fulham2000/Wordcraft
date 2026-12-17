@@ -95,7 +95,11 @@ window.wordcraftCharts=(prefs,seen)=>{
  const sum=rows=>rows.reduce((r,x)=>({ok:r.ok+x.ok,n:r.n+x.n}),{ok:0,n:0});
  const w7=sum(last7.map(x=>x[1])),w30=sum(last30);
  const perfect=arr(data.perfect30Records451).filter(r=>r&&Number.isFinite(r.ms)&&r.ms>=0).sort((a,b)=>a.ms-b.ms);
- const allGames=[...new Set(s.records.map(r=>r.name))];
+ const hourglass=s.records.filter(r=>r.name==='The Hourglass'&&Number.isInteger(r.level)&&r.level>=1&&r.level<=17);
+ const hourlyLevels=[...new Set(hourglass.map(r=>r.level))].sort((a,b)=>b-a);
+ const hourlyRanks=hourlyLevels.map(level=>fold('Stufe '+level+'/17 · '+String(level+6).padStart(2,'0')+':00–'+String(level+7).padStart(2,'0')+':00',rank(hourglass.filter(r=>r.level===level).sort((a,b)=>b.score-a.score||num(a.time)-num(b.time)),r=>[r.score+' / '+r.n+' richtig',date(r.date)+(r.slot?' · '+r.slot:''),duration(r.time*1000)],5))).join('');
+ const mistakes=s.history.filter(h=>h.mistakeMode===true),mistakesRight=mistakes.filter(h=>h.ok).length;
+ const allGames=[...new Set(s.records.map(r=>r.name))].filter(name=>name!=='The Hourglass');
  const oldRanks=allGames.map(name=>'<h3>'+E(name)+'</h3>'+rank(s.records.filter(r=>r.name===name).sort((a,b)=>b.score-a.score||num(a.time)-num(b.time)),speedRow,15)).join('');
  const leaderboard=[
    card('The Fast Lane',rank(s.fast,speedRow)+fold('Harvard Speed Challenge · Top 5',rank(s.academy,speedRow)),'Top 5 · 20 Fragen · Treffer vor Zeit'),
@@ -105,7 +109,8 @@ window.wordcraftCharts=(prefs,seen)=>{
    card('Kryptonite',rank(s.errors,r=>wordRow(r,fmt(r.bad)+' Fehler')),'Top 5 · häufigste Fehler'),
    card('Most Played',rank(s.played,r=>wordRow(r,fmt(r.seen)+'×')),'Top 5 · Einblendungen, ältere Daten mindestens Antworten'),
    card('Mastered Words',rank(s.known,r=>wordRow(r,pct(r.ok,r.n))),'Top 5 · höchste Wiederholungsstufe'),
-   card('Favourite Topics',rank(s.topTopics,([name,r])=>[name,date(r.date),fmt(r.n)+'×']),'Top 5 · meistgeübte Kategorien')
+   card('Favourite Topics',rank(s.topTopics,([name,r])=>[name,date(r.date),fmt(r.n)+'×']),'Top 5 · meistgeübte Kategorien'),
+   card('The Hourglass',(hourlyRanks||msg())+'<button class="chip" data-a="start:hourglass">Jetzt spielen</button>','Top 5 je Stufe · 10 Karten · Treffer vor Zeit')
  ].join('')+fold('Weitere Spielrekorde · Top 15',oldRanks||msg());
  const names=['Ungelernt','Unsicher','Gefestigt','Beherrscht'];
  const memory=retentionSnapshot(s.history,s.words);
@@ -115,7 +120,7 @@ window.wordcraftCharts=(prefs,seen)=>{
    card('Never Asked',metric(fmt(s.status[0]),'Noch nie beantwortete Vokabeln')+progress('Anteil',s.status[0],s.words.length,pct(s.status[0],s.words.length))+'<button class="chip" data-a="start:fresh">Neue Wörter üben</button>'),
    card('Learning Curve',compare([...last7].reverse())+fold('Wochen & Monate','<h3>Wochen</h3>'+compare([...s.weeks].sort((a,b)=>b[0].localeCompare(a[0])),8)+'<h3>Monate</h3>'+compare([...s.months].sort((a,b)=>b[0].localeCompare(a[0])),12)),'Letzte sieben Tage · Trefferquote'),
    card('Topic Performance',s.topTopics.length?[...s.topTopics].sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).map(([label,r])=>progress(label,r.ok,r.n,pct(r.ok,r.n)+' · '+fmt(r.n)+' Antworten')).join(''):msg(),'Schwächste Kategorien zuerst'),
-   card('Second Chance',metric(pct(s.secondOk,s.secondN),'Trefferquote · Fehlertraining')+info('Richtige Wiederholungen','',fmt(s.secondOk)+' / '+fmt(s.secondN))+info('Comeback-Wörter','Nach einem dokumentierten Fehler wieder richtig',fmt(s.comeback)),'Explizit als Fehlertraining erfasste Antworten'),
+   card('Second Chance',metric(pct(s.secondOk,s.secondN),'Trefferquote · Fehlertraining')+info('Richtige Wiederholungen','',fmt(s.secondOk)+' / '+fmt(s.secondN))+info('Comeback-Wörter','Nach einem dokumentierten Fehler wieder richtig',fmt(s.comeback))+fold('Mistake Mode',metric(pct(mistakesRight,mistakes.length),'Trefferquote in gemischten Runden')+info('Richtige Antworten','',fmt(mistakesRight)+' / '+fmt(mistakes.length))),'Explizit als Fehlertraining erfasste Antworten'),
    card('Reaction Time',metric(duration(s.t?s.ms/s.t:NaN),'Ø Antwortzeit')+msg(fmt(s.t)+' gemessene von '+fmt(n)+' Antworten. Einschließlich möglicher Pausen.'))
  ].join('');
  const hours=Array.from({length:24},(_,i)=>num(data.trainingHourTotals?.[i]?.[0]));
@@ -129,6 +134,6 @@ window.wordcraftCharts=(prefs,seen)=>{
    card('Daily Madness',metric(fmt(todayRow.ok)+' / '+fmt(goal),'Heute richtig')+progress('Tagesziel',todayRow.ok,goal,pct(todayRow.ok,goal))+info('Ziel erreicht','Gemessen am aktuellen Tagesziel',fmt(targetDays)+' / '+fmt(activeDays)+' Lerntage')+info('Letzte 7 Tage',fmt(w7.n)+' Antworten',fmt(w7.ok)+' richtig')+info('Letzte 30 Tage',fmt(w30.n)+' Antworten',fmt(w30.ok)+' richtig')+fold('Medaillen', [30,50,100,500].map((threshold,i)=>info(['Bronze','Silber','Platin','Kryptonite'][i],'Tage mit mindestens '+threshold+' richtigen Antworten',fmt([...s.days.values()].filter(r=>r.ok>=threshold).length))).join('')+arr(data.streakMedals?.items).slice().reverse().map(r=>info('Rekordserie '+fmt(r.n),date(r.day),'')).join(''))),
    card('Training Time',metric(duration(s.t?s.ms:NaN),'Summe gemessener Antwortzeiten')+info('Ø je gemessenem Lerntag','',duration(s.t?s.ms/Math.max(1,[...s.days.values()].filter(d=>d.timed).length):NaN))+msg(fmt(s.t)+' zeitlich erfasste Antworten. Nicht die gesamte App-Nutzungszeit.'))
  ].join('');
- return '<div class="chart-overview panel"><div class="chart-metric-grid">'+metric(fmt(n),'Antworten')+metric(pct(s.right,n),'Trefferquote')+metric(fmt(activeDays),'Lerntage')+metric(fmt(s.status[3]),'Beherrscht')+'</div></div>'+group('The Leaderboards','Persönliche Bestleistungen',8,leaderboard)+group('Performance','Dein Lernfortschritt',7,performance)+group('Activity','Dein Lernverhalten',5,activity)+'<p class="note">Reguläre Vokabelantworten und gespeicherte Spielrekorde. Fehlende ältere Messwerte werden nicht geschätzt.</p>';
+ return '<div class="chart-overview panel"><div class="chart-metric-grid">'+metric(fmt(n),'Antworten')+metric(pct(s.right,n),'Trefferquote')+metric(fmt(activeDays),'Lerntage')+metric(fmt(s.status[3]),'Beherrscht')+'</div></div>'+group('The Leaderboards','Persönliche Bestleistungen',9,leaderboard)+group('Performance','Dein Lernfortschritt',7,performance)+group('Activity','Dein Lernverhalten',5,activity)+'<p class="note">Reguläre Vokabelantworten und gespeicherte Spielrekorde. Fehlende ältere Messwerte werden nicht geschätzt.</p>';
 };
 })();

@@ -308,3 +308,5 @@ nav button { font-size: clamp(11px,2.7vw,12px); letter-spacing: -.01em; }
 .mascot-select .mascot-active{color:var(--sea);font-size:.77em;font-weight:650;white-space:nowrap}
 
 .line.mascot-select>.mascot-frame{flex:0 0 46px;max-width:46px}
+
+.quiz header .game-level{font-size:.77em;font-weight:600;line-height:1.25;letter-spacing:0;margin-top:3px}

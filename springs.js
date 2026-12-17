@@ -2,12 +2,13 @@
 const R=$('studio'),D=$('dock'),H=data.history,W=data.words,F='wordcraft-heavy-favorites-v1',K='wordcraft-springs-v1'
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 const stored=read(K,{})
-const P={look:0,len:10,dir:0,motion:true,auto:false,sound:false,voice:false,haptic:true,size:0,snow:false,mascot:'original',charts:[],...stored}
+const P={look:0,len:10,dir:0,motion:true,auto:false,sound:false,voice:false,haptic:true,size:0,snow:false,mascot:'original',mistake:false,charts:[],...stored}
 // The previous Bauhaus and Night themes have been retired. Do not silently select a new theme for old preferences.
 if(stored.themeEdition!==2){P.look=0;P.themeEdition=2}
 if(![0,1,2].includes(P.look))P.look=0
 if(![0,1,2].includes(P.size))P.size=0
 if(!Array.isArray(P.charts))P.charts=[]
+P.mistake=P.mistake===true
 const themeNames=['Palm Springs','Denver','Miami'];
 const mascots=[
  {id:'original',name:'Original',src:'/mascot-original-transparent.png'},
@@ -28,6 +29,7 @@ const icon=(k,on=false)=>`<svg class="icon" viewBox="0 0 24 24" fill="${on?'curr
 const nav=[['home','Home'],['words','Wörter'],['cup','Loot'],['chart','Charts'],['gear','Optionen']]
 const games={
  daily:['Daily Five','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
+ hourglass:['The Hourglass','10 Karten · jede Stunde schwieriger'],
  listen:['Say What?','Hören und die Bedeutung erkennen'],
  flip:['Flip It','Vom Deutschen ins Englische'],
  talk:['Talk Back','Eine passende Antwort im Dialog finden'],
@@ -66,7 +68,7 @@ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAt
 const snow=$('snowfall');if(snow){const enabled=P.look===1&&P.snow&&P.motion;snow.hidden=!enabled;if(enabled&&!snow.children?.length){snow.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--d:${3+i%5}px;--t:${8+i%8}s;--delay:-${(i*7)%17}s;--drift:${(i%2?1:-1)*(12+i%5*7)}px"></i>`).join('')}}
 }
 function home(){
-return `<section class="quick-spin"><div class="quick-spin-copy"><h1>${g?'Weiter?':'Quick Spin'}</h1><small>${g?g.n+' von '+g.ids.length+' Karten':+P.len+' Karten · dein Mix'}</small></div>${btn(g?'resume':'start:mix',g?'Fortsetzen':'Starten','chip on')}</section>
+return `<section class="quick-spin"><div class="quick-spin-copy"><h1>${g?'Weiter?':'Quick Spin'}</h1><small>${g?g.n+' von '+g.ids.length+' Karten':+P.len+' Karten · '+(P.mistake?'Mistake Mode':'dein Mix')}</small></div>${btn(g?'resume':'start:mix',g?'Fortsetzen':'Starten','chip on')}</section>
 <button class="strip full goal-strip" data-a="cup"><span>Tagesziel</span>${bar(day(),data.goal)}<strong>${day()} / ${+data.goal}</strong></button>
 <div class="grid power">${tile('games','play','Playground','Mini-Games')}${tile('charts','cup','Charts','Statistik & Rekorde')}</div>
 ${line('start:daily','Daily Five','5 Karten · Fehler, Wiederholung, Neues','<i class="shape s1"></i>')}
@@ -85,7 +87,7 @@ const toggle=(k,t)=>`<label class="line">${t}<input type="checkbox" data-k="${k}
 return title('Optionen')+tabs(['Look','Maskottchen','Lernen','Töne','App'],'pane',pane)+[
 choose('look','Farbwelt',themeNames)+(P.look===1?toggle('snow','Schneefall')+(P.snow&&!P.motion?note('Schneefall benötigt aktivierte Animationen.'): ''): '')+choose('size','Schrift',['Normal','Groß','XL'])+toggle('motion','Animationen'),
 mascotOptions(),
-choose('dir','Abfragerichtung',['EN → DE','DE → EN','Mix'])+'<h2>Rundenlänge</h2>'+tabs([5,10,20,30],'len',[5,10,20,30].indexOf(P.len))+toggle('auto','Bei Treffern automatisch weiter')+`<label class="line">Tagesziel<input id="goalNew" type="number" min="1" max="5000" value="${+data.goal}" style="width:100px"></label>`,
+choose('dir','Abfragerichtung',['EN → DE','DE → EN','Mix'])+'<h2>Rundenlänge</h2>'+tabs([5,10,20,30],'len',[5,10,20,30].indexOf(P.len))+toggle('auto','Bei Treffern automatisch weiter')+toggle('mistake','Mistake Mode')+note('Bevorzugt falsch beantwortete und noch unsichere Wörter in Quick Spin, Classic, Flip It und Themenrunden.')+`<label class="line">Tagesziel<input id="goalNew" type="number" min="1" max="5000" value="${+data.goal}" style="width:100px"></label>`,
 toggle('voice','Englisch vorlesen')+toggle('sound','Antworttöne')+toggle('haptic','Vibration, wenn unterstützt')+line('sample','Stimme testen','Keep it up!',icon('sound')),
 '<h2>Wordcraft · '+E(themeNames[P.look])+'</h2>'+note('Lernstand und Favoriten werden auf diesem Gerät gespeichert.')+line('words:all','Wortschatz',W.length+' Karten')+line('backup','Sicherung herunterladen','Wörter, Lernstand, Favoriten und Charts')+line('import','Sicherung laden')+'<input hidden type="file" id="importNew" accept=".json"><a class="line" href="classic.html">Wordcraft Classic '+icon('arrow')+'</a>'
 ][pane]
@@ -96,12 +98,18 @@ function mascotOptions(){
  mascots.map(m=>`<button class="line mascot-select" data-a="mascot:${m.id}" aria-pressed="${P.mascot===m.id}">${mascotImage(m.id)}<strong>${E(m.name)}</strong>${P.mascot===m.id?'<span class="mascot-active">Aktiv</span>':icon('arrow')}</button>`).join('');
 }
 function charts(){return title('Charts')+window.wordcraftCharts(P,seen)}
+function playground(){
+ return title('Playground')+Object.entries(games).map(([m,[t,s]],i)=>m==='hourglass'?
+ `<button class="line" data-a="start:hourglass"><span><strong>${E(t)}</strong><small id="hourglass-slot">${E(hourglassPreview())}</small></span><i class="shape s${i%5}"></i></button>`:
+ line('start:'+m,t,s,`<i class="shape s${i%5}"></i>`)).join('');
+}
 function show(p,stay=false){
 clearTimeout(delay);clearInterval(tick);window.speechSynthesis?.cancel();page=p;style()
 R.className='page-'+p;D.hidden=false
 D.innerHTML=nav.map(([a,t])=>{const active=p===a||a==='chart'&&p==='charts'||a==='home'&&p==='games'||a==='words'&&p==='add';return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(a)}<span>${E(t)}</span></button>`}).join('')
-R.innerHTML=`<header>${btn('home',mascotImage(p==='home'?P.mascot:'original')+'Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:()=>title('Playground')+Object.entries(games).map(([m,[t,s]],i)=>line('start:'+m,t,s,`<i class="shape s${i%5}"></i>`)).join(''),words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
+R.innerHTML=`<header>${btn('home',mascotImage(p==='home'?P.mascot:'original')+'Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:playground,words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
 if(p==='words')listWords()
+if(p==='games')tick=setInterval(()=>{const el=$('hourglass-slot');if(el)el.textContent=hourglassPreview()},15000)
 if(p==='home'||p==='gear')R.querySelectorAll('.tabs .on').forEach(el=>{el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-50)})
 if(!stay)window.scrollTo(0,0)
 }
@@ -119,6 +127,46 @@ function listWords(){
  $('results').innerHTML=(heavy&&fav.length?btn('start:fav','Alle Favoriten üben','primary word-practice'):'')+note(rows.length+' Treffer')+(heavy&&!fav.length?note('Tippe auf das Herz einer Fragekarte oder einer Vokabel, um sie hier zu sammeln.'):'')+rows.slice(0,offset+30).map(row).join('')+(rows.length>offset+30?btn('more','Mehr anzeigen','primary'):'');
 }
 const due=w=>w.reviewDue&&w.reviewDue<=today(),ago=n=>shiftDate(today(),-n)
+// The clock uses the device's local time; a round keeps its starting level.
+const clockLabel=h=>String(h).padStart(2,'0')+':00'
+function hourglassSlot(date=new Date()){
+ const hour=date.getHours(),level=Math.max(1,hour-6)
+ return {hour,level,label:hour<7?'00:00–07:00':clockLabel(hour)+'–'+clockLabel(hour+1)}
+}
+function hourglassPreview(){const s=hourglassSlot();return '10 Karten · jede Stunde schwerer · Stufe '+s.level+'/17 · '+s.label}
+// Initial difficulty is an estimate from the collection and expression structure;
+// real learning history gradually outweighs that estimate.
+function vocabularyDifficulty(w){
+ const t=w.en.trim().toLowerCase().replace(/^to\s+/,'');
+ const words=t.split(/[\s-]+/).filter(Boolean).length;
+ let prior=.32;
+ if(w.objects435||/Everyday Objects|Directions|Alltag|Kleidung/i.test(w.cat))prior=.14;
+ else if(/Reisen|Flug|Bahn|Transport/i.test(w.cat))prior=.24;
+ else if(/Business|Wall Street|Politics|Zeitung|Nachrichten|Newspaper|Presse|Kernwortschatz|Interview|Krankenhaus/i.test(w.cat))prior=.48;
+ else if(/Redewendung|Signature|British Touch|Conversation|Film|Culture/i.test(w.cat))prior=.44;
+ if(w.core23)prior=Math.max(prior,.51);
+ if(w.shortIdioms430)prior=Math.max(prior,.51);
+ if(w.newspaperEnglish)prior=Math.max(prior,w.newspaperPart>1?.49:.38);
+ // Structure contributes less than topic and learned difficulty.
+ prior=Math.min(.82,prior+Math.min(.18,Math.max(0,words-1)*.035)+Math.min(.07,Math.max(0,t.replace(/\s/g,'').length-6)*.006));
+ const good=Math.max(0,Number(w.ok)||0),bad=Math.max(0,Number(w.bad)||0);
+ return (prior*6+bad)/(6+good+bad)+(w.last===false?.07:0)-Math.min(5,Math.max(0,Number(w.reviewLevel)||0))*.012;
+}
+function hourglassPool(pool,level,count=10){
+ const ranked=pool.map(w=>({w,score:vocabularyDifficulty(w)})).sort((a,b)=>a.score-b.score||a.w.en.localeCompare(b.w.en)||a.w.de.localeCompare(b.w.de));
+ const lo=Math.floor(ranked.length*(level-1)/17),hi=Math.floor(ranked.length*level/17);
+ // For small personal collections use the nearest band, without duplicating cards.
+ const wanted=Math.min(count,ranked.length),width=Math.max(hi-lo,wanted);
+ const start=Math.max(0,Math.min(ranked.length-width,Math.round((lo+hi-width)/2)));
+ return ranked.slice(start,start+width).map(x=>x.w)
+}
+function mistakeMix(pool,amount){
+ const count=Math.min(amount,pool.length),quota=Math.ceil(count*.7);
+ const recent=shuffle(pool.filter(w=>w.last===false));
+ const unresolved=shuffle(pool.filter(w=>w.last!==false&&Number(w.bad)>0&&(Number(w.reviewLevel)||0)<3));
+ const priority=[...recent,...unresolved].slice(0,quota),chosen=new Set(priority);
+ return shuffle([...priority,...shuffle(pool.filter(w=>!chosen.has(w))).slice(0,count-priority.length)])
+}
 function candidates(m){
 let last=new Map(H.map(a=>[a.id,a])),cutoff=ago(14)
 if(m==='fav')return savedWords()
@@ -133,10 +181,13 @@ function begin(m,cat,origin=page){
 let pool=cat!==undefined?W.filter(w=>w.cat===cats[cat]):candidates(m)
 if(m==='talk')pool=dialogs.map(([en,de,wrong],i)=>({en,de,wrong,id:'dialog-'+i,cat:'Talk Back'}))
 if(!pool.length)return toast('Noch keine passenden Karten. Übe zuerst eine andere Runde.')
-let amount=({daily:5,bonus:1,death:pool.length,rush:pool.length})[m]||P.len
-let ids=(m==='daily'?pool:shuffle(pool)).slice(0,amount)
+const slot=m==='hourglass'?hourglassSlot():null;
+let amount=({daily:5,bonus:1,death:pool.length,rush:pool.length,hourglass:10})[m]||P.len
+if(slot)pool=hourglassPool(pool,slot.level,amount);
+const focus=P.mistake&&(cat!==undefined||['mix','classic','flip'].includes(m));
+let ids=(m==='daily'?pool:focus?mistakeMix(pool,amount):shuffle(pool)).slice(0,amount)
 let name=cat!==undefined?cats[cat]:games[m]?.[0]||({fav:'Heavy',due:'Smart Repetition',errors:'Second Chance'})[m]
-previous=[m,cat,origin];g={name,m,cat,origin,ids,i:0,n:0,correct:0,combo:0,begin:Date.now(),end:m==='rush'?Date.now()+60000:0,id:uid()}
+previous=[m,cat,origin];g={name,m,cat,origin,ids,i:0,n:0,correct:0,combo:0,begin:Date.now(),end:m==='rush'?Date.now()+60000:0,id:uid(),slot,focus}
 ask()
 }
 function sound(ok){
@@ -148,7 +199,7 @@ function say(s){try{let u=new SpeechSynthesisUtterance(s);configureEnglishVoice(
 function ask(){
 if(g.i>=g.ids.length||g.end&&Date.now()>=g.end)return finish()
 let w=g.ids[g.i],m=g.m
-let k=['mix','death'].includes(m)?shuffle(['classic','flip','fake'])[0]:['fake','listen','gap','talk','spell','recall','flip'].includes(m)?m:P.dir===1||P.dir===2&&Math.random()<.5?'flip':'classic'
+let k=m==='hourglass'?'classic':['mix','death'].includes(m)?shuffle(['classic','flip','fake'])[0]:['fake','listen','gap','talk','spell','recall','flip'].includes(m)?m:P.dir===1||P.dir===2&&Math.random()<.5?'flip':'classic'
 let flip=['flip','gap','spell'].includes(k)
 let ans=flip?w.en:w.de,prompt=flip?w.de:w.en
 let other=x=>x.en.toLowerCase()!==w.en.toLowerCase()&&x.de.toLowerCase()!==w.de.toLowerCase()
@@ -168,7 +219,7 @@ page='quiz';D.hidden=true;R.className='quiz'
 let {w,k,prompt,options,ok,reveal,text}=g.q
 let done=ok!==undefined
 let label={classic:'Englisch → Deutsch',flip:'Deutsch → Englisch',spell:'Englisch eintippen',gap:'Fill the Gap',fake:'Spot the Fake',listen:'Hören',recall:'Selbst übersetzen',talk:'Talk Back'}[k]
-R.innerHTML=`<header>${btn('back',icon('back'),'')}<b>${E(g.name)}</b><strong id="counter">${g.i+1} / ${g.ids.length}</strong></header><div class="row">${bar(g.n,g.ids.length)}<b>× ${g.combo}</b></div>
+R.innerHTML=`<header>${btn('back',icon('back'),'')}<b>${E(g.name)}${g.slot?`<small class="game-level">Stufe ${g.slot.level}/17 · ${E(g.slot.label)}</small>`:g.focus?'<small class="game-level">Mistake Mode</small>':''}</b><strong id="counter">${g.i+1} / ${g.ids.length}</strong></header><div class="row">${bar(g.n,g.ids.length)}<b>× ${g.combo}</b></div>
 <section class="question"><div class="row"><div class="kicker">${label}</div>${k==='talk'?'':btn('heartQ',icon('heart',liked(w)),'round')}</div>
 <h1 class="${prompt.length>29?'long':''}">${done?E(w.en):k==='listen'&&!text?btn('speak',icon('sound')+' Anhören') :E(prompt)}</h1>
 <div class="row"><small>${E(w.cat)}</small>${k==='listen'&&!text&&!done?btn('text','Als Text'):done||!['spell','gap','flip'].includes(k)?btn('speak',icon('sound'),'round'):''}</div></section>`+
@@ -189,7 +240,7 @@ if(k==='talk'){P.dialogHits=(P.dialogHits||0)+Number(ok);persist()}
 if(k!=='talk'&&!w.ephemeral){
 w.ok=(w.ok||0)+Number(ok);w.bad=(w.bad||0)+Number(!ok);w.last=ok;advanceReview(w,ok,today())
 data.queue=data.queue.filter(id=>id!==w.id);data.extra=data.extra.filter(id=>id!==w.id);if(!ok)data.extra.push(w.id)
-H.push({id:w.id,ok,date:today(),sessionId:g.id,sessionTarget:g.ids.length,mode:k==='flip'?'de-en':'en-de',game:g.m,ms:Date.now()-at})
+H.push({id:w.id,ok,date:today(),sessionId:g.id,sessionTarget:g.ids.length,mode:k==='flip'?'de-en':'en-de',game:g.m,ms:Date.now()-at,...(g.slot?{hourglassLevel:g.slot.level,hourglassHour:g.slot.hour}:{}),...(g.focus?{mistakeMode:true}:{})})
 noteTrainingHour(ok);medalForAnswer(ok,today());persist()
 }
 sound(ok);draw()
@@ -197,10 +248,14 @@ sound(ok);draw()
 function nextNew(){if(!g||g.q.ok===undefined)return;clearTimeout(delay);g.i++;if(g.m==='death'&&!g.q.ok)return finish();ask()}
 function finish(){
 clearInterval(tick);clearTimeout(delay);window.speechSynthesis?.cancel()
-let n=g.n,kind=g.m,r={name:g.name,score:g.correct,date:today(),time:Math.min(g.end?60:Infinity,Math.round((Date.now()-g.begin)/100)/10),n}
-if(n){P.charts=[...P.charts,r].sort((a,b)=>b.score-a.score||a.time-b.time).filter((x,i,a)=>a.slice(0,i).filter(y=>y.name===x.name).length<15);noteCompletedTest();persist()}
+let n=g.n,kind=g.m,r={name:g.name,score:g.correct,date:today(),time:Math.min(g.end?60:Infinity,Math.round((Date.now()-g.begin)/100)/10),n,...(g.slot?{level:g.slot.level,hour:g.slot.hour,slot:g.slot.label}: {})}
+if(n){
+ const recordKey=x=>x.name==='The Hourglass'?x.name+':'+x.level:x.name;
+ P.charts=[...P.charts,r].sort((a,b)=>b.score-a.score||a.time-b.time).filter((x,i,a)=>a.slice(0,i).filter(y=>recordKey(y)===recordKey(x)).length<(x.name==='The Hourglass'?5:15));
+ noteCompletedTest();persist()
+}
 g=null;page='result';D.hidden=false;R.className=''
-R.innerHTML=title('Ergebnis')+`<div class="panel feedback"><div class="kicker">${E(r.name)}</div><div class="big">${r.score} / ${n}</div>${bar(r.score,n)}${note(r.time+' Sekunden · '+(n-r.score)+' Fehler')}</div>`+btn('again','Noch einmal','primary')+line('charts','Charts')+(kind==='fav'?line('words:heavy','Heavy','Zurück zu deinen Lieblingswörtern',icon('heart')):line('games','Playground'))
+R.innerHTML=title('Ergebnis')+`<div class="panel feedback"><div class="kicker">${E(r.name)}</div>${r.level?note('Stufe '+r.level+'/17 · '+r.slot):''}<div class="big">${r.score} / ${n}</div>${bar(r.score,n)}${note(r.time+' Sekunden · '+(n-r.score)+' Fehler')}</div>`+btn('again','Noch einmal','primary')+line('charts','Charts')+(kind==='fav'?line('words:heavy','Heavy','Zurück zu deinen Lieblingswörtern',icon('heart')):line('games','Playground'))
 window.scrollTo(0,0)
 }
 function toggle(w){fav=liked(w)?fav.filter(x=>key(x)!==key(w)):[{en:w.en,de:w.de,cat:w.cat},...fav];persist()}
