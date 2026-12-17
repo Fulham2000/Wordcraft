@@ -299,8 +299,11 @@ nav button { font-size: clamp(11px,2.7vw,12px); letter-spacing: -.01em; }
 }
 
 /* Home mascot: same dimensions across all themes and image choices. */
-.mascot-frame{display:inline-block;width:46px;height:46px;flex:0 0 46px;overflow:hidden;background:transparent;vertical-align:middle}
-.mascot-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.mascot-frame{position:relative;display:inline-block;width:46px;height:46px;flex:0 0 46px;overflow:hidden;background:transparent;vertical-align:middle}
+.mascot-frame img{position:absolute;display:block;width:46px;height:46px;left:0;object-fit:contain}
+/* The cropped face enters the mark from its corresponding edge. */
+.mascot-original img{top:-3px;bottom:auto;object-position:center top}
+.mascot-rebel img{bottom:-3px;top:auto;object-position:center bottom}
 .mascot-preview{display:flex;align-items:center;padding:15px}
 .mascot-preview .logo{display:flex;align-items:center}
 .mascot-select{width:100%;justify-content:flex-start;min-height:70px;gap:12px}
