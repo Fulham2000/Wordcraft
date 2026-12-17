@@ -7,6 +7,8 @@ const P={look:0,len:10,dir:0,motion:true,auto:false,sound:false,voice:false,hapt
 if(stored.themeEdition!==2){P.look=0;P.themeEdition=2}
 if(![0,1,2].includes(P.look))P.look=0
 if(![0,1,2].includes(P.size))P.size=0
+if(![5,10,20,30].includes(P.len))P.len=10
+if(![0,1,2].includes(P.dir))P.dir=0
 if(!Array.isArray(P.charts))P.charts=[]
 P.mistake=P.mistake===true
 const themeNames=['Palm Springs','Denver','Miami'];
@@ -107,7 +109,7 @@ function show(p,stay=false){
 clearTimeout(delay);clearInterval(tick);window.speechSynthesis?.cancel();page=p;style()
 R.className='page-'+p;D.hidden=false
 D.innerHTML=nav.map(([a,t])=>{const active=p===a||a==='chart'&&p==='charts'||a==='home'&&p==='games'||a==='words'&&p==='add';return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(a)}<span>${E(t)}</span></button>`}).join('')
-R.innerHTML=`<header>${btn('home',mascotImage(p==='home'?P.mascot:'original')+'Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:playground,words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
+R.innerHTML=`<header>${btn('home',(p==='home'?mascotImage(P.mascot):'')+'Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:playground,words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
 if(p==='words')listWords()
 if(p==='games')tick=setInterval(()=>{const el=$('hourglass-slot');if(el)el.textContent=hourglassPreview()},15000)
 if(p==='home'||p==='gear')R.querySelectorAll('.tabs .on').forEach(el=>{el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-50)})
@@ -187,7 +189,7 @@ if(slot)pool=hourglassPool(pool,slot.level,amount);
 const focus=P.mistake&&(cat!==undefined||['mix','classic','flip'].includes(m));
 let ids=(m==='daily'?pool:focus?mistakeMix(pool,amount):shuffle(pool)).slice(0,amount)
 let name=cat!==undefined?cats[cat]:games[m]?.[0]||({fav:'Heavy',due:'Smart Repetition',errors:'Second Chance'})[m]
-previous=[m,cat,origin];g={name,m,cat,origin,ids,i:0,n:0,correct:0,combo:0,begin:Date.now(),end:m==='rush'?Date.now()+60000:0,id:uid(),slot,focus}
+previous=[m,cat,origin];g={name,m,cat,origin,originFilter:wordFilter,ids,i:0,n:0,correct:0,combo:0,begin:Date.now(),end:m==='rush'?Date.now()+60000:0,id:uid(),slot,focus}
 ask()
 }
 function sound(ok){
@@ -202,9 +204,14 @@ let w=g.ids[g.i],m=g.m
 let k=m==='hourglass'?'classic':['mix','death'].includes(m)?shuffle(['classic','flip','fake'])[0]:['fake','listen','gap','talk','spell','recall','flip'].includes(m)?m:P.dir===1||P.dir===2&&Math.random()<.5?'flip':'classic'
 let flip=['flip','gap','spell'].includes(k)
 let ans=flip?w.en:w.de,prompt=flip?w.de:w.en
-let other=x=>x.en.toLowerCase()!==w.en.toLowerCase()&&x.de.toLowerCase()!==w.de.toLowerCase()
-let decoy=shuffle(W.filter(x=>x.cat===w.cat&&other(x)))[0]||W.find(other)
-let bad=flip?decoy.en:w.wrong&&w.wrong.toLowerCase()!==w.de.toLowerCase()?w.wrong:decoy.de
+// Distinct options: reject shared alternative translations and identical spellings.
+const normAnswer=s=>String(s??'').trim().toLowerCase().replaceAll('’',"'").replace(/[.!?]+$/,'');
+const alternatives=s=>String(s??'').split(/[;/]/).map(normAnswer).filter(Boolean);
+const overlaps=(a,b)=>{const p=alternatives(a),q=alternatives(b);return !p.length||!q.length||p.some(x=>q.includes(x))};
+let other=x=>!overlaps(x.en,w.en)&&!overlaps(x.de,w.de);
+let decoy=shuffle(W.filter(x=>x.cat===w.cat&&other(x)))[0]||W.find(other);
+let bad=!flip&&w.wrong&&!overlaps(w.wrong,w.de)?w.wrong:decoy?.[flip?'en':'de'];
+if(!bad&&!['spell','recall'].includes(k)){k='recall';flip=false;ans=w.de;prompt=w.en}
 if(k==='gap'){let n=w.ex.toLowerCase().indexOf(w.en.toLowerCase());prompt=w.ex.slice(0,n)+' ___ '+w.ex.slice(n+w.en.length)}
 if(k==='spell'){let match=w.en.match(/[a-z]{3,}/i);prompt=w.de+' · '+w.en.replace(match[0],match[0][0]+' _'.repeat(match[0].length-1))}
 if(k==='fake'){prompt='Welches Paar ist falsch?';ans=w.en+' — '+bad;bad=w.en+' — '+w.de}
@@ -248,16 +255,18 @@ sound(ok);draw()
 function nextNew(){if(!g||g.q.ok===undefined)return;clearTimeout(delay);g.i++;if(g.m==='death'&&!g.q.ok)return finish();ask()}
 function finish(){
 clearInterval(tick);clearTimeout(delay);window.speechSynthesis?.cancel()
-let n=g.n,kind=g.m,r={name:g.name,score:g.correct,date:today(),time:Math.min(g.end?60:Infinity,Math.round((Date.now()-g.begin)/100)/10),n,...(g.slot?{level:g.slot.level,hour:g.slot.hour,slot:g.slot.label}: {})}
+let n=g.n,origin=g.origin,originFilter=g.originFilter,r={name:g.name,score:g.correct,date:today(),time:Math.min(g.end?60:Infinity,Math.round((Date.now()-g.begin)/100)/10),n,...(g.slot?{level:g.slot.level,hour:g.slot.hour,slot:g.slot.label}: {})}
 if(n){
  const recordKey=x=>x.name==='The Hourglass'?x.name+':'+x.level:x.name;
  P.charts=[...P.charts,r].sort((a,b)=>b.score-a.score||a.time-b.time).filter((x,i,a)=>a.slice(0,i).filter(y=>recordKey(y)===recordKey(x)).length<(x.name==='The Hourglass'?5:15));
  noteCompletedTest();persist()
 }
 g=null;page='result';D.hidden=false;R.className=''
-R.innerHTML=title('Ergebnis')+`<div class="panel feedback"><div class="kicker">${E(r.name)}</div>${r.level?note('Stufe '+r.level+'/17 · '+r.slot):''}<div class="big">${r.score} / ${n}</div>${bar(r.score,n)}${note(r.time+' Sekunden · '+(n-r.score)+' Fehler')}</div>`+btn('again','Noch einmal','primary')+line('charts','Charts')+(kind==='fav'?line('words:heavy','Heavy','Zurück zu deinen Lieblingswörtern',icon('heart')):line('games','Playground'))
+const [target,label]=returnTarget(origin,originFilter);
+R.innerHTML=title('Ergebnis',target,label)+`<div class="panel feedback"><div class="kicker">${E(r.name)}</div>${r.level?note('Stufe '+r.level+'/17 · '+r.slot):''}<div class="big">${r.score} / ${n}</div>${bar(r.score,n)}${note(r.time+' Sekunden · '+(n-r.score)+' Fehler')}</div>`+btn('again','Noch einmal','primary')+((target==='charts'||target==='chart')?'':line('charts','Charts'))+line(target,label,'Zurück zur Übersicht',icon('arrow'))
 window.scrollTo(0,0)
 }
+function returnTarget(origin,filter){return ({home:['home','Home'],words:[filter==='heavy'?'words:heavy':'words:all',filter==='heavy'?'Heavy':'Wörter'],games:['games','Playground'],chart:['chart','Charts'],charts:['charts','Charts'],cup:['cup','Loot'],gear:['gear','Optionen']})[origin]||['home','Home']}
 function toggle(w){fav=liked(w)?fav.filter(x=>key(x)!==key(w)):[{en:w.en,de:w.de,cat:w.cat},...fav];persist()}
 document.addEventListener('click',ev=>{
 let month=ev.target.closest('[data-chart-month]');if(month){window.wordcraftChartCalendar($('chart-calendar-body'),+month.dataset.chartMonth);return}
@@ -278,8 +287,8 @@ case 'wordtab':wordFilter=s==='heavy'?'heavy':'all';offset=0;show('words',true);
 case 'fav':if(W[i])toggle(W[i]);listWords();break
 case 'favSaved':if(fav[i])toggle(fav[i]);listWords();break
 case 'heartQ':if(g?.q){toggle(g.q.w);const on=liked(g.q.w);b.innerHTML=icon('heart',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Aus Heavy entfernen':'In Heavy speichern')}break
-case 'back':{const origin=g?.origin||'home';if(g?.end){clearInterval(tick);clearTimeout(delay);g=null}show(['home','words','games','chart','charts','cup','gear'].includes(origin)?origin:'home');break}
-case 'resume':draw();break
+case 'back':{const origin=g?.origin||'home';if(g?.end){clearInterval(tick);clearTimeout(delay);g=null}else if(g){g.pausedAt=Date.now();if(origin==='words')wordFilter=g.originFilter}show(['home','words','games','chart','charts','cup','gear'].includes(origin)?origin:'home');break}
+case 'resume':if(g){if(g.pausedAt){const paused=Date.now()-g.pausedAt;g.begin+=paused;g.q.at+=paused;delete g.pausedAt}draw()}break
 case 'again':begin(...previous);break
 case 'cat':begin('classic',i);break
 case 'start':begin(s);break
@@ -290,7 +299,7 @@ case 'pass':case 'fail':mark(a==='pass');break
 case 'reveal':g.q.reveal=true;draw();break
 case 'next':nextNew();break
 case 'import':$('importNew')?.click();break
-case 'backup':{let link=document.createElement('a');link.download='Wordcraft-'+today()+'.json';link.href=URL.createObjectURL(new Blob([JSON.stringify({data,fav,prefs:P,seen})],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);break}
+case 'backup':persist();window.wordcraftBackup.download();break
 }
 })
 R.oninput=e=>{if(e.target.id==='find'){offset=0;listWords()}}
@@ -299,11 +308,11 @@ let el=e.target
 if(el.dataset.k)P[el.dataset.k]=el.checked
 if(el.id==='goalNew'){data.goal=Math.max(1,Math.min(5000,Math.round(+el.value)||100));el.value=data.goal}
 if(el.id==='importNew'){try{
-let x=JSON.parse(await el.files[0].text())
-if(!Array.isArray(x.data.words)||!x.data.words.length||!x.data.words.every(w=>typeof w.en==='string'&&typeof w.de==='string')||!Array.isArray(x.data.history)||!Array.isArray(x.fav)||!Array.isArray(x.prefs.charts))throw Error()
-if(confirm('Lokalen Lernstand mit dieser Sicherung ersetzen?')){localStorage.setItem('vokabel-v1',JSON.stringify(x.data));localStorage.setItem(K,JSON.stringify(x.prefs));localStorage.setItem(F,JSON.stringify(x.fav));if(x.seen&&typeof x.seen==='object'&&!Array.isArray(x.seen))localStorage.setItem(SEEN,JSON.stringify(x.seen));location.reload()}
-}catch{toast('Sicherung konnte nicht geladen werden.')}return}
-persist();style()
+const x=window.wordcraftBackup.parse(JSON.parse(await el.files[0].text()));
+if(confirm('Lokalen Lernstand mit dieser Sicherung ersetzen?')){window.wordcraftBackup.restore(x);location.reload()}
+}catch{toast('Sicherung konnte nicht geladen werden.')}finally{el.value=''}return}
+
+persist();style();if(el.dataset.k==='motion'&&P.look===1)show('gear',true)
 }
 R.onsubmit=e=>{
 e.preventDefault();let form=new FormData(e.target)
