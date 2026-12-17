@@ -69,13 +69,27 @@ document.body.style.fontSize=([16,18,20][P.size]||16)+'px';
 const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',['#F4F1EA','#E8F1F8','#FFF1EE'][P.look]);
 const snow=$('snowfall');if(snow){const enabled=P.look===1&&P.snow&&P.motion;snow.hidden=!enabled;if(enabled&&!snow.children?.length){snow.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--d:${3+i%5}px;--t:${8+i%8}s;--delay:-${(i*7)%17}s;--drift:${(i%2?1:-1)*(12+i%5*7)}px"></i>`).join('')}}
 }
+// Keep the first eight cards in the same order, including within a topic filter.
+function homeTopics(){
+ const entries=cats.map((cat,i)=>({cat,i})).filter(({cat})=>!group||section(cat)===group);
+ const render=({cat,i})=>{const a=W.filter(w=>w.cat===cat);return tile('cat:'+i,i,cat,a.filter(w=>w.ok||w.bad).length+' / '+a.length+' geübt')};
+ const visible=entries.slice(0,8),extra=entries.slice(8);
+ return '<div class="grid topic-grid">'+visible.map(render).join('')+'</div>'+
+ (extra.length?`<details class="sneaky-topics"><summary class="sneaky-card">
+ <span class="sneaky-peek" aria-hidden="true"><img src="/mascot-rebel-transparent.png" width="56" height="56" alt="" decoding="async"></span>
+ <span class="sneaky-copy"><span class="sneaky-kicker">Sneaky, Sneaky</span>
+ <strong class="sneaky-closed">+${extra.length} weitere ${extra.length===1?'Kategorie':'Kategorien'}</strong>
+ <strong class="sneaky-open">Kategorien einklappen</strong>
+ <span class="sneaky-caption sneaky-closed">Lass mich raus!</span><span class="sneaky-caption sneaky-open">Zurück ins Versteck!</span></span>
+ </summary><div class="grid topic-grid topic-grid-extra">${extra.map(render).join('')}</div></details>`:'');
+}
 function home(){
 return `<section class="quick-spin"><div class="quick-spin-copy"><h1>${g?'Weiter?':'Quick Spin'}</h1><small>${g?g.n+' von '+g.ids.length+' Karten':+P.len+' Karten · '+(P.mistake?'Mistake Mode':'dein Mix')}</small></div>${btn(g?'resume':'start:mix',g?'Fortsetzen':'Starten','chip on')}</section>
 <button class="strip full goal-strip" data-a="cup"><span>Tagesziel</span>${bar(day(),data.goal)}<strong>${day()} / ${+data.goal}</strong></button>
 <div class="grid power">${tile('games','play','Playground','Mini-Games')}${tile('charts','cup','Charts','Statistik & Rekorde')}</div>
 ${line('start:daily','Daily Five','5 Karten · Fehler, Wiederholung, Neues','<i class="shape s1"></i>')}
 <div class="row"><h2>Deine Themen</h2>${btn('words:all','Alle '+W.length)}</div>
-${tabs(groups,'group',group)}<div class="grid">${cats.map((c,i)=>{const a=W.filter(w=>w.cat===c);return !group||section(c)===group?tile('cat:'+i,i,c,a.filter(w=>w.ok||w.bad).length+' / '+a.length+' geübt'):''}).join('')}</div>
+${tabs(groups,'group',group)}${homeTopics()}
 <h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}<a class="line" href="classic.html?view=tests">Harvard & The League ${icon('arrow')}</a>`
 }
 const savedWords=()=>fav.map(f=>W.find(w=>key(w)===key(f))||{...f,ephemeral:true})
