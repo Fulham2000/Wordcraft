@@ -2,13 +2,26 @@
 const R=$('studio'),D=$('dock'),H=data.history,W=data.words,F='wordcraft-heavy-favorites-v1',K='wordcraft-springs-v1'
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 const stored=read(K,{})
-const P={look:0,len:10,dir:0,motion:true,auto:false,sound:false,voice:false,haptic:true,size:0,snow:false,charts:[],...stored}
+const P={look:0,len:10,dir:0,motion:true,auto:false,sound:false,voice:false,haptic:true,size:0,snow:false,mascot:'original',charts:[],...stored}
 // The previous Bauhaus and Night themes have been retired. Do not silently select a new theme for old preferences.
 if(stored.themeEdition!==2){P.look=0;P.themeEdition=2}
 if(![0,1,2].includes(P.look))P.look=0
 if(![0,1,2].includes(P.size))P.size=0
 if(!Array.isArray(P.charts))P.charts=[]
 const themeNames=['Palm Springs','Denver','Miami'];
+const mascots=[
+ {id:'original',name:'Original',src:'/mascot-180.png'},
+ {id:'rebel',name:'Rebel',src:'/mascot-rebel.jpeg'},
+ {id:'incognito',name:'Incognito',src:'/mascot-incognito.jpeg'},
+ {id:'santa',name:'Santa',src:'/mascot-santa.webp'},
+ {id:'human-ai',name:'Human & AI',src:'/mascot-human-ai.webp'}
+];
+if(!mascots.some(m=>m.id===P.mascot))P.mascot='original';
+function mascotImage(id){
+ const m=mascots.find(m=>m.id===id)||mascots[0];
+ if(m.id==='original')return '<img class="mark" src="/mascot-180.png" srcset="/mascot-180.png 180w, /mascot-192.png 192w, /mascot-512.png 512w" sizes="46px" width="46" height="46" alt="">';
+ return `<span class="mascot-frame mascot-${m.id}"><img src="${m.src}" width="46" height="46" alt="" decoding="async"></span>`;
+}
 const SEEN='wordcraft-presentations-v1';let seen=read(SEEN,{});if(!seen||typeof seen!=='object'||Array.isArray(seen))seen={};
 let fav=read(F,[]),page='home',pane=0,group=0,g,tick,delay,msg,ctx,offset=0,wordFilter='all',wordSearch=''
 if(!Array.isArray(fav))fav=[]
@@ -73,19 +86,25 @@ return title('Loot')+`<div class="panel"><div class="kicker">Heute richtig</div>
 function options(){
 const choose=(k,t,items)=>`<h2>${t}</h2>`+tabs(items,'opt:'+k,P[k])
 const toggle=(k,t)=>`<label class="line">${t}<input type="checkbox" data-k="${k}" ${P[k]?'checked':''}></label>`
-return title('Optionen')+tabs(['Look','Lernen','Töne','App'],'pane',pane)+[
+return title('Optionen')+tabs(['Look','Maskottchen','Lernen','Töne','App'],'pane',pane)+[
 choose('look','Farbwelt',themeNames)+(P.look===1?toggle('snow','Schneefall')+(P.snow&&!P.motion?note('Schneefall benötigt aktivierte Animationen.'): ''): '')+choose('size','Schrift',['Normal','Groß','XL'])+toggle('motion','Animationen'),
+mascotOptions(),
 choose('dir','Abfragerichtung',['EN → DE','DE → EN','Mix'])+'<h2>Rundenlänge</h2>'+tabs([5,10,20,30],'len',[5,10,20,30].indexOf(P.len))+toggle('auto','Bei Treffern automatisch weiter')+`<label class="line">Tagesziel<input id="goalNew" type="number" min="1" max="5000" value="${+data.goal}" style="width:100px"></label>`,
 toggle('voice','Englisch vorlesen')+toggle('sound','Antworttöne')+toggle('haptic','Vibration, wenn unterstützt')+line('sample','Stimme testen','Keep it up!',icon('sound')),
 '<h2>Wordcraft · '+E(themeNames[P.look])+'</h2>'+note('Lernstand und Favoriten werden auf diesem Gerät gespeichert.')+line('words:all','Wortschatz',W.length+' Karten')+line('backup','Sicherung herunterladen','Wörter, Lernstand, Favoriten und Charts')+line('import','Sicherung laden')+'<input hidden type="file" id="importNew" accept=".json"><a class="line" href="classic.html">Wordcraft Classic '+icon('arrow')+'</a>'
 ][pane]
+}
+function mascotOptions(){
+ return '<h2>Maskottchen</h2>'+note('Nur für das kleine Bild links oben auf Home.')+
+ '<div class="panel mascot-preview"><div class="logo">'+mascotImage(P.mascot)+'Wordcraft</div></div>'+
+ mascots.map(m=>`<button class="line mascot-select" data-a="mascot:${m.id}" aria-pressed="${P.mascot===m.id}">${mascotImage(m.id)}<strong>${E(m.name)}</strong>${P.mascot===m.id?'<span class="mascot-active">Aktiv</span>':icon('arrow')}</button>`).join('');
 }
 function charts(){return title('Charts')+window.wordcraftCharts(P,seen)}
 function show(p,stay=false){
 clearTimeout(delay);clearInterval(tick);window.speechSynthesis?.cancel();page=p;style()
 R.className='page-'+p;D.hidden=false
 D.innerHTML=nav.map(([a,t])=>{const active=p===a||a==='chart'&&p==='charts'||a==='home'&&p==='games'||a==='words'&&p==='add';return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(a)}<span>${E(t)}</span></button>`}).join('')
-R.innerHTML=`<header>${btn('home','<img class="mark" src="/mascot-180.png" srcset="/mascot-180.png 180w, /mascot-192.png 192w, /mascot-512.png 512w" sizes="46px" width="46" height="46" alt="">Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:()=>title('Playground')+Object.entries(games).map(([m,[t,s]],i)=>line('start:'+m,t,s,`<i class="shape s${i%5}"></i>`)).join(''),words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
+R.innerHTML=`<header>${btn('home',mascotImage(p==='home'?P.mascot:'original')+'Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:()=>title('Playground')+Object.entries(games).map(([m,[t,s]],i)=>line('start:'+m,t,s,`<i class="shape s${i%5}"></i>`)).join(''),words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
 if(p==='words')listWords()
 if(p==='home'||p==='gear')R.querySelectorAll('.tabs .on').forEach(el=>{el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-50)})
 if(!stay)window.scrollTo(0,0)
@@ -199,6 +218,7 @@ if(nav.some(([k])=>a===k)||['charts','games','add'].includes(a)){offset=0;show(a
 switch(a){
 case 'group':group=i;show('home',true);break
 case 'pane':pane=i;show('gear');break
+case 'mascot':if(mascots.some(m=>m.id===s)){P.mascot=s;persist();show('gear',true)}break
 case 'opt':P[s]=+v;persist();show('gear',true);break
 case 'len':P.len=[5,10,20,30][i];persist();show('gear',true);break
 case 'sample':say('Keep it up!');break
