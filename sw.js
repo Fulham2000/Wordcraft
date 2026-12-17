@@ -1,4 +1,4 @@
-const C='wordcraft-springs-01',core=['/','/index.html','/engine.js','/springs.js','/springs.css','/apple-touch-icon.png','/manifest.webmanifest','/classic.html','/offline-ui-425.js','/theme-tests-434.js','/sentence-practice-425.js','/pdf-import.mjs','/pdf-pairs.mjs','/wordcraft-home-sharp-192.png','/wordcraft-home-sharp-180.png','/scene.svg','/still.svg'];
+const C='wordcraft-springs-02',core=['/','/index.html','/engine.js','/springs.js','/springs.css','/apple-touch-icon.png','/manifest.webmanifest','/classic.html','/offline-ui-425.js','/theme-tests-434.js','/sentence-practice-425.js','/pdf-import.mjs','/pdf-pairs.mjs','/wordcraft-home-sharp-192.png','/wordcraft-home-sharp-180.png','/scene.svg','/still.svg','/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs','/rudi-approved-v37-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(core)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{if(e.data?.type==='RUDI_OFFLINE_STATUS')e.ports[0]?.postMessage({ready:true,version:'4.36',revision:'4.65.4'})});

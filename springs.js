@@ -48,7 +48,7 @@ ${line('start:daily','Daily Five','5 Karten · Fehler, Wiederholung, Neues','<i 
 ${tabs(groups,'group',group)}<div class="grid">${cats.map((c,i)=>{const a=W.filter(w=>w.cat===c);return !group||section(c)===group?tile('cat:'+i,i,c,a.filter(w=>w.ok||w.bad).length+' / '+a.length+' geübt'):''}).join('')}</div>
 <h2>Mehr üben</h2>${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}<a class="line" href="classic.html?view=tests">Harvard & The League ${icon('arrow')}</a>`
 }
-const savedWords=()=>fav.map(f=>W.find(w=>key(w)===key(f))).filter(Boolean)
+const savedWords=()=>fav.map(f=>W.find(w=>key(w)===key(f))||{...f,ephemeral:true})
 function heart(){return title('Heartbeat')+note('Heavy · Deine Lieblingswörter')+(fav.length?btn('start:fav','Favoriten üben','primary')+fav.map((w,i)=>line('del:'+i,w.en,w.de,icon('heart',true))).join(''):note('Tippe auf das Herz einer Fragekarte, um sie hier zu sammeln.'))}
 function loot(){
 let best=0,n=0;H.forEach(a=>{n=a.ok?n+1:0;best=Math.max(best,n)})
@@ -56,7 +56,7 @@ return title('Loot')+`<div class="panel"><div class="kicker">Heute richtig</div>
 }
 function brain(){
 let wrong=[...W].filter(w=>w.bad).sort((a,b)=>b.bad-a.bad).slice(0,8)
-return title('Brain Check')+`<div class="panel"><div class="kicker">Trefferquote</div><div class="big">${H.length?Math.round(hits()*100/H.length)+' %':'–'}</div>${hits()} von ${H.length} Antworten richtig</div><h2>Lernstatus</h2>`+['Neu','In Arbeit','Sicher','Gemeistert'].map((l,i)=>{let n=W.filter(w=>wordStatus(w)===i).length;return `<div class="line">${l}${bar(n,W.length)}${n}</div>`}).join('')+line('start:due','Heute fällig',W.filter(due).length+' Karten')+line('start:fresh','Noch nie gefragt')+`<h2>Kryptonite</h2>`+(wrong.length?wrong.map(w=>line('start:errors',w.en,w.de,+w.bad+' ×')).join(''):note('Noch keine Fehler.'))+`<a class="line" href="classic.html?view=statistik">Alle Statistiken ${icon('arrow')}</a>`
+return title('Brain Check')+`<div class="panel"><div class="kicker">Trefferquote</div><div class="big">${H.length?Math.round((hits()+(P.dialogHits||0))*100/H.length)+' %':'–'}</div>${hits()} von ${H.length} Antworten richtig</div><h2>Lernstatus</h2>`+['Neu','In Arbeit','Sicher','Gemeistert'].map((l,i)=>{let n=W.filter(w=>wordStatus(w)===i).length;return `<div class="line">${l}${bar(n,W.length)}${n}</div>`}).join('')+line('start:due','Heute fällig',W.filter(due).length+' Karten')+line('start:fresh','Noch nie gefragt')+`<h2>Kryptonite</h2>`+(wrong.length?wrong.map(w=>line('start:errors',w.en,w.de,+w.bad+' ×')).join(''):note('Noch keine Fehler.'))+`<a class="line" href="classic.html?view=statistik">Alle Statistiken ${icon('arrow')}</a>`
 }
 function options(){
 const choose=(k,t,items)=>`<h2>${t}</h2>`+tabs(items,'opt:'+k,P[k])
@@ -75,16 +75,17 @@ R.className='';D.hidden=false
 D.innerHTML=nav.map(([a,t])=>btn(a,icon(a)+t,p===a?'on':'')).join('')
 R.innerHTML=`<header>${btn('home','<i class="mark"></i>Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,heart,cup:loot,chart:brain,gear:options,charts,games:()=>title('Playground')+Object.entries(games).map(([m,[t,s]],i)=>line('start:'+m,t,s,`<i class="shape s${i}"></i>`)).join(''),words:()=>title('Wortschatz')+`<div class="row" style="margin:15px 0"><input placeholder="Englisch oder Deutsch" class="full" id="find">${btn('add','+ Neu')}</div><div id="results"></div>`,add:()=>title('Neue Karte')+`<form id="newWord" class="panel"><input class="full" required placeholder="Englisch" name="en"><input class="full" required placeholder="Deutsch" name="de"><input class="full" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
 if(p==='words')listWords()
+if(p==='home'||p==='gear')R.querySelectorAll('.tabs .on').forEach(el=>{el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-50)})
 if(!stay)window.scrollTo(0,0)
 }
 function listWords(){let s=$('find').value.trim().toLowerCase(),a=W.filter(w=>(w.en+' '+w.de).toLowerCase().includes(s));$('results').innerHTML=note(a.length+' Treffer')+a.slice(0,offset+30).map(w=>line('fav:'+W.indexOf(w),w.en,w.de,icon('heart',liked(w)))).join('')+(a.length>offset+30?btn('more','Mehr anzeigen','primary'):'')}
 const due=w=>w.reviewDue&&w.reviewDue<=today(),ago=n=>shiftDate(today(),-n)
 function candidates(m){
-let last=new Map(H.map(a=>[a.id,a]))
+let last=new Map(H.map(a=>[a.id,a])),cutoff=ago(14)
 if(m==='fav')return savedWords()
 if(m==='daily')return [...new Set([w=>w.last===false,due,w=>!w.ok&&!w.bad].flatMap(fn=>shuffle(W.filter(fn)).slice(0,2)).concat(shuffle(W)))]
 if(m==='flash'){let days=[7,14,30].map(ago),ids=new Set(H.filter(a=>days.includes(a.date)).map(a=>a.id));return W.filter(w=>ids.has(w.id))}
-let fn={errors:w=>w.last===false,due,fresh:w=>!w.ok&&!w.bad,close:w=>last.get(w.id)?.ok&&last.get(w.id).ms>8000,rusty:w=>w.last&&last.get(w.id)?.date<=ago(14),gap:w=>w.ex&&w.en.length>=3&&w.ex.toLowerCase().includes(w.en.toLowerCase()),spell:w=>/[a-z]{3}/i.test(w.en)}[m]
+let fn={errors:w=>w.last===false,due,fresh:w=>!w.ok&&!w.bad,close:w=>last.get(w.id)?.ok&&last.get(w.id).ms>8000,rusty:w=>w.last&&last.get(w.id)?.date<=cutoff,gap:w=>w.ex&&w.en.length>=3&&w.ex.toLowerCase().includes(w.en.toLowerCase()),spell:w=>/[a-z]{3}/i.test(w.en)}[m]
 return W.filter(fn||(()=>true))
 }
 const dialogs=[['How’s it going?','Pretty good, thanks.','At the station.'],['Would you like a receipt?','Yes, please.','By train.'],['I’m sorry I’m late.','No worries.','It costs ten pounds.'],['Could you give me a hand?','Sure. What do you need?','Twice a week.'],['When does the train leave?','At half past six.','On platform four.'],['Do you mind if I sit here?','Not at all. Go ahead.','In two hours.'],['How do you spell it?','B-A-K-E-R.','It’s delicious.'],['Where are you heading?','To the airport.','Tomorrow morning.'],['Can I take a message?','Please ask her to call me.','I paid in cash.'],['What does he do for a living?','He’s a teacher.','He’s asleep.']]
@@ -116,7 +117,7 @@ let decoy=shuffle(W.filter(x=>x.cat===w.cat&&other(x)))[0]||W.find(other)
 let bad=flip?decoy.en:w.wrong&&w.wrong.toLowerCase()!==w.de.toLowerCase()?w.wrong:decoy.de
 if(k==='gap'){let n=w.ex.toLowerCase().indexOf(w.en.toLowerCase());prompt=w.ex.slice(0,n)+' ___ '+w.ex.slice(n+w.en.length)}
 if(k==='spell'){let match=w.en.match(/[a-z]{3,}/i);prompt=w.de+' · '+w.en.replace(match[0],match[0][0]+' _'.repeat(match[0].length-1))}
-if(k==='fake'){prompt='Welches Paar ist falsch?';ans=w.en+' — '+bad;bad=decoy.en+' — '+decoy.de}
+if(k==='fake'){prompt='Welches Paar ist falsch?';ans=w.en+' — '+bad;bad=w.en+' — '+w.de}
 g.q={w,k,prompt,ans,options:shuffle([ans,bad]),at:Date.now()}
 draw()
 if(k==='listen'||P.voice&&['classic','talk'].includes(k))say(w.en)
@@ -143,7 +144,8 @@ function mark(ok){
 if(!g||g.q.ok!==undefined)return
 if(g.end&&Date.now()>=g.end)return finish()
 let {w,at,k}=g.q;g.q.ok=ok;g.n++;g.correct+=Number(ok);g.combo=ok?g.combo+1:0
-if(k!=='talk'){
+if(k==='talk'){P.dialogHits=(P.dialogHits||0)+Number(ok);persist()}
+if(k!=='talk'&&!w.ephemeral){
 w.ok=(w.ok||0)+Number(ok);w.bad=(w.bad||0)+Number(!ok);w.last=ok;advanceReview(w,ok,today())
 data.queue=data.queue.filter(id=>id!==w.id);data.extra=data.extra.filter(id=>id!==w.id);if(!ok)data.extra.push(w.id)
 H.push({id:w.id,ok,date:today(),sessionId:g.id,sessionTarget:g.ids.length,mode:k==='flip'?'de-en':'en-de',ms:Date.now()-at})
@@ -175,7 +177,7 @@ case 'more':offset+=30;listWords();break
 case 'del':fav.splice(i,1);persist();show('heart',true);break
 case 'fav':toggle(W[i]);listWords();break
 case 'heartQ':toggle(g.q.w);b.innerHTML=icon('heart',liked(g.q.w));break
-case 'back':if(g.end){finish();break}show('home');break
+case 'back':if(g.end){clearInterval(tick);clearTimeout(delay);g=null;show('games');break}show('home');break
 case 'resume':draw();break
 case 'again':begin(...previous);break
 case 'cat':begin('classic',i);break
@@ -208,6 +210,7 @@ let en=form.get('en').trim(),de=form.get('de').trim(),cat=form.get('cat').trim()
 if(!en||!de||W.some(w=>key(w)===key({en,de})))return toast('Bitte ein neues vollständiges Wortpaar eingeben.')
 W.unshift(make(en,de,cat));if(!cats.includes(cat))cats.push(cat);persist();show('words')
 }
+window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
 show('home')
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>toast('Offline-Modus nicht verfügbar.'))
 })()
