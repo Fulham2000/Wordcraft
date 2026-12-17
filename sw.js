@@ -1,4 +1,4 @@
-const C='wordcraft-springs-15';
+const C='wordcraft-springs-16';
 const core=['/','/index.html','/engine.js','/wordcraft-packs.js','/wordcraft-backup.js','/springs.js','/charts.js','/springs.css','/apple-touch-icon.png','/mascot-180.png','/mascot-192.png','/mascot-512.png','/mascot-original-transparent.png','/mascot-rebel-transparent.png','/manifest.webmanifest','/classic.html','/offline-ui-425.js','/theme-tests-434.js','/sentence-practice-425.js','/pdf-import.mjs','/pdf-pairs.mjs','/wordcraft-home-sharp-192.png','/wordcraft-home-sharp-180.png','/scene.svg','/still.svg','/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs','/rudi-approved-v37-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(core.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('wordcraft-springs-')&&key!==C)await caches.delete(key);await self.clients.claim()})()));
