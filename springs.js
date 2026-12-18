@@ -14,7 +14,13 @@ P.mistake=P.mistake===true
 const themeNames=['Palm Springs','Denver','Miami'];
 const mascots=[
  {id:'original',name:'Original',src:'/mascot-original-transparent.png'},
- {id:'rebel',name:'Rebel',src:'/mascot-rebel-transparent.png'}
+ {id:'rebel',name:'Rebel',src:'/mascot-rebel-transparent.png'},
+ {id:'ginger',name:'Ginger',src:'/mascot-60s-ginger.webp'},
+ {id:'cateye',name:'Cat Eye',src:'/mascot-60s-cateye.webp'},
+ {id:'outta',name:'Outta Sight',src:'/mascot-60s-outta.webp'},
+ {id:'groovy',name:'Groovy',src:'/mascot-60s-groovy.webp'},
+ {id:'opart',name:'Op Art',src:'/mascot-60s-opart.webp'},
+ {id:'hound',name:'Houndstooth',src:'/mascot-60s-hound.webp'}
 ];
 if(!mascots.some(m=>m.id===P.mascot))P.mascot='original';
 function mascotImage(id){
