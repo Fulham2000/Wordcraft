@@ -148,9 +148,9 @@ function pool(k,stage,n,easy){
 }
 function options(w){
  const safe=x=>usable(x)&&x!==w&&!overlaps(x.de,w.de)&&!overlaps(x.en,w.en)&&norm(deShort(x))!==norm(deShort(w))&&(typeof qualitySafe465!=='function'||qualitySafe465(w,x))
- const picked=[],take=list=>{for(const x of shuffle(list)){if(picked.length>=3)break;if(safe(x)&&!picked.some(p=>overlaps(p.de,x.de)||norm(deShort(p))===norm(deShort(x))))picked.push(x)}}
+ const picked=[],take=list=>{for(const x of shuffle(list)){if(picked.length>=2)break;if(safe(x)&&!picked.some(p=>overlaps(p.de,x.de)||norm(deShort(p))===norm(deShort(x))))picked.push(x)}}
  const all=W(),same=all.filter(x=>x.cat===w.cat)
- take(same.slice(0,400));if(picked.length<3)take(all.slice(0,1200))
+ take(same.slice(0,400));if(picked.length<2)take(all.slice(0,1200))
  return shuffle([w,...picked])
 }
 
@@ -175,22 +175,26 @@ function hub(k){
  ${fresh?'':btn('tourquit:'+k,'Show abbrechen','textAction')}
  ${s.wall.length?`<h2 class="cupHead">${E(c.wall)}<span>${s.wall.length}</span></h2>${polaroids(k)}`:''}</div>`
 }
-function optionButtons(){return `<div class="bossOpts">${m.opts.map((x,i)=>btn('tourpick:'+i,E(deShort(x)),'choice')).join('')}</div>`}
+function optionButtons(){return `<div class="bossOpts">${m.opts.map((x,i)=>btn('tourpick:'+i,`<i aria-hidden="true">${'ABC'[i]}</i><span>${E(deShort(x))}</span>`,'choice')).join('')}</div>`}
+// Fragekarte: Ausdruck groß, Nachricht mit markiertem Ausdruck darüber (5.0)
+function questionCard(kick,count,w,withMsg){
+ const p=phrase(w),text=withMsg?msg(w):'',at=text.toLowerCase().indexOf(p.toLowerCase())
+ const bubble=text&&text.trim().toLowerCase()!==p.toLowerCase()?`<p class="mogQMsg" lang="en">${at<0?E(text):E(text.slice(0,at))+'<mark>'+E(text.slice(at,at+p.length))+'</mark>'+E(text.slice(at+p.length))}</p>`:''
+ return `<section class="mogQ"><div class="mogQHead"><small>${kick}</small><small>${count}</small></div>${bubble}<p class="mogQAsk">Was bedeutet</p><h2 lang="en">${E(p)}</h2></section>`
+}
 function prepScreen(){
  const c=shows[m.key],[,dt]=c.stages[m.round],w=m.ids[m.j]
  return `<div class="mogPage" data-cup="${m.key}">${back('tour:'+m.key,c.name)}
- <section class="mogTop prepTop"><span class="mogFace" aria-hidden="true">${ic('star')}</span><span class="mogWho"><small>Warm-up · ${E(dt)}</small><b>${E(c.prep[1])}</b><span>Karte ${m.j+1} von 3 · ohne Risiko</span></span></section>
- <p class="mogAsk">Was bedeutet <b lang="en">${E(phrase(w))}</b>?</p>${optionButtons()}
+ <section class="mogTop prepTop mogSlim"><span class="mogFace" aria-hidden="true">${ic('star')}</span><span class="mogWho"><small>Warm-up · ${E(dt)}</small><b>${E(c.prep[1])}</b><span>ohne Risiko</span></span></section>
+ ${questionCard('Warm-up','Karte '+(m.j+1)+' / 3',w,false)}${optionButtons()}
  <p class="swResult" role="status" id="mogRes"></p>${btn('tourskip:'+m.key,'Warm-up überspringen','textAction prepSkip')}</div>`
 }
 function liveScreen(){
  const c=shows[m.key],[face,name,bio]=m.who,[,dt]=c.stages[m.round],w=m.ids[m.j],pct=Math.min(100,Math.round(100*m.hearts/(m.n*2)))
  return `<div class="mogPage" data-cup="${m.key}">${back('tour:'+m.key,c.name)}
- <section class="mogTop"><span class="mogFace" id="mogFace" aria-hidden="true">${face}</span><span class="mogWho"><small>${E(dt)} · ${E(c.stageWord)} ${m.round+1}/3</small><b>${E(name)}</b><span>${E(bio)}</span></span><span class="cupLive" aria-hidden="true"><i></i>Live</span></section>
- <div class="mogBar"><span aria-label="${m.hearts} ${E(c.plus[2])}">${c.plus[0]} ${m.hearts}</span><span aria-label="${m.red} von ${m.flags} ${E(c.minus[2])}">${c.minus[0].repeat(m.red)}${'<i class="slot"></i>'.repeat(Math.max(0,m.flags-m.red))}</span><span>Nachricht ${m.j+1}/${m.n}</span></div>
+ <section class="mogTop mogSlim"><span class="mogFace" id="mogFace" aria-hidden="true">${face}</span><span class="mogWho"><small>${E(dt)} · ${E(c.stageWord)} ${m.round+1}/3</small><b>${E(name)}</b><span class="mogBar"><span aria-label="${m.hearts} ${E(c.plus[2])}">${c.plus[0]} ${m.hearts}</span><span aria-label="${m.red} von ${m.flags} ${E(c.minus[2])}">${c.minus[0].repeat(m.red)}${'<i class="slot"></i>'.repeat(Math.max(0,m.flags-m.red))}</span></span></span><span class="cupLive" aria-hidden="true"><i></i>Live</span></section>
  <div class="cupMeter" role="img" aria-label="${E(c.meter)} ${pct} Prozent"><span>${E(c.meter)}</span><i style="--p:${pct}%"></i></div>
- <div class="mogChat" aria-live="polite">${m.chat.slice(-2).join('')}<div class="mogMsg them"><small>${E(name)}</small><b lang="en">${E(msg(w))}</b></div></div>
- <p class="mogAsk">Was meint ${E(name)} mit <b lang="en">${E(phrase(w))}</b>?</p>${optionButtons()}
+ ${questionCard(E(name)+' schreibt','Nachricht '+(m.j+1)+' / '+m.n,w,true)}${optionButtons()}
  <p class="swResult" role="status" id="mogRes"></p></div>`
 }
 function prepDoneScreen(){

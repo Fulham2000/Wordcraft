@@ -35,6 +35,8 @@ const icons={
  home:'M3 10L12 3 21 10V21H15V14H9V21H3Z',words:'M3 4H9Q12 4 12 7V21Q10 18 3 18ZM21 4H15Q12 4 12 7V21Q14 18 21 18Z',heart:'M12 21C9 18 2 14 2 8A5 5 0 0 1 12 7A5 5 0 0 1 22 8Q22 13 12 21Z',cup:'M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V20M7 21H17',chart:'M4 20V12M12 20V4M20 20V8',gear:'M3 7H8M12 7H21M3 17H13M17 17H21M12 7A2 2 0 1 1 8 7A2 2 0 1 1 12 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17',play:'M6 3L21 12 6 21Z',back:'M20 12H4M11 5L4 12 11 19',arrow:'M4 12H20M13 5L20 12 13 19',sound:'M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 4Q26 12 19 20'}
 icons.check='M4.5 12.5L9.5 17.5L19.5 6.5';icons.search='M10.5 4A6.5 6.5 0 1 1 10.5 17A6.5 6.5 0 1 1 10.5 4ZM15.2 15.7L20 20.5'
 const icon=(k,on=false)=>`<svg class="icon" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
+// Versionsnummer der App: wird unter Optionen rechts unten angezeigt; bei jedem Update erhöhen (dazu sw.js-Cache)
+const appVersion={n:'5.0',date:'18.12.2026'}
 const nav=[['home','Home'],['games','Play','play'],['cup','Loot'],['chart','Charts'],['gear','Optionen']]
 const games={
  daily:['Daily Five','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
@@ -135,7 +137,7 @@ mascotOptions(),
 choose('dir','Abfragerichtung',['EN → DE','DE → EN','Mix'])+'<h2>Rundenlänge</h2>'+tabs([5,10,20,30],'len',[5,10,20,30].indexOf(P.len))+toggle('auto','Bei Treffern automatisch weiter')+toggle('mistake','Mistake Mode')+note('Bevorzugt falsch beantwortete und noch unsichere Wörter in Quick Spin, Classic, Flip It und Themenrunden.')+'<h2>Tagesziel</h2>'+goalSteps()+line('words:all','Wortschatz',W.length.toLocaleString('de')+' Vokabeln · suchen, merken, hinzufügen'),
 toggle('voice','Englisch vorlesen')+toggle('sound','Antworttöne')+('vibrate' in navigator?toggle('haptic','Vibration'):'')+line('sample','Stimme testen','Keep it up!',icon('sound')),
 '<h2>Wordcraft · '+E(themeNames[P.look])+'</h2>'+note('Lernstand und Favoriten werden auf diesem Gerät gespeichert.')+line('backup','Sicherung herunterladen','Wörter, Lernstand, Favoriten und Charts')+line('import','Sicherung laden')+'<input hidden type="file" id="importNew" accept=".json"><a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>'+icon('arrow')+'</a>'
-][pane]
+][pane]+`<p class="versionMark"><b>Wordcraft · Version ${appVersion.n}</b><span>Stand ${appVersion.date}</span></p>`
 }
 function mascotOptions(){
  return '<h2>Maskottchen</h2>'+note('Begleitet dich in der Kopfzeile, auf Ergebnissen und in den Turnieren.')+
@@ -260,7 +262,7 @@ function say(s){try{let u=new SpeechSynthesisUtterance(s);configureEnglishVoice(
 function ask(){
 if(g.i>=g.ids.length||g.end&&Date.now()>=g.end)return finish()
 let w=g.ids[g.i],m=g.m
-let k=m==='hourglass'?'classic':['mix','death'].includes(m)?shuffle(['classic','flip','fake'])[0]:['fake','listen','gap','talk','spell','recall','flip'].includes(m)?m:P.dir===1||P.dir===2&&Math.random()<.5?'flip':'classic'
+let k=m==='hourglass'?'classic':['mix','death'].includes(m)?shuffle(['classic','flip'])[0]:['fake','listen','gap','talk','spell','recall','flip'].includes(m)?m:P.dir===1||P.dir===2&&Math.random()<.5?'flip':'classic'
 let flip=['flip','gap','spell'].includes(k)
 let ans=flip?w.en:cleanDe(w.de),prompt=flip?w.de:w.en
 // Distinct options: reject shared alternative translations and identical spellings.
@@ -268,13 +270,16 @@ const normAnswer=s=>String(s??'').trim().toLowerCase().replaceAll('’',"'").rep
 const alternatives=s=>String(s??'').split(/[;/]/).map(normAnswer).filter(Boolean);
 const overlaps=(a,b)=>{const p=alternatives(a),q=alternatives(b);return !p.length||!q.length||p.some(x=>q.includes(x))};
 let other=x=>!overlaps(x.en,w.en)&&!overlaps(x.de,w.de);
-let decoy=shuffle(W.filter(x=>x.cat===w.cat&&other(x)))[0]||W.find(other);
+let decoys=shuffle(W.filter(x=>x.cat===w.cat&&other(x))).slice(0,8);if(decoys.length<4)decoys=decoys.concat(shuffle(W.filter(other)).slice(0,8));
+let decoy=decoys[0];
 let bad=!flip&&w.wrong&&!overlaps(w.wrong,w.de)?w.wrong:flip?decoy?.en:decoy&&cleanDe(decoy.de);
+// 3 Antworten: eine zweite falsche Wahl, die sich weder mit der Lösung noch mit der ersten falschen überschneidet
+let bad2=decoys.map(x=>flip?x.en:cleanDe(x.de)).find(s=>s&&!overlaps(s,flip?w.en:w.de)&&!overlaps(s,ans)&&(!bad||!overlaps(s,bad)));
 if(!bad&&!['spell','recall'].includes(k)){k='recall';flip=false;ans=w.de;prompt=w.en}
 if(k==='gap'){let n=w.ex.toLowerCase().indexOf(w.en.toLowerCase());prompt=w.ex.slice(0,n)+' ___ '+w.ex.slice(n+w.en.length)}
 if(k==='spell'){let match=w.en.match(/[a-z]{3,}/i);prompt=w.de+' · '+w.en.replace(match[0],match[0][0]+' _'.repeat(match[0].length-1))}
-if(k==='fake'){prompt=w.en;ans=bad;bad=cleanDe(w.de)}
-g.q={w,k,prompt,ans,options:shuffle([ans,bad]),at:Date.now()}
+if(k==='fake'){prompt=w.en;ans=bad;bad=cleanDe(w.de);bad2=null}
+g.q={w,k,prompt,ans,options:shuffle(bad2?[ans,bad,bad2]:[ans,bad]),at:Date.now()}
 if(k!=='talk'&&!w.ephemeral){const sk=JSON.stringify([w.en.trim().toLowerCase(),w.de.trim().toLowerCase()]);seen[sk]=Math.max(Number(w.ok||0)+Number(w.bad||0),Number(seen[sk])||0)+1;try{localStorage.setItem(SEEN,JSON.stringify(seen))}catch{}}
 draw()
 if(k==='listen'||P.voice&&['classic','talk'].includes(k))say(w.en)
@@ -289,7 +294,7 @@ R.innerHTML=`<header>${btn('back',icon('back'),'')}<b>${E(g.name)}${g.slot?`<sma
 <section class="question"><div class="row"><div class="kicker">${label}</div>${k==='talk'?'':btn('heartQ',icon('heart',liked(w)),'round')}</div>
 <h1 class="${prompt.length>29?'long':''}">${done?E(w.en):k==='listen'&&!text?btn('speak',icon('sound')+' Anhören') :E(prompt)}</h1>
 <div class="row"><small>${E(w.cat)}</small>${k==='listen'&&!text&&!done?btn('text','Als Text'):done||!['spell','gap','flip'].includes(k)?btn('speak',icon('sound'),'round'):''}</div></section>`+
-(done?`<div class="panel feedback" role="status"><b class="verdict ${ok?'is-ok':'is-miss'}"><i class="${ok?'win':'miss'}" aria-hidden="true"></i>${ok?'Richtig!':'Lösung'}<span class="fb-mascot ${ok?'hop':'shake'}" aria-hidden="true">${mascotImage(P.mascot)}</span></b><h2>${E(cleanDe(w.de))}</h2>${w.hint?`<p class="fb-hint">${E(w.hint)}</p>`:''}${w.ex?note(w.ex):''}</div>`+btn('next',g.i===g.ids.length-1||!ok&&g.m==='death'?'Ergebnis':'Weiter '+icon('arrow'),'primary'):k==='recall'?reveal?`<div class="panel">${E(w.de)}</div><div class="grid">${btn('fail','Noch üben','primary')}${btn('pass','Gewusst','primary')}</div>`:btn('reveal','Lösung aufdecken','primary'):k==='spell'?'<form id="spell"><input class="full" name="solution" required aria-label="Ganzes englisches Wort" placeholder="Ganzes englisches Wort" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="primary">Prüfen</button></form>':options.map((s,i)=>btn('pick:'+i,`<i>${'AB'[i]}</i>${E(s)}`,'choice')).join(''))
+(done?`<div class="panel feedback" role="status"><b class="verdict ${ok?'is-ok':'is-miss'}"><i class="${ok?'win':'miss'}" aria-hidden="true"></i>${ok?'Richtig!':'Lösung'}<span class="fb-mascot ${ok?'hop':'shake'}" aria-hidden="true">${mascotImage(P.mascot)}</span></b><h2>${E(cleanDe(w.de))}</h2>${w.hint?`<p class="fb-hint">${E(w.hint)}</p>`:''}${w.ex?note(w.ex):''}</div>`+btn('next',g.i===g.ids.length-1||!ok&&g.m==='death'?'Ergebnis':'Weiter '+icon('arrow'),'primary'):k==='recall'?reveal?`<div class="panel">${E(w.de)}</div><div class="grid">${btn('fail','Noch üben','primary')}${btn('pass','Gewusst','primary')}</div>`:btn('reveal','Lösung aufdecken','primary'):k==='spell'?'<form id="spell"><input class="full" name="solution" required aria-label="Ganzes englisches Wort" placeholder="Ganzes englisches Wort" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="primary">Prüfen</button></form>':options.map((s,i)=>btn('pick:'+i,`<i>${'ABC'[i]}</i>${E(s)}`,'choice')).join(''))
 R.querySelector('header button').ariaLabel='Zurück'
 R.querySelector('[data-a=heartQ]')?.setAttribute('aria-label',liked(w)?'Aus Heavy entfernen':'In Heavy speichern')
 R.querySelector('[data-a=heartQ]')?.setAttribute('aria-pressed',String(liked(w)))
