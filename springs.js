@@ -95,7 +95,7 @@ function homeTopics(){
 function home(){
 return `<section class="quick-spin"><div class="quick-spin-copy"><h1>${g?'Weiter?':'Quick Spin'}</h1><small>${g?g.n+' von '+g.ids.length+' Karten':+P.len+' Karten · '+(P.mistake?'Mistake Mode':'dein Mix')}</small></div>${btn(g?'resume':'start:mix',g?'Fortsetzen':'Starten','chip on')}</section>
 <button class="strip full goal-strip" data-a="cup"><span>Tagesziel</span>${bar(day(),data.goal)}<strong>${day()} / ${+data.goal}</strong></button>
-<div class="grid power">${tile('games','play','Playground','Mini-Games')}${tile('charts','cup','Charts','Statistik & Rekorde')}</div>
+<div class="grid power">${tile('games','play','Playground','Turniere')}${tile('charts','cup','Charts','Statistik & Rekorde')}</div>
 ${line('start:daily','Daily Five','5 Karten · Fehler, Wiederholung, Neues','<i class="shape s1"></i>')}
 <div class="row"><h2>Deine Themen</h2>${btn('words:all','Alle '+W.length)}</div>
 ${tabs(groups,'group',group)}${homeTopics()}
@@ -124,9 +124,8 @@ function mascotOptions(){
 }
 function charts(){return title('Charts')+window.wordcraftCharts(P,seen)}
 function playground(){
- return title('Playground')+(cups?'<h2 class="cupSection">Turniere</h2>'+cups.cards()+'<h2>Spiele zum Üben</h2>':'')+Object.entries(games).map(([m,[t,s]],i)=>m==='hourglass'?
- `<button class="line" data-a="start:hourglass"><span><strong>${E(t)}</strong><small id="hourglass-slot">${E(hourglassPreview())}</small></span><i class="shape s${i%5}"></i></button>`:
- line('start:'+m,t,s,`<i class="shape s${i%5}"></i>`)).join('');
+ // Playground zeigt nur noch die Turniere; die Spiele bleiben im Code und über Home erreichbar (Quick Spin, Daily Five, Second Chance, Smart Repetition)
+ return title('Playground')+(cups?cups.cards():'');
 }
 function show(p,stay=false){
 clearTimeout(delay);clearInterval(tick);window.speechSynthesis?.cancel();page=p;style()
