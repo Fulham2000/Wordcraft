@@ -36,7 +36,7 @@ const icons={
 icons.check='M4.5 12.5L9.5 17.5L19.5 6.5';icons.search='M10.5 4A6.5 6.5 0 1 1 10.5 17A6.5 6.5 0 1 1 10.5 4ZM15.2 15.7L20 20.5'
 const icon=(k,on=false)=>`<svg class="icon" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
 // Versionsnummer der App: wird unter Optionen rechts unten angezeigt; bei jedem Update erhöhen (dazu sw.js-Cache)
-const appVersion={n:'5.0',date:'18.12.2026'}
+const appVersion={n:'5.1',date:'18.12.2026'}
 const nav=[['home','Home'],['games','Play','play'],['cup','Loot'],['chart','Charts'],['gear','Optionen']]
 const games={
  daily:['Daily Five','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
@@ -129,15 +129,30 @@ return title('Loot')+`<div class="panel"><div class="kicker">Heute richtig</div>
 const goalChoices=[30,50,100,150,200,300,500]
 function goalSteps(){const g0=+data.goal,list=goalChoices.includes(g0)?goalChoices:[...goalChoices,g0].sort((a,b)=>a-b);return `<div class="tabs goal-tabs">${list.map(n=>`<button data-a="goal:${n}" class="${n===g0?'on':''}" aria-pressed="${n===g0}">${n}</button>`).join('')}</div>`}
 function options(){
-const choose=(k,t,items)=>`<h2>${t}</h2>`+tabs(items,'opt:'+k,P[k])
+// Optionen im Aufbau von Chufflet (5.1): Kennzeile, Titel, vier Reiter, Karten mit Auswahl-Leisten und Schaltern, Version rechts unten
+if(!(pane>=0&&pane<=3))pane=0
+const seg=(items,a,n,label)=>`<div class="selectLine" role="group" aria-label="${E(label)}">${items.map((x,i)=>`<button data-a="${a}:${i}" aria-pressed="${i===n}">${E(x)}</button>`).join('')}</div>`
+const choose=(k,t,items)=>`<p class="lookLabel">${t}</p>`+seg(items,'opt:'+k,P[k],t)
 const toggle=(k,t)=>`<label class="line switch-row"><span>${t}</span><input type="checkbox" role="switch" class="switch" data-k="${k}" ${P[k]?'checked':''}></label>`
-return title('Optionen')+tabs(['Look','Maskottchen','Lernen','Töne','App'],'pane',pane)+[
-choose('look','Farbwelt',themeNames)+(P.look===1?toggle('snow','Schneefall')+(P.snow&&!P.motion?note('Schneefall benötigt aktivierte Animationen.'): ''): '')+choose('size','Schrift',['Normal','Groß','XL'])+toggle('motion','Animationen'),
-mascotOptions(),
-choose('dir','Abfragerichtung',['EN → DE','DE → EN','Mix'])+'<h2>Rundenlänge</h2>'+tabs([5,10,20,30],'len',[5,10,20,30].indexOf(P.len))+toggle('auto','Bei Treffern automatisch weiter')+toggle('mistake','Mistake Mode')+note('Bevorzugt falsch beantwortete und noch unsichere Wörter in Quick Spin, Classic, Flip It und Themenrunden.')+'<h2>Tagesziel</h2>'+goalSteps()+line('words:all','Wortschatz',W.length.toLocaleString('de')+' Vokabeln · suchen, merken, hinzufügen'),
-toggle('voice','Englisch vorlesen')+toggle('sound','Antworttöne')+('vibrate' in navigator?toggle('haptic','Vibration'):'')+line('sample','Stimme testen','Keep it up!',icon('sound')),
-'<h2>Wordcraft · '+E(themeNames[P.look])+'</h2>'+note('Lernstand und Favoriten werden auf diesem Gerät gespeichert.')+line('backup','Sicherung herunterladen','Wörter, Lernstand, Favoriten und Charts')+line('import','Sicherung laden')+'<input hidden type="file" id="importNew" accept=".json"><a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>'+icon('arrow')+'</a>'
-][pane]+`<p class="versionMark"><b>Wordcraft · Version ${appVersion.n}</b><span>Stand ${appVersion.date}</span></p>`
+const card=(h,body,cls='')=>`<section class="optBox${cls}"><h3>${h}</h3>${body}</section>`
+const lens=[5,10,20,30],g0=+data.goal,goals=goalChoices.includes(g0)?goalChoices:[...goalChoices,g0].sort((a,b)=>a-b)
+const preview=`<div class="lookPreview" aria-hidden="true"><div><small>${E(themeNames[P.look])}</small><strong>Keep it up!</strong><span>Weiter so! · Live-Vorschau</span></div><span class="pic">${mascotImage(P.mascot)}</span></div>`
+return `<div class="settings"><small class="secKick">${icon('gear')}Einstellungen</small><div class="page-title optTitle"><h1>Optionen</h1></div>`+
+`<div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','Daten'].map((x,i)=>`<button data-a="pane:${i}" aria-pressed="${i===pane}">${x}</button>`).join('')}</div>`+
+[
+preview+card('Stil',choose('look','Farbwelt',themeNames)+(P.look===1?toggle('snow','Schneefall')+(P.snow&&!P.motion?note('Schneefall benötigt aktivierte Animationen.'):''):'')+choose('size','Schrift',['Normal','Groß','XL']),' lookSec')+
+card('Maskottchen',note('Begleitet dich in der Kopfzeile, auf Ergebnissen und in den Turnieren.')+`<div class="mascotGrid">${mascots.map(m=>`<button class="mascotTile" data-a="mascot:${m.id}" aria-pressed="${P.mascot===m.id}">${mascotImage(m.id)}<span>${E(m.name)}</span></button>`).join('')}</div>`)+
+card('Bewegung',toggle('motion','Animationen')+note('Wenn am Gerät „Bewegung reduzieren“ aktiv ist, bleiben Animationen aus.')),
+card('Abfrage',choose('dir','Abfragerichtung',['EN → DE','DE → EN','Mix'])+'<p class="lookLabel">Rundenlänge</p>'+seg(lens.map(String),'len',lens.indexOf(P.len),'Rundenlänge'))+
+card('Antworten',toggle('auto','Bei Treffern automatisch weiter')+toggle('mistake','Mistake Mode')+note('Bevorzugt falsch beantwortete und noch unsichere Wörter in Quick Spin, Classic, Flip It und Themenrunden.'))+
+card('Tagesziel',`<div class="selectLine goalLine" role="group" aria-label="Tagesziel">${goals.map(n=>`<button data-a="goal:${n}" aria-pressed="${n===g0}">${n}</button>`).join('')}</div>`+note('Richtige Antworten pro Tag.'))+
+card('Wortschatz',line('words:all','Alle Vokabeln',W.length.toLocaleString('de')+' Vokabeln · suchen, merken, hinzufügen')),
+card('Aussprache',toggle('voice','Englisch vorlesen')+btn('sample',icon('sound')+'Stimme testen','sample'))+
+card('Antworttöne',toggle('sound','Töne bei richtig und falsch')+('vibrate' in navigator?toggle('haptic','Vibration'):'')),
+card('Lokale Daten',note('Lernstand und Favoriten werden nur auf diesem Gerät gespeichert. Wenn du Browserdaten löschst oder das Gerät wechselst, brauchst du eine Sicherung.'))+
+card('Backup',note('Wörter, Lernstand, Favoriten und Charts als Datei.')+`<div class="backupRow">${btn('backup','Sicherung herunterladen','sample')}${btn('import','Sicherung laden','sample')}</div><input hidden type="file" id="importNew" accept=".json">`)+
+card('Über Wordcraft',`<p class="optText">Englisch–Deutsch-Vokabeln mit ${W.length.toLocaleString('de')} Karten, Turnieren und Charts.</p><a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>${icon('arrow')}</a>`)
+][pane]+`<p class="versionMark"><b>Wordcraft · Version ${appVersion.n}</b><span>Stand ${appVersion.date}</span></p></div>`
 }
 function mascotOptions(){
  return '<h2>Maskottchen</h2>'+note('Begleitet dich in der Kopfzeile, auf Ergebnissen und in den Turnieren.')+
