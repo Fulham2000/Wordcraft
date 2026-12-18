@@ -27,6 +27,7 @@ if(!Array.isArray(fav))fav=[]
 fav=fav.filter(w=>w&&typeof w.en==='string'&&typeof w.de==='string')
 const icons={
  home:'M3 10L12 3 21 10V21H15V14H9V21H3Z',words:'M3 4H9Q12 4 12 7V21Q10 18 3 18ZM21 4H15Q12 4 12 7V21Q14 18 21 18Z',heart:'M12 21C9 18 2 14 2 8A5 5 0 0 1 12 7A5 5 0 0 1 22 8Q22 13 12 21Z',cup:'M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V20M7 21H17',chart:'M4 20V12M12 20V4M20 20V8',gear:'M3 7H8M12 7H21M3 17H13M17 17H21M12 7A2 2 0 1 1 8 7A2 2 0 1 1 12 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17',play:'M6 3L21 12 6 21Z',back:'M20 12H4M11 5L4 12 11 19',arrow:'M4 12H20M13 5L20 12 13 19',sound:'M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 4Q26 12 19 20'}
+icons.check='M4.5 12.5L9.5 17.5L19.5 6.5';icons.search='M10.5 4A6.5 6.5 0 1 1 10.5 17A6.5 6.5 0 1 1 10.5 4ZM15.2 15.7L20 20.5'
 const icon=(k,on=false)=>`<svg class="icon" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
 const nav=[['home','Home'],['games','Play','play'],['cup','Loot'],['chart','Charts'],['gear','Optionen']]
 const games={
@@ -57,7 +58,7 @@ const btn=(a,t,c='chip')=>`<button class="${c}" data-a="${a}">${t}</button>`
 const line=(a,t,s='',end=icon('arrow'))=>btn(a,`<span><strong>${E(t)}</strong><small>${E(s)}</small></span>${end}`,'line')
 const tile=(a,k,t,s)=>btn(a,`${typeof k==='string'?icon(k):`<i class="shape s${k%5}"></i>`}<span><b>${E(t)}</b><small>${E(s)}</small></span>`,'block')
 const tabs=(list,a,n)=>`<div class="tabs">${list.map((x,i)=>`<button data-a="${a}:${i}" class="${i===n?'on':''}" aria-pressed="${i===n}">${E(x)}</button>`).join('')}</div>`
-const title=(t,to='home',label='Home')=>`<div class="row page-title"><h1>${t}</h1>${btn(to,label)}</div>`
+const title=(t,to,label)=>`<div class="page-title">${to&&label?btn(to,icon('back')+'<span>'+E(label)+'</span>','chip back-chip'):''}<h1>${t}</h1></div>`
 const note=t=>`<p class="note">${E(t)}</p>`
 // Turniere (wordcraft-cups.js): Antworten zählen wie in den anderen Spielen für Lernstand, Tagesziel und XP
 function record(w,ok,ms,game,sessionId,target){
@@ -67,7 +68,7 @@ function record(w,ok,ms,game,sessionId,target){
  H.push({id:w.id,ok,date:today(),sessionId,sessionTarget:target,mode:'en-de',game,ms})
  noteTrainingHour(ok);medalForAnswer(ok,today());sound(ok);persist()
 }
-const cups=window.wordcraftCups?window.wordcraftCups({words:()=>W,btn,note,icon,toast,show,record,difficulty:w=>vocabularyDifficulty(w),page:()=>page,mascotSrc:()=>(mascots.find(m=>m.id===P.mascot)||mascots[0]).src}):null
+const cups=window.wordcraftCups?window.wordcraftCups({words:()=>W,btn,note,icon,toast,show,record,difficulty:w=>vocabularyDifficulty(w),page:()=>page,mascotSrc:()=>(mascots.find(m=>m.id===P.mascot)||mascots[0]).src,mascotId:()=>P.mascot,cleanDe,fanfare:()=>{if(P.sound)tones([523,659,784,1047],.11,.32)}}):null
 function toast(t){clearTimeout(msg);$('toast').textContent=t;msg=setTimeout(()=>$('toast').textContent='',2900)}
 function persist(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(F,JSON.stringify(fav));localStorage.setItem(SEEN,JSON.stringify(seen));save();if(!storageOK)throw Error()}catch{toast('Speicher voll. Bitte Lernstand sichern.')}}
 function style(){
@@ -75,12 +76,12 @@ document.body.dataset.look=P.look;
 document.title='Wordcraft · '+themeNames[P.look];
 document.body.classList.toggle('still',!P.motion);
 document.body.style.fontSize=([16,18,20][P.size]||16)+'px';
-const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',['#F4F1EA','#E8F1F8','#FFF1EE'][P.look]);
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',(dark?['#16140F','#0C1824','#1A1215']:['#F4F1EA','#E8F1F8','#FFF1EE'])[P.look]);
 const snow=$('snowfall');if(snow){const enabled=P.look===1&&P.snow&&P.motion;snow.hidden=!enabled;if(enabled&&!snow.children?.length){snow.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--d:${3+i%5}px;--t:${8+i%8}s;--delay:-${(i*7)%17}s;--drift:${(i%2?1:-1)*(12+i%5*7)}px"></i>`).join('')}}
 }
 // Keep the first six cards in the same order, including within a topic filter.
 function homeTopics(){
- const entries=cats.map((cat,i)=>({cat,i})).filter(({cat})=>!group||section(cat)===group);
+ const entries=cats.map((cat,i)=>({cat,i})).filter(({cat})=>(!group||section(cat)===group)&&W.filter(w=>w.cat===cat).length>=20);
  const render=({cat,i})=>{const a=W.filter(w=>w.cat===cat);return tile('cat:'+i,i,cat,a.filter(w=>w.ok||w.bad).length+' / '+a.length+' geübt')};
  const visible=entries.slice(0,6),extra=entries.slice(6);
  return '<div class="grid topic-grid">'+visible.map(render).join('')+'</div>'+
@@ -94,63 +95,89 @@ function homeTopics(){
 }
 function home(){
 return `<section class="quick-spin"><div class="quick-spin-copy"><h1>${g?'Weiter?':'Quick Spin'}</h1><small>${g?g.n+' von '+g.ids.length+' Karten':+P.len+' Karten · '+(P.mistake?'Mistake Mode':'dein Mix')}</small></div>${btn(g?'resume':'start:mix',g?'Fortsetzen':'Starten','chip on')}</section>
-<button class="strip full goal-strip" data-a="cup"><span>Tagesziel</span>${bar(day(),data.goal)}<strong>${day()} / ${+data.goal}</strong></button>
-<div class="grid power">${tile('games','play','Playground','Turniere')}${tile('charts','cup','Charts','Statistik & Rekorde')}</div>
-${line('start:daily','Daily Five','5 Karten · Fehler, Wiederholung, Neues','<i class="shape s1"></i>')}
+${goalRing()}
+<div class="grid power">${tile('games','play','Playground','Turniere')}${tile('charts','chart','Charts','Rekorde')}</div>
+${dailyCard()}
 <div class="row"><h2>Deine Themen</h2>${btn('words:all','Alle '+W.length)}</div>
 ${tabs(groups,'group',group)}${homeTopics()}
-<h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}<a class="line" href="classic.html?view=tests">Harvard & The League ${icon('arrow')}</a>`
+<h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}<a class="line" href="classic.html?view=tests"><span><strong>Harvard & The League</strong><small>Tests in Wordcraft Classic</small></span>${icon('arrow')}</a>`
 }
+function goalRing(){
+ const d=day(),goal=+data.goal,f=Math.min(1,d/Math.max(1,goal)),r=19,c=2*Math.PI*r
+ return `<button class="goal-ring" data-a="cup" aria-label="Tagesziel ${d} von ${goal}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="${r}" class="ring-bg"/><circle cx="24" cy="24" r="${r}" class="ring-fg" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-f)).toFixed(1)}"/></svg><span><strong>Tagesziel</strong><small>${f>=1?'Geschafft! Alles ab jetzt ist Bonus.':'Noch '+(goal-d)+' richtige Antworten'}</small></span><b>${d.toLocaleString('de')} / ${goal.toLocaleString('de')}</b></button>`
+}
+function dailyCard(){
+ const done=Math.min(5,new Set(H.filter(a=>a.date===today()&&a.game==='daily').map(a=>a.id)).size)
+ return `<button class="daily-card" data-a="start:daily"><i class="shape s1" aria-hidden="true"></i><span><strong>Daily Five</strong><small>5 Karten · Fehler, Wiederholung, Neues</small></span><b class="daily-count${done>=5?' done':''}">${done>=5?'✓':done+' / 5'}</b></button>`
+}
+// Zusammengeführte Übersetzungen ("a; b / c, b") lesbar anzeigen: jede Bedeutung einmal
+function cleanDe(de){const seen=new Set(),out=[];String(de??'').split(/\s+\/\s+|\s*;\s*/).flatMap(x=>x.split(/\s*,\s*/)).forEach(part=>{const t=part.trim(),k=t.toLowerCase();if(t&&!seen.has(k)){seen.add(k);out.push(t)}});return out.join(', ')||String(de??'')}
 const savedWords=()=>fav.map(f=>W.find(w=>key(w)===key(f))||{...f,ephemeral:true})
+const medal=c=>`<svg class="medal medal-${c}" viewBox="0 0 32 32" aria-hidden="true"><path class="medal-band" d="M10 2h5l3 9h-5zM22 2h-5l-3 9h5z"/><circle class="medal-disc" cx="16" cy="20" r="9"/><circle class="medal-rim" cx="16" cy="20" r="6.2"/><path class="medal-star" d="M16 15.6l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z"/></svg>`
 function loot(){
 let best=0,n=0;H.forEach(a=>{n=a.ok?n+1:0;best=Math.max(best,n)})
-return title('Loot')+`<div class="panel"><div class="kicker">Heute richtig</div><div class="big">${day()} / ${+data.goal}</div>${bar(day(),data.goal)}${note('Beste Serie · '+best+' richtige Antworten')}</div><h2>Tagesmedaillen</h2>`+[[30,'Bronze'],[50,'Silber'],[100,'Platin'],[500,'Kryptonite']].map(([m,t],i)=>`<div class="line"><i class="shape s${i}"></i><b>${t}</b>${bar(day(),m)}${day()>=m?'✓':m}</div>`).join('')+line('charts','Charts','Deine Runden mit Datum')+(cups?cups.vitrine():'')
+return title('Loot')+`<div class="panel"><div class="kicker">Heute richtig</div><div class="big">${day()} / ${+data.goal}</div>${bar(day(),data.goal)}${note('Beste Serie · '+best+' richtige Antworten')}</div><h2>Tagesmedaillen</h2>`+[[30,'Bronze','bronze'],[50,'Silber','silver'],[100,'Platin','platinum'],[500,'Kryptonite','krypto']].map(([m,t,c])=>`<div class="line medal-row${day()>=m?' won':''}">${medal(c)}<b>${t}</b>${bar(day(),m)}<span class="medal-goal">${day()>=m?'✓':m}</span></div>`).join('')+(cups?cups.vitrine():'')
 }
+const goalChoices=[30,50,100,150,200,300,500]
+function goalSteps(){const g0=+data.goal,list=goalChoices.includes(g0)?goalChoices:[...goalChoices,g0].sort((a,b)=>a-b);return `<div class="tabs goal-tabs">${list.map(n=>`<button data-a="goal:${n}" class="${n===g0?'on':''}" aria-pressed="${n===g0}">${n}</button>`).join('')}</div>`}
 function options(){
 const choose=(k,t,items)=>`<h2>${t}</h2>`+tabs(items,'opt:'+k,P[k])
-const toggle=(k,t)=>`<label class="line">${t}<input type="checkbox" data-k="${k}" ${P[k]?'checked':''}></label>`
-return title('Optionen','words:all','Wörter')+tabs(['Look','Maskottchen','Lernen','Töne','App'],'pane',pane)+[
+const toggle=(k,t)=>`<label class="line switch-row"><span>${t}</span><input type="checkbox" role="switch" class="switch" data-k="${k}" ${P[k]?'checked':''}></label>`
+return title('Optionen')+tabs(['Look','Maskottchen','Lernen','Töne','App'],'pane',pane)+[
 choose('look','Farbwelt',themeNames)+(P.look===1?toggle('snow','Schneefall')+(P.snow&&!P.motion?note('Schneefall benötigt aktivierte Animationen.'): ''): '')+choose('size','Schrift',['Normal','Groß','XL'])+toggle('motion','Animationen'),
 mascotOptions(),
-choose('dir','Abfragerichtung',['EN → DE','DE → EN','Mix'])+'<h2>Rundenlänge</h2>'+tabs([5,10,20,30],'len',[5,10,20,30].indexOf(P.len))+toggle('auto','Bei Treffern automatisch weiter')+toggle('mistake','Mistake Mode')+note('Bevorzugt falsch beantwortete und noch unsichere Wörter in Quick Spin, Classic, Flip It und Themenrunden.')+`<label class="line">Tagesziel<input id="goalNew" type="number" min="1" max="5000" value="${+data.goal}" style="width:100px"></label>`,
-toggle('voice','Englisch vorlesen')+toggle('sound','Antworttöne')+toggle('haptic','Vibration, wenn unterstützt')+line('sample','Stimme testen','Keep it up!',icon('sound')),
-'<h2>Wordcraft · '+E(themeNames[P.look])+'</h2>'+note('Lernstand und Favoriten werden auf diesem Gerät gespeichert.')+line('backup','Sicherung herunterladen','Wörter, Lernstand, Favoriten und Charts')+line('import','Sicherung laden')+'<input hidden type="file" id="importNew" accept=".json"><a class="line" href="classic.html">Wordcraft Classic '+icon('arrow')+'</a>'
+choose('dir','Abfragerichtung',['EN → DE','DE → EN','Mix'])+'<h2>Rundenlänge</h2>'+tabs([5,10,20,30],'len',[5,10,20,30].indexOf(P.len))+toggle('auto','Bei Treffern automatisch weiter')+toggle('mistake','Mistake Mode')+note('Bevorzugt falsch beantwortete und noch unsichere Wörter in Quick Spin, Classic, Flip It und Themenrunden.')+'<h2>Tagesziel</h2>'+goalSteps()+line('words:all','Wortschatz',W.length.toLocaleString('de')+' Vokabeln · suchen, merken, hinzufügen'),
+toggle('voice','Englisch vorlesen')+toggle('sound','Antworttöne')+('vibrate' in navigator?toggle('haptic','Vibration'):'')+line('sample','Stimme testen','Keep it up!',icon('sound')),
+'<h2>Wordcraft · '+E(themeNames[P.look])+'</h2>'+note('Lernstand und Favoriten werden auf diesem Gerät gespeichert.')+line('backup','Sicherung herunterladen','Wörter, Lernstand, Favoriten und Charts')+line('import','Sicherung laden')+'<input hidden type="file" id="importNew" accept=".json"><a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>'+icon('arrow')+'</a>'
 ][pane]
 }
 function mascotOptions(){
- return '<h2>Maskottchen</h2>'+note('Nur für das kleine Bild links oben auf Home.')+
+ return '<h2>Maskottchen</h2>'+note('Begleitet dich in der Kopfzeile, auf Ergebnissen und in den Turnieren.')+
  '<div class="panel mascot-preview"><div class="logo">'+mascotImage(P.mascot)+'Wordcraft</div></div>'+
- mascots.map(m=>`<button class="line mascot-select" data-a="mascot:${m.id}" aria-pressed="${P.mascot===m.id}">${mascotImage(m.id)}<strong>${E(m.name)}</strong>${P.mascot===m.id?'<span class="mascot-active">Aktiv</span>':icon('arrow')}</button>`).join('');
+ mascots.map(m=>`<button class="line mascot-select" data-a="mascot:${m.id}" aria-pressed="${P.mascot===m.id}">${mascotImage(m.id)}<strong>${E(m.name)}</strong>${P.mascot===m.id?'<span class="mascot-check" aria-label="Aktiv">'+icon('check')+'</span>':''}</button>`).join('');
 }
 function charts(){return title('Charts')+window.wordcraftCharts(P,seen)}
 function playground(){
  // Playground zeigt nur noch die Turniere; die Spiele bleiben im Code und über Home erreichbar (Quick Spin, Daily Five, Second Chance, Smart Repetition)
  return title('Playground')+(cups?cups.cards():'');
 }
-function show(p,stay=false){
+function topBar(p){return `<header class="topbar">${btn('home',mascotImage(P.mascot)+'<span>Wordcraft</span>','logo')}<b class="bar-title" aria-hidden="true"></b>${btn('cup',(hits()*10+(cups?.xp()||0)).toLocaleString('de')+' XP','xp')}</header>`}
+function navBar(p){D.innerHTML=nav.map(([a,t,k=a])=>{const active=p===a||a==='games'&&p==='tour'||a==='chart'&&p==='charts'||a==='gear'&&['words','add'].includes(p);return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(k)}<span>${E(t)}</span></button>`}).join('')}
+// Großer Titel schrumpft beim Scrollen in die Kopfzeile (wie in iOS)
+let titleWatch
+function watchTitle(){
+ titleWatch?.disconnect();const h=R.querySelector('.page-title h1'),bar=R.querySelector('.topbar');if(!h||!bar||!('IntersectionObserver' in window))return
+ bar.querySelector('.bar-title').textContent=h.textContent
+ titleWatch=new IntersectionObserver(([e])=>bar.classList.toggle('compact',!e.isIntersecting&&e.boundingClientRect.top<80),{rootMargin:'-64px 0px 0px 0px'});titleWatch.observe(h)
+}
+// Bereiche einheitlich: aktiven Reiter ins Bild rücken, Reiterleisten mit Ausblendung am Rand
+function fitTabs(){R.querySelectorAll('.tabs').forEach(t=>{const on=t.querySelector('.on');if(on)t.scrollLeft=Math.max(0,on.offsetLeft-t.offsetLeft-50);const edge=()=>{t.classList.toggle('fade-end',t.scrollLeft+t.clientWidth<t.scrollWidth-4);t.classList.toggle('fade-start',t.scrollLeft>4)};edge();t.onscroll=edge})}
+function show(p,stay=false){const changed=p!==page
 clearTimeout(delay);clearInterval(tick);window.speechSynthesis?.cancel();page=p;style()
-R.className='page-'+p;D.hidden=false
-D.innerHTML=nav.map(([a,t,k=a])=>{const active=p===a||a==='games'&&p==='tour'||a==='chart'&&p==='charts'||a==='gear'&&['words','add'].includes(p);return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(k)}<span>${E(t)}</span></button>`}).join('')
-R.innerHTML=`<header>${btn('home',(p==='home'?mascotImage(P.mascot):'')+'Wordcraft','logo')}${btn('cup',(hits()*10+(cups?.xp()||0)).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:playground,tour:()=>cups?cups.view():playground(),words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
+R.className='page-'+p+(stay||!changed?'':' enter');D.hidden=false
+navBar(p)
+R.innerHTML=topBar(p)+({home,cup:loot,chart:charts,gear:options,charts,games:playground,tour:()=>cups?cups.view():playground(),words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
 if(p==='words')listWords()
 if(p==='tour'&&cups?.playing()){D.hidden=true;R.classList.add('cup-playing')}
 if(p==='games')tick=setInterval(()=>{const el=$('hourglass-slot');if(el)el.textContent=hourglassPreview()},15000)
-if(p==='home'||p==='gear')R.querySelectorAll('.tabs .on').forEach(el=>{el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-50)})
+fitTabs();watchTitle()
 if(!stay)window.scrollTo(0,0)
 if(p==='tour')cups?.drawn()
 }
 function wordsPage(){
  const heavy=wordFilter==='heavy';
- return title('Wortschatz',wordReturn,wordReturn==='gear'?'Optionen':'Home')+`<div class="word-tools"><div class="tabs word-tabs"><button data-a="wordtab:all" class="${heavy?'':'on'}" aria-pressed="${!heavy}">Alle · ${W.length}</button><button data-a="wordtab:heavy" class="${heavy?'on':''}" aria-pressed="${heavy}">${icon('heart',heavy)}<span id="heavy-count">Heavy · ${fav.length}</span></button></div><div class="row word-search"><input placeholder="Englisch oder Deutsch" class="full" id="find" type="search" aria-label="Wortschatz durchsuchen" value="${E(wordSearch)}">${btn('add','+ Neu')}</div></div><div id="results"></div>`;
+ return title('Wortschatz',wordReturn,wordReturn==='gear'?'Optionen':'Home')+`<div class="word-tools"><div class="tabs word-tabs"><button data-a="wordtab:all" class="${heavy?'':'on'}" aria-pressed="${!heavy}">Alle · ${W.length}</button><button data-a="wordtab:heavy" class="${heavy?'on':''}" aria-pressed="${heavy}">${icon('heart',heavy)}<span id="heavy-count">Heavy · ${fav.length}</span></button></div><div class="row word-search"><span class="search-field">${icon('search')}<input placeholder="Englisch oder Deutsch" class="full" id="find" type="search" aria-label="Wortschatz durchsuchen" value="${E(wordSearch)}"></span>${btn('add','+ Neu')}</div></div><div id="results"></div>`;
 }
+let moreWatch
+function autoMore(){moreWatch?.disconnect();const m=R.querySelector('.more-words');if(!m||!('IntersectionObserver' in window))return;moreWatch=new IntersectionObserver(([e])=>{if(e.isIntersecting){moreWatch.disconnect();offset+=30;listWords()}},{rootMargin:'0px 0px 400px 0px'});moreWatch.observe(m)}
 function listWords(){
  const find=$('find');if(!find)return;wordSearch=find.value;const term=wordSearch.trim().toLowerCase(),heavy=wordFilter==='heavy';
  const source=heavy?savedWords():W;
  const rows=source.map((w,i)=>({w,i})).filter(({w})=>(w.en+' '+w.de).toLowerCase().includes(term));
  const count=$('heavy-count');if(count)count.textContent='Heavy · '+fav.length;
  const action=heavy?'favSaved':'fav';
- const row=({w,i})=>`<article class="line word-row"><div class="word-copy"><strong lang="en">${E(w.en)}</strong><small>${E(w.de)}</small></div><button class="round word-fav${liked(w)?' is-saved':''}" data-a="${action}:${i}" aria-pressed="${liked(w)}" aria-label="${E((liked(w)?'Aus Heavy entfernen: ':'In Heavy speichern: ')+w.en)}">${icon('heart',liked(w))}</button></article>`;
- $('results').innerHTML=(heavy&&fav.length?btn('start:fav','Alle Favoriten üben','primary word-practice'):'')+note(rows.length+' Treffer')+(heavy&&!fav.length?note('Tippe auf das Herz einer Fragekarte oder einer Vokabel, um sie hier zu sammeln.'):'')+rows.slice(0,offset+30).map(row).join('')+(rows.length>offset+30?btn('more','Mehr anzeigen','primary'):'');
+ const row=({w,i})=>`<article class="line word-row"><div class="word-copy"><strong lang="en">${E(w.en)}</strong><small>${E(cleanDe(w.de))}</small></div><button class="round word-fav${liked(w)?' is-saved':''}" data-a="${action}:${i}" aria-pressed="${liked(w)}" aria-label="${E((liked(w)?'Aus Heavy entfernen: ':'In Heavy speichern: ')+w.en)}">${icon('heart',liked(w))}</button></article>`;
+ $('results').innerHTML=(heavy&&fav.length?btn('start:fav','Alle Favoriten üben','primary word-practice'):'')+note(rows.length+' Treffer')+(heavy&&!fav.length?note('Tippe auf das Herz einer Fragekarte oder einer Vokabel, um sie hier zu sammeln.'):'')+rows.slice(0,offset+30).map(row).join('')+(rows.length>offset+30?btn('more','Mehr anzeigen','primary more-words'):'');autoMore()
 }
 const due=w=>w.reviewDue&&w.reviewDue<=today(),ago=n=>shiftDate(today(),-n)
 // The clock uses the device's local time; a round keeps its starting level.
@@ -216,10 +243,12 @@ let name=cat!==undefined?cats[cat]:games[m]?.[0]||({fav:'Heavy',due:'Smart Repet
 previous=[m,cat,origin];g={name,m,cat,origin,originFilter:wordFilter,ids,i:0,n:0,correct:0,combo:0,begin:Date.now(),end:m==='rush'?Date.now()+60000:0,id:uid(),slot,focus}
 ask()
 }
+// Zwei kurze, weiche Sinustöne mit Ein- und Ausblendung statt eines Piepsers
+function tones(list,gap=.085,len=.22){try{ctx??=new AudioContext();ctx.resume();const t0=ctx.currentTime;list.forEach((f,i)=>{const a=ctx.createOscillator(),v=ctx.createGain(),t=t0+i*gap;a.type='sine';a.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.06,t+.012);v.gain.exponentialRampToValueAtTime(.0008,t+len);a.connect(v);v.connect(ctx.destination);a.start(t);a.stop(t+len+.02)})}catch{}}
 function sound(ok){
 if(P.haptic)navigator.vibrate?.(ok?12:35)
 if(!P.sound)return
-try{ctx??=new AudioContext();ctx.resume();let a=ctx.createOscillator(),v=ctx.createGain();a.connect(v);v.connect(ctx.destination);a.frequency.value=ok?520:220;a.frequency.setValueAtTime(ok?780:165,ctx.currentTime+.09);v.gain.value=.05;v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.26);a.start();a.stop(ctx.currentTime+.28)}catch{}
+tones(ok?[659,988]:[392,294])
 }
 function say(s){try{let u=new SpeechSynthesisUtterance(s);configureEnglishVoice(u);u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))toast('Keine Stimme verfügbar. Nutze die Textansicht.')};speechSynthesis.cancel();speechSynthesis.speak(u)}catch{toast('Sprachausgabe nicht verfügbar.')}}
 function ask(){
@@ -227,18 +256,18 @@ if(g.i>=g.ids.length||g.end&&Date.now()>=g.end)return finish()
 let w=g.ids[g.i],m=g.m
 let k=m==='hourglass'?'classic':['mix','death'].includes(m)?shuffle(['classic','flip','fake'])[0]:['fake','listen','gap','talk','spell','recall','flip'].includes(m)?m:P.dir===1||P.dir===2&&Math.random()<.5?'flip':'classic'
 let flip=['flip','gap','spell'].includes(k)
-let ans=flip?w.en:w.de,prompt=flip?w.de:w.en
+let ans=flip?w.en:cleanDe(w.de),prompt=flip?w.de:w.en
 // Distinct options: reject shared alternative translations and identical spellings.
 const normAnswer=s=>String(s??'').trim().toLowerCase().replaceAll('’',"'").replace(/[.!?]+$/,'');
 const alternatives=s=>String(s??'').split(/[;/]/).map(normAnswer).filter(Boolean);
 const overlaps=(a,b)=>{const p=alternatives(a),q=alternatives(b);return !p.length||!q.length||p.some(x=>q.includes(x))};
 let other=x=>!overlaps(x.en,w.en)&&!overlaps(x.de,w.de);
 let decoy=shuffle(W.filter(x=>x.cat===w.cat&&other(x)))[0]||W.find(other);
-let bad=!flip&&w.wrong&&!overlaps(w.wrong,w.de)?w.wrong:decoy?.[flip?'en':'de'];
+let bad=!flip&&w.wrong&&!overlaps(w.wrong,w.de)?w.wrong:flip?decoy?.en:decoy&&cleanDe(decoy.de);
 if(!bad&&!['spell','recall'].includes(k)){k='recall';flip=false;ans=w.de;prompt=w.en}
 if(k==='gap'){let n=w.ex.toLowerCase().indexOf(w.en.toLowerCase());prompt=w.ex.slice(0,n)+' ___ '+w.ex.slice(n+w.en.length)}
 if(k==='spell'){let match=w.en.match(/[a-z]{3,}/i);prompt=w.de+' · '+w.en.replace(match[0],match[0][0]+' _'.repeat(match[0].length-1))}
-if(k==='fake'){prompt='Welches Paar ist falsch?';ans=w.en+' — '+bad;bad=w.en+' — '+w.de}
+if(k==='fake'){prompt=w.en;ans=bad;bad=cleanDe(w.de)}
 g.q={w,k,prompt,ans,options:shuffle([ans,bad]),at:Date.now()}
 if(k!=='talk'&&!w.ephemeral){const sk=JSON.stringify([w.en.trim().toLowerCase(),w.de.trim().toLowerCase()]);seen[sk]=Math.max(Number(w.ok||0)+Number(w.bad||0),Number(seen[sk])||0)+1;try{localStorage.setItem(SEEN,JSON.stringify(seen))}catch{}}
 draw()
@@ -246,15 +275,15 @@ if(k==='listen'||P.voice&&['classic','talk'].includes(k))say(w.en)
 }
 function draw(){
 clearInterval(tick);clearTimeout(delay);if(g.end&&Date.now()>=g.end)return finish()
-page='quiz';D.hidden=true;R.className='quiz'
+page='quiz';D.hidden=true;R.className='quiz thumb'
 let {w,k,prompt,options,ok,reveal,text}=g.q
 let done=ok!==undefined
-let label={classic:'Englisch → Deutsch',flip:'Deutsch → Englisch',spell:'Englisch eintippen',gap:'Fill the Gap',fake:'Spot the Fake',listen:'Hören',recall:'Selbst übersetzen',talk:'Talk Back'}[k]
-R.innerHTML=`<header>${btn('back',icon('back'),'')}<b>${E(g.name)}${g.slot?`<small class="game-level">Stufe ${g.slot.level}/17 · ${E(g.slot.label)}</small>`:g.focus?'<small class="game-level">Mistake Mode</small>':''}</b><strong id="counter">${g.i+1} / ${g.ids.length}</strong></header><div class="row">${bar(g.n,g.ids.length)}<b>× ${g.combo}</b></div>
+let label={classic:'Englisch → Deutsch',flip:'Deutsch → Englisch',spell:'Englisch eintippen',gap:'Fill the Gap',fake:'Spot the Fake · Welche Übersetzung ist falsch?',listen:'Hören',recall:'Selbst übersetzen',talk:'Talk Back'}[k]
+R.innerHTML=`<header>${btn('back',icon('back'),'')}<b>${E(g.name)}${g.slot?`<small class="game-level">Stufe ${g.slot.level}/17 · ${E(g.slot.label)}</small>`:g.focus?'<small class="game-level">Mistake Mode</small>':''}</b><strong id="counter">${g.i+1} / ${g.ids.length}</strong></header><div class="row quiz-progress">${bar(g.n,g.ids.length)}${g.combo>=2?`<b class="streak" aria-label="Serie ${g.combo}">🔥 ${g.combo}</b>`:''}</div>
 <section class="question"><div class="row"><div class="kicker">${label}</div>${k==='talk'?'':btn('heartQ',icon('heart',liked(w)),'round')}</div>
 <h1 class="${prompt.length>29?'long':''}">${done?E(w.en):k==='listen'&&!text?btn('speak',icon('sound')+' Anhören') :E(prompt)}</h1>
 <div class="row"><small>${E(w.cat)}</small>${k==='listen'&&!text&&!done?btn('text','Als Text'):done||!['spell','gap','flip'].includes(k)?btn('speak',icon('sound'),'round'):''}</div></section>`+
-(done?`<div class="panel feedback" role="status"><b><i class="${ok?'win':'miss'}"></i>${ok?'Richtig!':'Lösung'}</b><h2>${E(w.de)}</h2>${w.ex?note(w.ex):''}</div>`+btn('next',g.i===g.ids.length-1||!ok&&g.m==='death'?'Ergebnis':'Weiter '+icon('arrow'),'primary'):k==='recall'?reveal?`<div class="panel">${E(w.de)}</div><div class="grid">${btn('fail','Noch üben','primary')}${btn('pass','Gewusst','primary')}</div>`:btn('reveal','Lösung aufdecken','primary'):k==='spell'?'<form id="spell"><input class="full" name="solution" required aria-label="Ganzes englisches Wort" placeholder="Ganzes englisches Wort" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="primary">Prüfen</button></form>':options.map((s,i)=>btn('pick:'+i,`<i>${'AB'[i]}</i>${E(s)}`,'choice')).join(''))
+(done?`<div class="panel feedback" role="status"><b class="verdict ${ok?'is-ok':'is-miss'}"><i class="${ok?'win':'miss'}" aria-hidden="true"></i>${ok?'Richtig!':'Lösung'}<span class="fb-mascot ${ok?'hop':'shake'}" aria-hidden="true">${mascotImage(P.mascot)}</span></b><h2>${E(cleanDe(w.de))}</h2>${w.ex?note(w.ex):''}</div>`+btn('next',g.i===g.ids.length-1||!ok&&g.m==='death'?'Ergebnis':'Weiter '+icon('arrow'),'primary'):k==='recall'?reveal?`<div class="panel">${E(w.de)}</div><div class="grid">${btn('fail','Noch üben','primary')}${btn('pass','Gewusst','primary')}</div>`:btn('reveal','Lösung aufdecken','primary'):k==='spell'?'<form id="spell"><input class="full" name="solution" required aria-label="Ganzes englisches Wort" placeholder="Ganzes englisches Wort" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="primary">Prüfen</button></form>':options.map((s,i)=>btn('pick:'+i,`<i>${'AB'[i]}</i>${E(s)}`,'choice')).join(''))
 R.querySelector('header button').ariaLabel='Zurück'
 R.querySelector('[data-a=heartQ]')?.setAttribute('aria-label',liked(w)?'Aus Heavy entfernen':'In Heavy speichern')
 R.querySelector('[data-a=heartQ]')?.setAttribute('aria-pressed',String(liked(w)))
@@ -285,10 +314,11 @@ if(n){
  P.charts=[...P.charts,r].sort((a,b)=>b.score-a.score||a.time-b.time).filter((x,i,a)=>a.slice(0,i).filter(y=>recordKey(y)===recordKey(x)).length<(x.name==='The Hourglass'?5:15));
  noteCompletedTest();persist()
 }
-g=null;page='result';D.hidden=false;R.className=''
+g=null;page='result';D.hidden=false;R.className='page-result enter'
 const [target,label]=returnTarget(origin,originFilter);
-R.innerHTML=title('Ergebnis',target,label)+`<div class="panel feedback"><div class="kicker">${E(r.name)}</div>${r.level?note('Stufe '+r.level+'/17 · '+r.slot):''}<div class="big">${r.score} / ${n}</div>${bar(r.score,n)}${note(r.time+' Sekunden · '+(n-r.score)+' Fehler')}</div>`+btn('again','Noch einmal','primary')+((target==='charts'||target==='chart')?'':line('charts','Charts'))+line(target,label,'Zurück zur Übersicht',icon('arrow'))
-window.scrollTo(0,0)
+navBar(target.split(':')[0]==='charts'?'chart':target.split(':')[0]);const pct=n?Math.round(100*r.score/n):0,tier=pct>=80?'good':pct>=50?'mid':'low'
+R.innerHTML=topBar('result')+title('Ergebnis',target,label)+`<div class="panel feedback result-card ${tier}"><div class="kicker">${E(r.name)}</div>${r.level?note('Stufe '+r.level+'/17 · '+r.slot):''}<div class="result-head"><div><div class="big">${pct} %</div><small>${r.score} von ${n} richtig</small></div>${mascotImage(P.mascot)}</div><p class="result-line">${E(pct===100?'Makellos. Genau so!':pct>=80?'Stark! Das sitzt.':pct>=50?'Gute Basis, weiter so.':'Dranbleiben, das wird.')}</p>${bar(r.score,n)}${note(r.time.toLocaleString('de')+' s · '+(n-r.score)+' '+(n-r.score===1?'Fehler':'Fehler'))}</div>`+btn('again','Noch einmal','primary')+((target==='charts'||target==='chart')?'':line('charts','Charts'))+line(target,label,'Zurück zur Übersicht',icon('arrow'))
+window.scrollTo(0,0);watchTitle()
 }
 function returnTarget(origin,filter){return ({home:['home','Home'],words:[filter==='heavy'?'words:heavy':'words:all',filter==='heavy'?'Heavy':'Wörter'],games:['games','Playground'],chart:['chart','Charts'],charts:['charts','Charts'],cup:['cup','Loot'],gear:['gear','Optionen']})[origin]||['home','Home']}
 function toggle(w){fav=liked(w)?fav.filter(x=>key(x)!==key(w)):[{en:w.en,de:w.de,cat:w.cat},...fav];persist()}
@@ -305,6 +335,7 @@ case 'pane':pane=i;show('gear');break
 case 'mascot':if(mascots.some(m=>m.id===s)){P.mascot=s;persist();show('gear',true)}break
 case 'opt':P[s]=+v;persist();show('gear',true);break
 case 'len':P.len=[5,10,20,30][i];persist();show('gear',true);break
+case 'goal':if(Number.isInteger(i)&&i>=1&&i<=5000){data.goal=i;persist();show('gear',true)}break
 case 'sample':say('Keep it up!');break
 case 'more':offset+=30;listWords();break
 case 'wordtab':wordFilter=s==='heavy'?'heavy':'all';offset=0;show('words',true);break
@@ -348,5 +379,6 @@ W.unshift(make(en,de,cat));if(!cats.includes(cat))cats.push(cat);wordFilter='all
 }
 window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
 show('home')
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>style())}catch{}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>toast('Offline-Modus nicht verfügbar.'))
 })()

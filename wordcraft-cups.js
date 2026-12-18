@@ -134,7 +134,7 @@ const usable=w=>w&&!w.ephemeral&&typeof w.en==='string'&&typeof w.de==='string'&
 const norm=s=>String(s??'').trim().toLowerCase().replaceAll('’',"'").replace(/[.!?…]+$/,'')
 const alts=s=>String(s??'').split(/[;/,]/).map(norm).filter(Boolean)
 const overlaps=(a,b)=>{const p=alts(a),q=alts(b);return !p.length||!q.length||p.some(x=>q.includes(x))}
-const deShort=w=>{const d=String(w.de).split(' / ')[0].trim();return d.length>64?d.split(';')[0].trim():d}
+const deShort=w=>{const parts=(api.cleanDe?api.cleanDe(w.de):String(w.de)).split(', ');let d=parts[0];for(const x of parts.slice(1)){if((d+', '+x).length>40)break;d+=', '+x}return d}
 const phrase=w=>String(w.en).replace(/[.!?…]+$/,'')
 const msg=w=>{const ex=String(w.ex||'');return ex&&ex.length<=120&&!ex.includes(' — ')?ex:w.en}
 const level=w=>{try{return api.difficulty(w)}catch{return .5}}
@@ -143,7 +143,7 @@ function pool(k,stage,n,easy){
  const tier=list=>{const s=[...new Set(list)].sort((a,b)=>level(a)-level(b)),t=easy?0:stage,a=Math.floor(s.length*t/3),z=Math.max(a+n+6,Math.floor(s.length*(t+1)/3));return shuffle(s.slice(Math.max(0,Math.min(a,s.length-n-6)),z))}
  const names=topicsOf(k,stage),all=W().filter(usable)
  const pref=tier(all.filter(w=>names.includes(w.cat))),rest=tier(all),out=[]
- for(let i=0;out.length<n+6&&i<pref.length+rest.length;i++){const w=out.length%3<2&&pref.length?pref.shift():rest.shift()??pref.shift();if(w&&!out.includes(w)&&!out.some(x=>overlaps(x.en,w.en)))out.push(w)}
+ for(let i=0;out.length<n+6&&i<pref.length+rest.length;i++){const w=out.length%5<4&&pref.length?pref.shift():rest.shift()??pref.shift();if(w&&!out.includes(w)&&!out.some(x=>overlaps(x.en,w.en)))out.push(w)}
  return out
 }
 function options(w){
@@ -162,12 +162,12 @@ function polaroids(k,max=6){
  const c=shows[k],w=S[k].wall.slice(-max).reverse()
  return w.length?`<div class="cupWall" data-cup="${k}">${w.map(e=>`<figure class="polaroid"><span aria-hidden="true">${e.w.map(i=>c.cast[i]?.[0]||'').join('')}</span><figcaption><b>${e.h} ${c.plus[0]}</b>${pretty(e.d)}</figcaption></figure>`).join('')}</div>`:''
 }
-const back=(a,t)=>btn(a,api.icon('back')+'<span>'+E(t)+'</span>','chip cupBack')
+const back=(a,t)=>btn(a,api.icon('back')+'<span>'+E(t)+'</span>','chip back-chip cupBack')
 function hub(k){
  const c=shows[k],s=S[k],fresh=!s.who
  const path=c.stages.map(([e,t,sub],i)=>`<li class="${i<s.round?'done':i===s.round&&!fresh?'now':''}"><span class="mogStep" aria-hidden="true">${ic(i<s.round?'check':e)}</span><span><b>${E(t)}</b><small>${i<s.round?'Geschafft · '+E(s.log[i]||''):i===s.round&&!fresh?'mit '+E(c.cast[s.who[i]][1])+' '+c.cast[s.who[i]][0]:E(sub)}</small></span></li>`).join('')
  return `<div class="mogPage" data-cup="${k}">${back('games','Playground')}
- <section class="mogHero"><span class="mogHost" aria-hidden="true"><img src="${api.mascotSrc()}" alt=""><i>${ic('mic')}</i></span><small>Turnier · ${E(c.kick)}</small><h1 lang="en">${E(c.name)}</h1><p>${E(c.intro)}</p>
+ <section class="mogHero"><span class="mogHost mascot-${api.mascotId()}" aria-hidden="true"><img src="${api.mascotSrc()}" alt="" width="84" height="84"><i>${ic('mic')}</i></span><small>Turnier · ${E(c.kick)}</small><h1 lang="en">${E(c.name)}</h1><p>${E(c.intro)}</p>
  <details class="mogRules"><summary>So funktioniert’s</summary><p>Vor jeder Runde gibt es ein kurzes Warm-up, den ${E(c.prep[0])}, mit drei leichten Vokabeln. Alle richtig: ${E(c.prep[2])}</p><p>Jede richtige Antwort bringt ${c.plus[0]} ${E(c.plus[1])}, eine sehr schnelle sogar doppelt. Jede falsche bringt ${c.minus[0]} ${E(c.minus[1])}. In den ersten beiden Runden sind drei erlaubt, im Finale nur zwei. Die Vokabeln werden von Runde zu Runde schwerer. Wer zu viele sammelt, fliegt raus, und die Show beginnt von vorn.</p></details></section>
  <ol class="mogPath">${path}</ol>
  ${s.wins?`<p class="mogWins">${c.face} ${c.unit[s.wins===1?0:1]} bisher: <b>${s.wins}</b>${s.best?' · Bestes Finale: '+s.best+' '+c.plus[0]:''}</p>`:''}
@@ -187,7 +187,7 @@ function liveScreen(){
  const c=shows[m.key],[face,name,bio]=m.who,[,dt]=c.stages[m.round],w=m.ids[m.j],pct=Math.min(100,Math.round(100*m.hearts/(m.n*2)))
  return `<div class="mogPage" data-cup="${m.key}">${back('tour:'+m.key,c.name)}
  <section class="mogTop"><span class="mogFace" id="mogFace" aria-hidden="true">${face}</span><span class="mogWho"><small>${E(dt)} · ${E(c.stageWord)} ${m.round+1}/3</small><b>${E(name)}</b><span>${E(bio)}</span></span><span class="cupLive" aria-hidden="true"><i></i>Live</span></section>
- <div class="mogBar"><span aria-label="${m.hearts} ${E(c.plus[2])}">${c.plus[0]} ${m.hearts}</span><span aria-label="${m.red} von ${m.flags} ${E(c.minus[2])}">${c.minus[0].repeat(m.red)}<span class="lost">${'🏳️'.repeat(Math.max(0,m.flags-m.red))}</span></span><span>Nachricht ${m.j+1}/${m.n}</span></div>
+ <div class="mogBar"><span aria-label="${m.hearts} ${E(c.plus[2])}">${c.plus[0]} ${m.hearts}</span><span aria-label="${m.red} von ${m.flags} ${E(c.minus[2])}">${c.minus[0].repeat(m.red)}${'<i class="slot"></i>'.repeat(Math.max(0,m.flags-m.red))}</span><span>Nachricht ${m.j+1}/${m.n}</span></div>
  <div class="cupMeter" role="img" aria-label="${E(c.meter)} ${pct} Prozent"><span>${E(c.meter)}</span><i style="--p:${pct}%"></i></div>
  <div class="mogChat" aria-live="polite">${m.chat.slice(-2).join('')}<div class="mogMsg them"><small>${E(name)}</small><b lang="en">${E(msg(w))}</b></div></div>
  <p class="mogAsk">Was meint ${E(name)} mit <b lang="en">${E(phrase(w))}</b>?</p>${optionButtons()}
@@ -271,7 +271,7 @@ function ceremony(k,n){
  el.className='cupCeremony';el.dataset.cup=k;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',c.win)
  el.innerHTML=`<div class="cerCard"><small>${E(c.name)} · ${n}. ${E(c.unit[0])}</small><h2 lang="en">${E(c.win)}</h2><button class="cerPrize" aria-label="${E(c.prize[2])}">${ic(c.prize[0])}</button><p>${E(c.prize[2])}</p><button class="textAction cerClose">Weiter</button></div>`
  const close=()=>el.remove()
- el.querySelector('.cerPrize').onclick=e=>{const b=e.currentTarget;if(b.classList.contains('lifted'))return close();b.classList.add('lifted');el.querySelector('p').textContent='Gehört dir! '+c.prize[1]+' steht jetzt in deiner Vitrine. Tippe nochmal zum Weitermachen.';try{navigator.vibrate?.([30,40,60])}catch{}
+ el.querySelector('.cerPrize').onclick=e=>{const b=e.currentTarget;if(b.classList.contains('lifted'))return close();b.classList.add('lifted');el.querySelector('p').textContent='Gehört dir! '+c.prize[1]+' steht jetzt in deiner Vitrine. Tippe nochmal zum Weitermachen.';try{navigator.vibrate?.([30,40,60])}catch{};api.fanfare?.()
   const fx=document.createElement('div');fx.className='cerConfetti';fx.setAttribute('aria-hidden','true');fx.innerHTML=Array.from({length:26},(_,i)=>`<i style="--x:${(i*37+7)%100}%;--d:${(i%7)*.08}s;--r:${(i*47)%360}deg"></i>`).join('');el.appendChild(fx)}
  el.querySelector('.cerClose').onclick=close
  document.body.appendChild(el);setTimeout(()=>el.querySelector('.cerPrize')?.focus(),50)
@@ -286,12 +286,12 @@ function card(k,big){
  return btn('tour:'+k,`<span class="bossFace" aria-hidden="true">${c.face}</span><span><small>Turnier · ${E(c.kick)}${s.wins?' · '+s.wins+' '+E(c.unit[s.wins===1?0:1]):''}</small><b lang="en">${E(c.name)}</b><span>${on?'Weiter mit '+E(c.stageWord)+' '+(s.round+1)+' von 3':'3 Runden · Sieg:&nbsp;+100&nbsp;XP'}</span></span>${api.icon('arrow')}`,`bossCard cupCard ${k}Card${big?'':' slim'}`).replace('<button ','<button data-cup="'+k+'" ')
 }
 function cards(){
- const open=keys.slice(0,3),rest=keys.slice(3)
- return `<div class="cupList">${open.map(k=>card(k,1)).join('')}<details class="moreCups"><summary><span>+${rest.length} weitere Turniere</span><small>${rest.map(k=>shows[k].face).join(' ')}</small></summary>${rest.map(k=>card(k)).join('')}</details></div>`
+ const open=keys.slice(0,3),rest=keys.slice(3),wins=keys.reduce((n,k)=>n+S[k].wins,0),live=keys.filter(k=>S[k].who).length
+ return `<p class="cupSummary"><span><b>${wins}</b> ${wins===1?'Sieg':'Siege'}</span><span><b>${live}</b> ${live===1?'laufende Show':'laufende Shows'}</span><span><b>${keys.length}</b> Turniere</span></p><div class="cupList">${open.map(k=>card(k,1)).join('')}<details class="moreCups"><summary><span>+${rest.length} weitere Turniere</span><small>${rest.map(k=>shows[k].face).join(' ')}</small></summary>${rest.map(k=>card(k)).join('')}</details></div>`
 }
 function vitrine(){
  const rows=keys.filter(k=>S[k].wall.length)
- return `<h2>Turnier-Vitrine</h2>${api.note(rows.length?'Jeder Turniersieg bekommt ein Erinnerungsfoto.':'Gewinne ein Turnier im Playground, dann steht hier dein erstes Erinnerungsfoto.')}`+rows.map(k=>`<p class="cupWallHead">${E(shows[k].wall)}</p>${polaroids(k,12)}`).join('')
+ return `<h2>Turnier-Vitrine</h2>${api.note(rows.length?'Jeder Turniersieg bekommt ein Erinnerungsfoto.':'Gewinne ein Turnier im Playground, dann steht hier dein erstes Erinnerungsfoto.')}`+(rows.length?'':`<div class="cupWall empty" aria-hidden="true">${'<figure class="polaroid"><span>?</span><figcaption><b>Noch frei</b>&nbsp;</figcaption></figure>'.repeat(3)}</div>`)+rows.map(k=>`<p class="cupWallHead">${E(shows[k].wall)}</p>${polaroids(k,12)}`).join('')
 }
 function click(a,s,el){
  if(a==='tour'){if(shows[s])cupKey=s;clearTimeout(busy);busy=null;m=null;return go('hub')}

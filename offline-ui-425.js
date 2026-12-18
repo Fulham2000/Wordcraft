@@ -141,7 +141,7 @@ function homeQuick4652(){
   if(tab!=='home'||app.querySelector('#home-quick4652'))return;
   const actions=app.querySelector('.home-actions');if(!actions)return;
   const row=el('section','wc-home-quick4652');row.id='home-quick4652';row.setAttribute('aria-label','Trainings-Schnellzugriffe');
-  const links=[['Survival','<path d="M12 2 4 14h7l-1 8 10-12h-8z"/>',()=>wcStartMode460('survival')],['Speed Challenge','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/>',()=>academyStart('speed')],['Harvard','<path d="m2 8 10-5 10 5-10 5zM6 10v7c4 3 8 3 12 0v-7M22 8v8"/>',()=>academyOpen('menu')],['Kryptonite','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',()=>wcStartMode460('kryptonite')]];
+  const links=[['Survival','<path d="M12 2 4 14h7l-1 8 10-12h-8z"/>',()=>wcStartMode460('survival')],['Speed','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/>',()=>academyStart('speed')],['Harvard','<path d="m2 8 10-5 10 5-10 5zM6 10v7c4 3 8 3 12 0v-7M22 8v8"/>',()=>academyOpen('menu')],['Kryptonite','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',()=>wcStartMode460('kryptonite')]];
   for(const [label,path,open] of links){const b=el('button','wc-quick-button4652');b.type='button';const icon=el('span','wc-quick-icon4652');icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';b.append(icon,el('span','',label));b.onclick=open;row.append(b)}
   actions.after(row);
  }
