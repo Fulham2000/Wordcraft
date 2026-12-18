@@ -59,6 +59,15 @@ const tile=(a,k,t,s)=>btn(a,`${typeof k==='string'?icon(k):`<i class="shape s${k
 const tabs=(list,a,n)=>`<div class="tabs">${list.map((x,i)=>`<button data-a="${a}:${i}" class="${i===n?'on':''}" aria-pressed="${i===n}">${E(x)}</button>`).join('')}</div>`
 const title=(t,to='home',label='Home')=>`<div class="row page-title"><h1>${t}</h1>${btn(to,label)}</div>`
 const note=t=>`<p class="note">${E(t)}</p>`
+// Turniere (wordcraft-cups.js): Antworten zählen wie in den anderen Spielen für Lernstand, Tagesziel und XP
+function record(w,ok,ms,game,sessionId,target){
+ if(!w||w.ephemeral)return
+ w.ok=(w.ok||0)+Number(ok);w.bad=(w.bad||0)+Number(!ok);w.last=ok;advanceReview(w,ok,today())
+ data.queue=data.queue.filter(id=>id!==w.id);data.extra=data.extra.filter(id=>id!==w.id);if(!ok)data.extra.push(w.id)
+ H.push({id:w.id,ok,date:today(),sessionId,sessionTarget:target,mode:'en-de',game,ms})
+ noteTrainingHour(ok);medalForAnswer(ok,today());sound(ok);persist()
+}
+const cups=window.wordcraftCups?window.wordcraftCups({words:()=>W,btn,note,icon,toast,show,record,difficulty:w=>vocabularyDifficulty(w),page:()=>page,mascotSrc:()=>(mascots.find(m=>m.id===P.mascot)||mascots[0]).src}):null
 function toast(t){clearTimeout(msg);$('toast').textContent=t;msg=setTimeout(()=>$('toast').textContent='',2900)}
 function persist(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(F,JSON.stringify(fav));localStorage.setItem(SEEN,JSON.stringify(seen));save();if(!storageOK)throw Error()}catch{toast('Speicher voll. Bitte Lernstand sichern.')}}
 function style(){
@@ -95,7 +104,7 @@ ${tabs(groups,'group',group)}${homeTopics()}
 const savedWords=()=>fav.map(f=>W.find(w=>key(w)===key(f))||{...f,ephemeral:true})
 function loot(){
 let best=0,n=0;H.forEach(a=>{n=a.ok?n+1:0;best=Math.max(best,n)})
-return title('Loot')+`<div class="panel"><div class="kicker">Heute richtig</div><div class="big">${day()} / ${+data.goal}</div>${bar(day(),data.goal)}${note('Beste Serie · '+best+' richtige Antworten')}</div><h2>Tagesmedaillen</h2>`+[[30,'Bronze'],[50,'Silber'],[100,'Platin'],[500,'Kryptonite']].map(([m,t],i)=>`<div class="line"><i class="shape s${i}"></i><b>${t}</b>${bar(day(),m)}${day()>=m?'✓':m}</div>`).join('')+line('charts','Charts','Deine Runden mit Datum')
+return title('Loot')+`<div class="panel"><div class="kicker">Heute richtig</div><div class="big">${day()} / ${+data.goal}</div>${bar(day(),data.goal)}${note('Beste Serie · '+best+' richtige Antworten')}</div><h2>Tagesmedaillen</h2>`+[[30,'Bronze'],[50,'Silber'],[100,'Platin'],[500,'Kryptonite']].map(([m,t],i)=>`<div class="line"><i class="shape s${i}"></i><b>${t}</b>${bar(day(),m)}${day()>=m?'✓':m}</div>`).join('')+line('charts','Charts','Deine Runden mit Datum')+(cups?cups.vitrine():'')
 }
 function options(){
 const choose=(k,t,items)=>`<h2>${t}</h2>`+tabs(items,'opt:'+k,P[k])
@@ -115,19 +124,21 @@ function mascotOptions(){
 }
 function charts(){return title('Charts')+window.wordcraftCharts(P,seen)}
 function playground(){
- return title('Playground')+Object.entries(games).map(([m,[t,s]],i)=>m==='hourglass'?
+ return title('Playground')+(cups?'<h2 class="cupSection">Turniere</h2>'+cups.cards()+'<h2>Spiele zum Üben</h2>':'')+Object.entries(games).map(([m,[t,s]],i)=>m==='hourglass'?
  `<button class="line" data-a="start:hourglass"><span><strong>${E(t)}</strong><small id="hourglass-slot">${E(hourglassPreview())}</small></span><i class="shape s${i%5}"></i></button>`:
  line('start:'+m,t,s,`<i class="shape s${i%5}"></i>`)).join('');
 }
 function show(p,stay=false){
 clearTimeout(delay);clearInterval(tick);window.speechSynthesis?.cancel();page=p;style()
 R.className='page-'+p;D.hidden=false
-D.innerHTML=nav.map(([a,t,k=a])=>{const active=p===a||a==='chart'&&p==='charts'||a==='gear'&&['words','add'].includes(p);return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(k)}<span>${E(t)}</span></button>`}).join('')
-R.innerHTML=`<header>${btn('home',(p==='home'?mascotImage(P.mascot):'')+'Wordcraft','logo')}${btn('cup',(hits()*10).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:playground,words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
+D.innerHTML=nav.map(([a,t,k=a])=>{const active=p===a||a==='games'&&p==='tour'||a==='chart'&&p==='charts'||a==='gear'&&['words','add'].includes(p);return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(k)}<span>${E(t)}</span></button>`}).join('')
+R.innerHTML=`<header>${btn('home',(p==='home'?mascotImage(P.mascot):'')+'Wordcraft','logo')}${btn('cup',(hits()*10+(cups?.xp()||0)).toLocaleString('de')+' XP','xp')}</header>`+({home,cup:loot,chart:charts,gear:options,charts,games:playground,tour:()=>cups?cups.view():playground(),words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
 if(p==='words')listWords()
+if(p==='tour'&&cups?.playing()){D.hidden=true;R.classList.add('cup-playing')}
 if(p==='games')tick=setInterval(()=>{const el=$('hourglass-slot');if(el)el.textContent=hourglassPreview()},15000)
 if(p==='home'||p==='gear')R.querySelectorAll('.tabs .on').forEach(el=>{el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-el.parentElement.offsetLeft-50)})
 if(!stay)window.scrollTo(0,0)
+if(p==='tour')cups?.drawn()
 }
 function wordsPage(){
  const heavy=wordFilter==='heavy';
@@ -306,6 +317,7 @@ case 'resume':if(g){if(g.pausedAt){const paused=Date.now()-g.pausedAt;g.begin+=p
 case 'again':begin(...previous);break
 case 'cat':begin('classic',i);break
 case 'start':begin(s);break
+case 'tour':case 'tourgo':case 'tourskip':case 'tourquit':case 'tourpick':case 'tourshare':cups?.click(a,s,b);break
 case 'speak':say(g.q.w.en);break
 case 'text':g.q.text=true;draw();break
 case 'pick':mark(g.q.options[i]===g.q.ans);break

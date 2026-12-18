@@ -348,3 +348,136 @@ body[data-look="2"] .sneaky-topics { --sneaky-tone: #A23863; --sneaky-border: #D
   .sneaky-peek { left: 7px; width: 50px; height: 21px; }
   .sneaky-peek img { width: 50px; height: 50px; }
 }
+
+/* Turniere · gleicher Aufbau wie in Chufflet, Farben je Show */
+[data-cup]{--cA:#e8457c;--cB:#7a32e6;--cK:#fff3c4}
+[data-cup="pub"]{--cA:#1f6a45;--cB:#0e3324;--cK:#ffd76a}
+[data-cup="bronx"]{--cA:#f08a00;--cB:#d6283f;--cK:#fff1b8}
+[data-cup="gen"]{--cA:#0ea5d8;--cB:#8b3ff0;--cK:#e8fbff}
+[data-cup="bot"]{--cA:#33476b;--cB:#0f1830;--cK:#9ff3e4}
+[data-cup="roast"]{--cA:#ff5a4e;--cB:#8a1a3c;--cK:#ffe2a8}
+[data-cup="office"]{--cA:#3a7bd5;--cB:#1d2f6f;--cK:#d9f1ff}
+@keyframes cupShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes cupPop{50%{transform:scale(1.18)}}
+@keyframes cupFade{from{opacity:0}}
+@keyframes cupIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes livePulse{50%{opacity:.25}}
+@keyframes cerBob{50%{transform:translateY(-6px)}}
+@keyframes cerFall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(var(--r))}}
+.cupSection{margin-top:4px}
+.bossCard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;margin-bottom:12px;border-radius:22px;background:linear-gradient(135deg,var(--cA),var(--cB));color:#fff;border:1px solid #19181a40;box-shadow:0 10px 24px -16px #3a1460}
+.bossCard>span:nth-child(2){flex:1;display:grid;gap:2px;min-width:0}
+.bossCard small{color:var(--cK);margin:0;opacity:1;font-weight:700;font-size:.72em;font-variant-numeric:tabular-nums}
+.bossCard b{font-size:1.18em;letter-spacing:-.02em}
+.bossCard span span{font-size:.78em;color:#ffffffe6}
+.bossCard .bossFace{font-size:2.35em;line-height:1}
+.bossCard .icon{flex:none;width:20px;height:20px}
+.bossCard.slim{padding:12px 16px;margin-bottom:8px}
+.bossCard.slim .bossFace{font-size:1.65em}
+.moreCups{margin:0 0 12px}
+.moreCups>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 16px;border-radius:18px;border:1px dashed var(--line);cursor:pointer;font-weight:700;font-size:.88em}
+.moreCups>summary::-webkit-details-marker{display:none}
+.moreCups>summary small{letter-spacing:2px;margin:0;opacity:1}
+.moreCups[open]>summary{margin-bottom:10px}
+.moreCups[open]>.cupCard{animation:cupIn .4s ease both}
+.cupBack{gap:6px;margin:0 0 10px}
+.cupBack .icon{width:18px;height:18px}
+.mogHero{position:relative;overflow:hidden;padding:18px;padding-right:min(34%,130px);border-radius:22px;background:linear-gradient(135deg,var(--cA),var(--cB));color:#fff;border:1px solid #19181a40;box-shadow:0 10px 24px -16px #3a1460;margin:6px 0 16px}
+.mogHero small{display:block;color:var(--cK);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.65em;opacity:1;margin:0}
+.mogHero h1{margin:4px 0 6px;color:#fff}
+.mogHero p{margin:0;font-size:.88em;line-height:1.4;color:#fffffff0;opacity:1}
+.mogRules{margin-top:10px;font-size:.82em}
+.mogRules summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none;color:#fffffff0}
+.mogRules summary::-webkit-details-marker{display:none}
+.mogRules summary::after{content:'›';margin-left:6px;transition:transform .2s}
+.mogRules[open] summary::after{transform:rotate(90deg)}
+.mogRules p{margin:0 0 4px;color:#ffffffd9;font-size:1em}
+.mogHost{position:absolute;right:-6px;top:10px;width:min(32%,120px);pointer-events:none}
+.mogHost img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px #0004)}
+.mogHost i{position:absolute;left:-4px;bottom:-6px;width:38px;height:38px;border-radius:50%;background:#191a17;display:grid;place-items:center;transform:rotate(-14deg);box-shadow:0 4px 10px #0005}
+.mogHost i svg{width:22px;height:22px;stroke:#fff}
+.mogHero:has(.mogRules[open]) .mogHost{opacity:.25}
+.mogPath{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+.mogPath li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.mogPath li>span:last-child{display:grid;gap:2px}
+.mogPath li small{margin:0;font-size:.77em}
+.mogPath li.now{border:2px solid var(--cA);box-shadow:0 3px #191a17}
+.mogPath li.done{opacity:.75}
+.mogStep{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cA) 14%,var(--card));color:var(--cB)}
+.mogStep svg{width:22px;height:22px}
+.mogWins{font-size:.82em;margin:0 2px 12px;opacity:1}
+.cupCta{gap:8px}
+.cupCta .icon{width:20px;height:20px}
+.mogPage .textAction{display:block;margin:12px auto 0;min-height:44px;padding:0 12px;text-align:center;font-weight:650;font-size:.85em;text-decoration:underline;text-underline-offset:3px}
+.cupHead{display:flex;align-items:center;gap:8px}
+.cupHead span{font-size:.65em;padding:2px 8px;border-radius:20px;background:var(--cA);color:#fff}
+.mogTop{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,var(--cA),var(--cB));color:#fff;margin:6px 0 10px}
+.mogFace{font-size:2.8em;line-height:1;display:inline-block}
+.mogWho{display:grid;gap:2px;min-width:0;flex:1}
+.mogWho small{color:var(--cK);font-weight:700;font-size:.65em;text-transform:uppercase;letter-spacing:.06em;margin:0;opacity:1}
+.mogWho b{font-size:1.18em}
+.mogWho>span{font-size:.77em;color:#ffffffe6}
+.mogFace.hurt{animation:cupShake .42s ease}
+.mogFace.laugh{animation:cupPop .45s cubic-bezier(.3,1.6,.5,1)}
+.prepTop .mogFace svg{width:40px;height:40px;stroke:#fff}
+.cupLive{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;background:#0006;color:#fff;font-size:.65em;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.cupLive i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:livePulse 1.4s ease-in-out infinite}
+.mogBar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82em;font-weight:700;margin:0 2px 10px;font-variant-numeric:tabular-nums}
+.mogBar .lost{opacity:.35}
+.cupMeter{display:flex;align-items:center;gap:10px;margin:-2px 2px 12px;font-size:.7em;font-weight:700;opacity:.85}
+.cupMeter i{flex:1;height:8px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
+.cupMeter i::after{content:"";position:absolute;inset:0;width:var(--p);border-radius:inherit;background:linear-gradient(90deg,var(--cA),var(--cB));transition:width .5s ease}
+.mogChat{display:grid;gap:6px;margin-bottom:8px}
+.mogMsg{max-width:85%;padding:10px 14px;border-radius:20px;line-height:1.35;font-size:.94em}
+.mogMsg small{display:block;font-size:.68em;text-transform:uppercase;letter-spacing:.08em;margin:0 0 2px}
+.mogMsg.them{background:#ececf2;color:#191a17;border-bottom-left-radius:6px;justify-self:start}
+.mogMsg.them b{font-weight:600}
+.mogMsg.past{opacity:.6}
+.mogMsg.react{font-size:.82em;padding:7px 12px}
+.mogMsg.me{justify-self:end;color:#fff;border-bottom-right-radius:6px;font-size:.82em}
+.mogMsg.me.good{background:#2f8a3e}.mogMsg.me.bad{background:#c94b4b}
+.mogAsk{font-size:.88em;margin:6px 2px 10px;opacity:1}
+.bossOpts{display:grid;gap:0}
+.bossOpts .choice{justify-content:center;text-align:center;min-height:52px;font-size:.9em}
+.bossOpts .choice:disabled{opacity:.6;cursor:default}
+.bossOpts .choice.yes{opacity:1;background:#2f8a3e;color:#fff;border-color:#2f8a3e}
+.bossOpts .choice.no{opacity:1;background:#c94b4b;color:#fff;border-color:#c94b4b}
+.bossOpts .choice.tapHit.yes{animation:cupPop .38s cubic-bezier(.3,1.6,.5,1)}
+.bossOpts .choice.tapHit.no{animation:cupShake .42s ease}
+.swResult{min-height:3em;text-align:center;margin:12px 0 0;font-size:.88em;opacity:1}
+.mogPage .prepSkip{margin-top:4px}
+.roundEnd{text-align:center;padding-top:18px}
+.roundEnd .bossBig{font-size:3.6em;line-height:1.1;margin:6px 0;opacity:1}
+.roundEnd .grade{font-size:2.1em;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:8px 0 4px;opacity:1}
+.roundEnd .gradeLine{margin:0 0 10px}
+.roundEnd .xpLine{margin:6px 0;font-weight:700;opacity:1;font-variant-numeric:tabular-nums}
+.roundEnd .cupCta{margin:16px 0 8px}
+.roundEnd .endLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:0 16px;margin-top:6px}
+.roundEnd .endLinks .textAction{margin:0}
+.cupWall{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.cupWall .polaroid{flex:none;margin:0;width:104px;padding:8px 8px 10px;background:#fff;border-radius:6px;box-shadow:0 6px 16px -8px #0006;scroll-snap-align:start;transform:rotate(-2deg)}
+.cupWall .polaroid:nth-child(even){transform:rotate(2deg)}
+.cupWall .polaroid>span{display:grid;place-items:center;height:76px;border-radius:3px;background:linear-gradient(135deg,var(--cA),var(--cB));font-size:1.3em;letter-spacing:-2px}
+.cupWall figcaption{display:grid;gap:1px;margin-top:6px;font-size:.65em;color:#55554f;text-align:center}
+.cupWall figcaption b{font-size:1.25em;color:#191a17}
+.cupWallHead{margin:10px 0 0;font-weight:700;font-size:.88em;opacity:1}
+.cupCeremony{position:fixed;inset:0;z-index:70;display:grid;place-items:center;overflow:hidden;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);background:#120d1ccc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:cupFade .25s ease}
+.cerCard{position:relative;z-index:1;width:min(100%,340px);text-align:center;color:#fff;display:grid;justify-items:center;gap:8px}
+.cerCard small{color:var(--cK);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.7em;opacity:1}
+.cerCard h2{font-size:1.9em;letter-spacing:-.03em;margin:0}
+.cerCard p{color:#ffffffd9;margin:0;min-height:2.8em;opacity:1}
+.cerPrize{width:150px;height:150px;margin:40px 0 6px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffff55,transparent 45%),linear-gradient(135deg,var(--cA),var(--cB));box-shadow:0 0 0 8px #ffffff1a,0 20px 40px -12px #000a;transition:transform .7s cubic-bezier(.3,1.5,.5,1),box-shadow .7s}
+.cerPrize svg{width:76px;height:76px;stroke:#fff;stroke-width:1.6}
+.cerPrize:not(.lifted){animation:cerBob 2.2s ease-in-out infinite}
+.cerPrize.lifted{transform:translateY(-16px) scale(1.1) rotate(-6deg);box-shadow:0 0 0 14px #ffd76a40,0 0 60px 10px #ffd76a66}
+.cerClose{color:#fff;min-height:44px;padding:0 16px;text-decoration:underline;text-underline-offset:3px}
+.cerConfetti{position:absolute;inset:0;pointer-events:none}
+.cerConfetti i{position:absolute;top:0;left:var(--x);width:8px;height:14px;border-radius:2px;background:var(--cK);animation:cerFall 2.4s var(--d) ease-in both}
+.cerConfetti i:nth-child(3n){background:var(--cA)}.cerConfetti i:nth-child(3n+1){background:#fff}
+@media (max-width:360px){.mogHero{padding-right:min(30%,100px)}.mogHero h1{font-size:1.7em}.mogFace{font-size:2.3em}}
+@media (prefers-reduced-motion:reduce){.mogFace.hurt,.mogFace.laugh,.bossOpts .choice.tapHit,.cerPrize,.cerPrize:not(.lifted),.cupLive i,.cerConfetti,.moreCups[open]>.cupCard{animation:none!important;transition:none!important}}
+body.still .cupLive i,body.still .cerPrize:not(.lifted),body.still .cerConfetti{animation:none}
+.mogHero .mogHost{top:20px;right:6px;width:min(28%,108px)}
+.mogHero .mogHost img{border-radius:50%}
+main.cup-playing,.cup-playing{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+@media (max-height:700px){.cup-playing header{margin-bottom:8px}.cup-playing .cupBack{min-height:40px;margin-bottom:6px}.cup-playing .mogTop{padding:10px 14px;margin:4px 0 8px}.cup-playing .mogFace{font-size:2.2em}.cup-playing .bossOpts .choice{min-height:46px;margin-bottom:7px;padding:8px 12px}.cup-playing .swResult{min-height:2.2em;margin-top:6px}.cup-playing .mogChat .past{display:none}}
