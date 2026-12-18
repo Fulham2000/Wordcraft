@@ -36,7 +36,7 @@ const icons={
 icons.check='M4.5 12.5L9.5 17.5L19.5 6.5';icons.search='M10.5 4A6.5 6.5 0 1 1 10.5 17A6.5 6.5 0 1 1 10.5 4ZM15.2 15.7L20 20.5'
 const icon=(k,on=false)=>`<svg class="icon" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`
 // Versionsnummer der App: wird unter Optionen rechts unten angezeigt; bei jedem Update erhöhen (dazu sw.js-Cache)
-const appVersion={n:'5.1',date:'18.12.2026'}
+const appVersion={n:'5.2',date:'18.12.2026'}
 const nav=[['home','Home'],['games','Play','play'],['cup','Loot'],['chart','Charts'],['gear','Optionen']]
 const games={
  daily:['Daily Five','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
@@ -76,7 +76,7 @@ function record(w,ok,ms,game,sessionId,target){
  H.push({id:w.id,ok,date:today(),sessionId,sessionTarget:target,mode:'en-de',game,ms})
  noteTrainingHour(ok);medalForAnswer(ok,today());sound(ok);persist()
 }
-const cups=window.wordcraftCups?window.wordcraftCups({words:()=>W,btn,note,icon,toast,show,record,difficulty:w=>vocabularyDifficulty(w),page:()=>page,mascotSrc:()=>(mascots.find(m=>m.id===P.mascot)||mascots[0]).src,mascotId:()=>P.mascot,cleanDe,fanfare:()=>{if(P.sound)tones([523,659,784,1047],.11,.32)}}):null
+const cups=window.wordcraftCups?window.wordcraftCups({words:()=>W,btn,note,icon,toast,show,record,difficulty:w=>vocabularyDifficulty(w),page:()=>page,haptic:()=>P.haptic,mascotSrc:()=>(mascots.find(m=>m.id===P.mascot)||mascots[0]).src,mascotId:()=>P.mascot,cleanDe,fanfare:()=>{if(P.sound)tones([523,659,784,1047],.11,.32)}}):null
 function toast(t){clearTimeout(msg);$('toast').textContent=t;msg=setTimeout(()=>$('toast').textContent='',2900)}
 function persist(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(F,JSON.stringify(fav));localStorage.setItem(SEEN,JSON.stringify(seen));save();if(!storageOK)throw Error()}catch{toast('Speicher voll. Bitte Lernstand sichern.')}}
 function style(){
@@ -373,7 +373,7 @@ case 'resume':if(g){if(g.pausedAt){const paused=Date.now()-g.pausedAt;g.begin+=p
 case 'again':begin(...previous);break
 case 'cat':begin('classic',i);break
 case 'start':begin(s);break
-case 'tour':case 'tourgo':case 'tourskip':case 'tourquit':case 'tourpick':case 'tourshare':cups?.click(a,s,b);break
+case 'tour':case 'tourgo':case 'tourskip':case 'tourquit':case 'tourpick':case 'tourshare':case 'tourlvl':cups?.click(a,s,b);break
 case 'speak':say(g.q.w.en);break
 case 'text':g.q.text=true;draw();break
 case 'pick':mark(g.q.options[i]===g.q.ans);break

@@ -706,3 +706,14 @@ input.switch:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
 @media (forced-colors:active){.settings input.switch{appearance:auto;-webkit-appearance:auto}.settings input.switch::after{display:none}}
 .settings .versionMark{margin-top:14px;padding-bottom:max(16px,env(safe-area-inset-bottom));font-size:.75em}
 @media (prefers-color-scheme:dark){.settings{--opt-accent:color-mix(in srgb,var(--sea) 55%,#fff);--wash:color-mix(in srgb,var(--sea) 14%,var(--card));--accent-fill:color-mix(in srgb,var(--sea) 26%,var(--card))}.settings .selectLine button[aria-pressed=true]{background:color-mix(in srgb,var(--sea) 30%,var(--card))}}
+/* 5.2 Sprachniveau im Playground: vier gleich breite Stufen A2–C1 */
+.cupLevels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 8px;padding:4px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.cupLevels button{min-height:52px;padding:6px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:var(--ink);transition:background .18s,color .18s}
+.cupLevels button b{font-size:1.06em;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.cupLevels button small{color:inherit;font-size:max(10.5px,.66em);font-weight:600;opacity:.72;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cupLevels button.on{background:var(--ink);color:var(--paper)}
+.cupLevels button.on small{opacity:.85}
+.cupLevels button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cupLevelNote{margin:0 2px 14px;font-size:max(12px,.8125em);color:var(--muted);line-height:1.35}
+.cupLevelNote b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.cupLevels button{transition:none}}

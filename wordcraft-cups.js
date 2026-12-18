@@ -1,7 +1,7 @@
 /* Turniere: drei Runden mit je einer Person, jede Nachricht ist eine Vokabelkarte.
    Vor jeder Runde ein kurzes Warm-up mit drei leichten Karten. Richtig = Plus (sehr schnell doppelt), falsch = Minus.
    Zu viele Minus = raus, die Show beginnt von vorn. Die Karten werden von Runde zu Runde schwerer.
-   Spielstand unter wordcraft-cups-v1; jede Antwort zählt wie in den anderen Spielen für Lernstand und XP. */
+   Spielstand unter wordcraft-cups-v1, Sprachniveau A2–C1 unter wordcraft-cups-level-v1; jede Antwort zählt wie in den anderen Spielen für Lernstand und XP. */
 window.wordcraftCups=function(api){
 const KEY='wordcraft-cups-v1'
 const shows={
@@ -118,13 +118,28 @@ function clean(k,s){
  const c=shows[k],o=s&&typeof s==='object'?s:{}
  let who=Array.isArray(o.who)&&o.who.length===3&&o.who.every(i=>Number.isInteger(i)&&i>=0&&i<c.cast.length)?o.who:null
  const round=who?Math.min(2,int(o.round,2)):0
- return {round,who,log:who&&Array.isArray(o.log)?o.log.slice(0,3).map(String):[],wins:int(o.wins,1e6),tries:int(o.tries,1e6),best:int(o.best,99),
-  wall:Array.isArray(o.wall)?o.wall.filter(e=>e&&typeof e.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&Array.isArray(e.w)).slice(-24).map(e=>({d:e.d,h:int(e.h,99),w:e.w.filter(i=>Number.isInteger(i)&&i>=0&&i<c.cast.length).slice(0,3)})):[]}
+ return {round,who,lv:Number.isInteger(o.lv)&&o.lv>=0&&o.lv<=3?o.lv:1,log:who&&Array.isArray(o.log)?o.log.slice(0,3).map(String):[],wins:int(o.wins,1e6),tries:int(o.tries,1e6),best:int(o.best,99),
+  wall:Array.isArray(o.wall)?o.wall.filter(e=>e&&typeof e.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&Array.isArray(e.w)).slice(-24).map(e=>({d:e.d,h:int(e.h,99),w:e.w.filter(i=>Number.isInteger(i)&&i>=0&&i<c.cast.length).slice(0,3),...(Number.isInteger(e.l)&&e.l>=0&&e.l<=3?{l:e.l}:{})})):[]}
 }
 let store={}
 try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch{store={}}
 if(!store||typeof store!=='object'||Array.isArray(store))store={}
 const S={};keys.forEach(k=>S[k]=clean(k,store[k]))
+
+// Sprachniveau (5.2): vier Stufen nach dem Europäischen Referenzrahmen.
+// Jede Stufe zieht aus ihrem Viertel der nach Schwierigkeit sortierten Karten; eine laufende Show behält ihre Stufe.
+const LKEY='wordcraft-cups-level-v1'
+const LV=[['A2','Basis','Alltag, Dinge und einfache Wendungen'],['B1','Mittel','Reisen, Gespräche und Redewendungen'],['B2','Gehoben','Nachrichten, Beruf und Idiome'],['C1','Experte','Feinheiten, Zeitung und Fachsprache']]
+const LVXP=[100,125,150,200],LVFLAG=[1,0,0,-1],LVFAST=[1.3,1,1,.8]
+let L={lvl:1,bonus:0}
+try{const o=JSON.parse(localStorage.getItem(LKEY));if(o&&typeof o==='object'){L={lvl:Number.isInteger(o.lvl)&&o.lvl>=0&&o.lvl<=3?o.lvl:1,bonus:int(o.bonus,1e8)}}}catch{}
+function saveL(){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch{}}
+const lvOf=k=>S[k].who?S[k].lv:L.lvl
+const flagsAt=(c,i,lv)=>Math.max(1,c.stages[i][4]+LVFLAG[lv])
+function levelBar(){
+ const cur=LV[L.lvl]
+ return `<div class="cupLevels" role="radiogroup" aria-label="Sprachniveau">${LV.map(([c,t],i)=>`<button type="button" role="radio" aria-checked="${i===L.lvl}" class="${i===L.lvl?'on':''}" data-a="tourlvl:${i}" aria-label="${c} · ${E(t)}"><b>${c}</b><small>${E(t)}</small></button>`).join('')}</div><p class="cupLevelNote"><b>${cur[0]} · ${E(cur[1])}</b> · ${E(cur[2])} · Sieg +${LVXP[L.lvl]} XP</p>`
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{api.toast('Speicher voll. Bitte Lernstand sichern.')}}
 
 // Karten: Wordcraft-Vokabeln, Schwierigkeit aus Lernstand und Struktur
@@ -139,17 +154,23 @@ const phrase=w=>String(w.en).replace(/[.!?…]+$/,'')
 const msg=w=>{const ex=String(w.ex||'');return ex&&ex.length<=120&&!ex.includes(' — ')?ex:w.en}
 const level=w=>{try{return api.difficulty(w)}catch{return .5}}
 function topicsOf(k,stage){const c=shows[k];return c.stageTopics?.[stage]||c.topics}
-function pool(k,stage,n,easy){
- const tier=list=>{const s=[...new Set(list)].sort((a,b)=>level(a)-level(b)),t=easy?0:stage,a=Math.floor(s.length*t/3),z=Math.max(a+n+6,Math.floor(s.length*(t+1)/3));return shuffle(s.slice(Math.max(0,Math.min(a,s.length-n-6)),z))}
+function pool(k,stage,n,easy,lv=lvOf(k)){
+ // Erst das Viertel der Stufe, darin die Runden als Drittel; zu kleine Bereiche werden auf n+6 Karten erweitert
+ const tier=list=>{const s=[...new Set(list)].sort((a,b)=>level(a)-level(b)),b0=Math.floor(s.length*lv/4),bl=Math.floor(s.length*(lv+1)/4)-b0,t=easy?0:stage,need=n+6
+  let a=b0+Math.floor(bl*t/3),z=b0+Math.floor(bl*(t+1)/3)
+  if(z-a<need){a=Math.max(0,Math.min(a,s.length-need));z=Math.min(s.length,a+need)}
+  return shuffle(s.slice(a,z))}
  const names=topicsOf(k,stage),all=W().filter(usable)
  const pref=tier(all.filter(w=>names.includes(w.cat))),rest=tier(all),out=[]
  for(let i=0;out.length<n+6&&i<pref.length+rest.length;i++){const w=out.length%5<4&&pref.length?pref.shift():rest.shift()??pref.shift();if(w&&!out.includes(w)&&!out.some(x=>overlaps(x.en,w.en)))out.push(w)}
  return out
 }
-function options(w){
+function options(w,lv=0){
  const safe=x=>usable(x)&&x!==w&&!overlaps(x.de,w.de)&&!overlaps(x.en,w.en)&&norm(deShort(x))!==norm(deShort(w))&&(typeof qualitySafe465!=='function'||qualitySafe465(w,x))
  const picked=[],take=list=>{for(const x of shuffle(list)){if(picked.length>=2)break;if(safe(x)&&!picked.some(p=>overlaps(p.de,x.de)||norm(deShort(p))===norm(deShort(x))))picked.push(x)}}
  const all=W(),same=all.filter(x=>x.cat===w.cat)
+ // Ab B2 ähneln die falschen Antworten der richtigen in der Länge
+ if(lv>=2){const d=x=>Math.abs(deShort(x).length-deShort(w).length);take(same.filter(x=>x!==w).sort((a,b)=>d(a)-d(b)).slice(0,14))}
  take(same.slice(0,400));if(picked.length<2)take(all.slice(0,1200))
  return shuffle([w,...picked])
 }
@@ -160,18 +181,18 @@ const day=()=>today()
 const pretty=d=>{const [y,mo,da]=d.split('-');return da+'.'+mo+'.'+y.slice(2)}
 function polaroids(k,max=6){
  const c=shows[k],w=S[k].wall.slice(-max).reverse()
- return w.length?`<div class="cupWall" data-cup="${k}">${w.map(e=>`<figure class="polaroid"><span aria-hidden="true">${e.w.map(i=>c.cast[i]?.[0]||'').join('')}</span><figcaption><b>${e.h} ${c.plus[0]}</b>${pretty(e.d)}</figcaption></figure>`).join('')}</div>`:''
+ return w.length?`<div class="cupWall" data-cup="${k}">${w.map(e=>`<figure class="polaroid"><span aria-hidden="true">${e.w.map(i=>c.cast[i]?.[0]||'').join('')}</span><figcaption><b>${e.h} ${c.plus[0]}</b>${pretty(e.d)}${e.l!==undefined?' · '+LV[e.l][0]:''}</figcaption></figure>`).join('')}</div>`:''
 }
 const back=(a,t)=>btn(a,api.icon('back')+'<span>'+E(t)+'</span>','chip back-chip cupBack')
 function hub(k){
  const c=shows[k],s=S[k],fresh=!s.who
  const path=c.stages.map(([e,t,sub],i)=>`<li class="${i<s.round?'done':i===s.round&&!fresh?'now':''}"><span class="mogStep" aria-hidden="true">${ic(i<s.round?'check':e)}</span><span><b>${E(t)}</b><small>${i<s.round?'Geschafft · '+E(s.log[i]||''):i===s.round&&!fresh?'mit '+E(c.cast[s.who[i]][1])+' '+c.cast[s.who[i]][0]:E(sub)}</small></span></li>`).join('')
  return `<div class="mogPage" data-cup="${k}">${back('games','Playground')}
- <section class="mogHero"><span class="mogHost mascot-${api.mascotId()}" aria-hidden="true"><img src="${api.mascotSrc()}" alt="" width="84" height="84"><i>${ic('mic')}</i></span><small>Turnier · ${E(c.kick)}</small><h1 lang="en">${E(c.name)}</h1><p>${E(c.intro)}</p>
- <details class="mogRules"><summary>So funktioniert’s</summary><p>Vor jeder Runde gibt es ein kurzes Warm-up, den ${E(c.prep[0])}, mit drei leichten Vokabeln. Alle richtig: ${E(c.prep[2])}</p><p>Jede richtige Antwort bringt ${c.plus[0]} ${E(c.plus[1])}, eine sehr schnelle sogar doppelt. Jede falsche bringt ${c.minus[0]} ${E(c.minus[1])}. In den ersten beiden Runden sind drei erlaubt, im Finale nur zwei. Die Vokabeln werden von Runde zu Runde schwerer. Wer zu viele sammelt, fliegt raus, und die Show beginnt von vorn.</p></details></section>
+ <section class="mogHero"><span class="mogHost mascot-${api.mascotId()}" aria-hidden="true"><img src="${api.mascotSrc()}" alt="" width="84" height="84"><i>${ic('mic')}</i></span><small>Turnier · ${E(c.kick)} · ${LV[lvOf(k)][0]}</small><h1 lang="en">${E(c.name)}</h1><p>${E(c.intro)}</p>
+ <details class="mogRules"><summary>So funktioniert’s</summary><p>Vor jeder Runde gibt es ein kurzes Warm-up, den ${E(c.prep[0])}, mit drei leichten Vokabeln. Alle richtig: ${E(c.prep[2])}</p><p>Jede richtige Antwort bringt ${c.plus[0]} ${E(c.plus[1])}, eine sehr schnelle sogar doppelt. Jede falsche bringt ${c.minus[0]} ${E(c.minus[1])}. Auf ${LV[lvOf(k)][0]} sind in den ersten beiden Runden ${flagsAt(c,0,lvOf(k))} erlaubt, im Finale ${flagsAt(c,2,lvOf(k))}. Die Vokabeln werden von Runde zu Runde schwerer. Wer zu viele sammelt, fliegt raus, und die Show beginnt von vorn.</p></details></section>
  <ol class="mogPath">${path}</ol>
  ${s.wins?`<p class="mogWins">${c.face} ${c.unit[s.wins===1?0:1]} bisher: <b>${s.wins}</b>${s.best?' · Bestes Finale: '+s.best+' '+c.plus[0]:''}</p>`:''}
- ${btn('tourgo:'+k,`${fresh?'Show starten':E(c.stageWord)+' '+(s.round+1)+' starten'} ${api.icon('arrow')}`,'primary cupCta')}
+ ${btn('tourgo:'+k,`${fresh?'Show auf '+LV[L.lvl][0]+' starten':E(c.stageWord)+' '+(s.round+1)+' starten'} ${api.icon('arrow')}`,'primary cupCta')}
  ${fresh?'':btn('tourquit:'+k,'Show abbrechen','textAction')}
  ${s.wall.length?`<h2 class="cupHead">${E(c.wall)}<span>${s.wall.length}</span></h2>${polaroids(k)}`:''}</div>`
 }
@@ -207,7 +228,7 @@ function prepDoneScreen(){
 function resultScreen(){
  const r=last,c=shows[r.k]
  return `<div class="mogPage" data-cup="${r.k}">${back('tour:'+r.k,c.name)}
- <section class="panel roundEnd"><div class="kicker">${E(r.dt)} · ${E(r.name)}</div><p class="bossBig" aria-hidden="true">${r.big}</p>
+ <section class="panel roundEnd"><div class="kicker">${E(r.dt)} · ${E(r.name)} · ${LV[r.lv][0]}</div><p class="bossBig" aria-hidden="true">${r.big}</p>
  <p class="grade" lang="en">${E(r.head)}</p><p class="gradeLine">${E(r.line)}</p>
  <p class="xpLine">${c.plus[0]} ${r.hearts} · ${c.minus[0]} ${r.red}${r.sparks?' · ✨ '+r.sparks+'× doppelt':''}</p>
  ${btn('tourgo:'+r.k,`${E(r.btn)} ${api.icon('arrow')}`,'primary cupCta')}
@@ -224,12 +245,12 @@ const go=(v,stay)=>{view=v;api.show('tour',stay)}
 
 function start(k,skipPrep){
  cupKey=k;const c=shows[k],s=S[k]
- if(!s.who){s.who=c.stageCast?c.stageCast.map(g=>g[Math.floor(Math.random()*g.length)]):shuffle([0,1,2,3,4,5]).slice(0,3);s.round=0;s.log=[];s.tries++}
- const [,,,n,flags]=c.stages[s.round]
- if(!skipPrep){const ids=pool(k,s.round,3,true).slice(0,3);if(ids.length<3)return api.toast('Noch zu wenige Vokabeln für dieses Turnier.');m={key:k,prep:true,round:s.round,who:c.cast[s.who[s.round]],ids,j:0,n:3,flags:99,red:0,hearts:0,sparks:0,chat:[],opts:options(ids[0]),at:0,bonus:0,sid:uid()};save();return go('prep')}
- const bonus=m?.prep&&m.key===k&&m.j>=m.n?m.bonus:0,ids=pool(k,s.round,n)
+ if(!s.who){s.who=c.stageCast?c.stageCast.map(g=>g[Math.floor(Math.random()*g.length)]):shuffle([0,1,2,3,4,5]).slice(0,3);s.round=0;s.log=[];s.tries++;s.lv=L.lvl}
+ const lv=s.lv,[,,,n]=c.stages[s.round],flags=flagsAt(c,s.round,lv)
+ if(!skipPrep){const ids=pool(k,s.round,3,true,lv).slice(0,3);if(ids.length<3)return api.toast('Noch zu wenige Vokabeln für dieses Turnier.');m={key:k,lv,prep:true,round:s.round,who:c.cast[s.who[s.round]],ids,j:0,n:3,flags:99,red:0,hearts:0,sparks:0,chat:[],opts:options(ids[0],lv),at:0,bonus:0,sid:uid()};save();return go('prep')}
+ const bonus=m?.prep&&m.key===k&&m.j>=m.n?m.bonus:0,ids=pool(k,s.round,n,false,lv)
  if(ids.length<n)return api.toast('Noch zu wenige Vokabeln für dieses Turnier.')
- m={key:k,round:s.round,who:c.cast[s.who[s.round]],ids,j:0,n,flags:flags+bonus,bonus,red:0,hearts:0,sparks:0,chat:[],opts:options(ids[0]),at:0,sid:uid()}
+ m={key:k,lv,round:s.round,who:c.cast[s.who[s.round]],ids,j:0,n,flags:flags+bonus,bonus,red:0,hearts:0,sparks:0,chat:[],opts:options(ids[0],lv),at:0,sid:uid()}
  save();go('live')
 }
 function advance(){
@@ -240,7 +261,7 @@ function advance(){
 function pick(i,el){
  if(!m||busy||!['prep','live'].includes(view)||api.page()!=='tour')return
  const x=m.opts[i];if(!x)return
- const c=shows[m.key],w=m.ids[m.j],ok=x===w,fast=ok&&!m.prep&&performance.now()-m.at<[3000,2500,2000][m.round],name=m.who[1]
+ const c=shows[m.key],w=m.ids[m.j],ok=x===w,fast=ok&&!m.prep&&performance.now()-m.at<[3000,2500,2000][m.round]*LVFAST[m.lv],name=m.who[1]
  const buttons=[...document.querySelectorAll('.bossOpts button')]
  buttons.forEach(b=>{b.disabled=true});el?.classList.add(ok?'yes':'no','tapHit')
  if(!ok)buttons[m.opts.indexOf(w)]?.classList.add('yes','reveal')
@@ -255,17 +276,17 @@ function pick(i,el){
  }
  document.getElementById('mogFace')?.classList.add(ok?'laugh':'hurt')
  const cur=m
- busy=setTimeout(()=>{busy=null;if(m!==cur||api.page()!=='tour')return;m.j++;if(m.j<m.ids.length)m.opts=options(m.ids[m.j]);advance()},ok?(m.prep?700:1000):1800)
+ busy=setTimeout(()=>{busy=null;if(m!==cur||api.page()!=='tour')return;m.j++;if(m.j<m.ids.length)m.opts=options(m.ids[m.j],m.lv);advance()},ok?(m.prep?700:1000):1800)
 }
 function finish(){
  const k=m.key,c=shows[k],s=S[k],[face,name]=m.who,[,dt]=c.stages[m.round],out=m.red>=m.flags,final=m.round===2&&!out
  let head,line,btnTxt
  if(out){s.round=0;s.who=null;s.log=[];head=c.lose;line=c.loseLine(name);btnTxt='Neue Show'}
- else{s.log[m.round]=m.hearts+' '+c.plus[0];if(final){s.wins++;s.best=Math.max(s.best,m.hearts);s.wall.push({d:day(),h:m.hearts,w:[...s.who]});s.wall=s.wall.slice(-24);s.round=0;s.who=null;s.log=[];head=c.win;line=c.winLine+' +100 XP Bonus!';btnTxt='Neue Show'}
+ else{s.log[m.round]=m.hearts+' '+c.plus[0];if(final){s.wins++;s.best=Math.max(s.best,m.hearts);s.wall.push({d:day(),h:m.hearts,w:[...s.who],l:m.lv});L.bonus+=LVXP[m.lv]-100;saveL();s.wall=s.wall.slice(-24);s.round=0;s.who=null;s.log=[];head=c.win;line=c.winLine+' +'+LVXP[m.lv]+' XP Bonus!';btnTxt='Neue Show'}
   else{s.round++;const nx=c.cast[s.who[s.round]];head=c.pass;line=c.passLine(name,c.stages[s.round][1],nx[1]+' '+nx[0]);btnTxt=c.next}}
  save()
- shareText=`Wordcraft · ${c.name}\n${face} ${dt} mit ${name}: ${head}\n${c.plus[0]} ${m.hearts} · ${c.minus[0]} ${m.red}${m.sparks?' · ✨ '+m.sparks:''}`
- last={k,dt,name,head,line,btn:btnTxt,big:out?c.loseFace:final?c.face:face,hearts:m.hearts,red:m.red,sparks:m.sparks}
+ shareText=`Wordcraft · ${c.name} · ${LV[m.lv][0]}\n${face} ${dt} mit ${name}: ${head}\n${c.plus[0]} ${m.hearts} · ${c.minus[0]} ${m.red}${m.sparks?' · ✨ '+m.sparks:''}`
+ last={k,lv:m.lv,dt,name,head,line,btn:btnTxt,big:out?c.loseFace:final?c.face:face,hearts:m.hearts,red:m.red,sparks:m.sparks}
  m=null;go('result')
  if(final)ceremony(k,s.wins)
 }
@@ -287,11 +308,11 @@ function share(){
 }
 function card(k,big){
  const c=shows[k],s=S[k],on=!!s.who
- return btn('tour:'+k,`<span class="bossFace" aria-hidden="true">${c.face}</span><span><small>Turnier · ${E(c.kick)}${s.wins?' · '+s.wins+' '+E(c.unit[s.wins===1?0:1]):''}</small><b lang="en">${E(c.name)}</b><span>${on?'Weiter mit '+E(c.stageWord)+' '+(s.round+1)+' von 3':'3 Runden · Sieg:&nbsp;+100&nbsp;XP'}</span></span>${api.icon('arrow')}`,`bossCard cupCard ${k}Card${big?'':' slim'}`).replace('<button ','<button data-cup="'+k+'" ')
+ return btn('tour:'+k,`<span class="bossFace" aria-hidden="true">${c.face}</span><span><small>Turnier · ${E(c.kick)}${s.wins?' · '+s.wins+' '+E(c.unit[s.wins===1?0:1]):''}</small><b lang="en">${E(c.name)}</b><span>${on?'Weiter mit '+E(c.stageWord)+' '+(s.round+1)+' von 3 · '+LV[s.lv][0]:'3 Runden · '+LV[L.lvl][0]+' · Sieg:&nbsp;+'+LVXP[L.lvl]+'&nbsp;XP'}</span></span>${api.icon('arrow')}`,`bossCard cupCard ${k}Card${big?'':' slim'}`).replace('<button ','<button data-cup="'+k+'" ')
 }
 function cards(){
  const open=keys.slice(0,3),rest=keys.slice(3),wins=keys.reduce((n,k)=>n+S[k].wins,0),live=keys.filter(k=>S[k].who).length
- return `<p class="cupSummary"><span><b>${wins}</b> ${wins===1?'Sieg':'Siege'}</span><span><b>${live}</b> ${live===1?'laufende Show':'laufende Shows'}</span><span><b>${keys.length}</b> Turniere</span></p><div class="cupList">${open.map(k=>card(k,1)).join('')}<details class="moreCups"><summary><span>+${rest.length} weitere Turniere</span><small>${rest.map(k=>shows[k].face).join(' ')}</small></summary>${rest.map(k=>card(k)).join('')}</details></div>`
+ return levelBar()+`<p class="cupSummary"><span><b>${wins}</b> ${wins===1?'Sieg':'Siege'}</span><span><b>${live}</b> ${live===1?'laufende Show':'laufende Shows'}</span><span><b>${keys.length}</b> Turniere</span></p><div class="cupList">${open.map(k=>card(k,1)).join('')}<details class="moreCups"><summary><span>+${rest.length} weitere Turniere</span><small>${rest.map(k=>shows[k].face).join(' ')}</small></summary>${rest.map(k=>card(k)).join('')}</details></div>`
 }
 function vitrine(){
  const rows=keys.filter(k=>S[k].wall.length)
@@ -303,6 +324,7 @@ function click(a,s,el){
  if(a==='tourskip'&&shows[s])return start(s,true)
  if(a==='tourquit'&&shows[s]){if(!confirm('Show wirklich abbrechen? Du startest dann wieder bei Runde 1.'))return;Object.assign(S[s],{round:0,who:null,log:[]});save();return go('hub')}
  if(a==='tourpick')return pick(+s,el)
+ if(a==='tourlvl'){const i=+s;if(!(i>=0&&i<=3)||i===L.lvl)return;L.lvl=i;saveL();if(api.haptic?.())try{navigator.vibrate?.(8)}catch{};return api.show(api.page(),true)}
  if(a==='tourshare')return share()
 }
 // Nach dem Zeichnen startet die Antwortzeit (für den Doppelpunkt bei schnellen Antworten)
@@ -314,5 +336,5 @@ function drawn(){
  if(r&&r.bottom>innerHeight-12)window.scrollBy(0,Math.min(r.top-8,r.bottom-innerHeight+12))
  m.at=performance.now()
 }
-return {view:render,drawn,playing,cards,vitrine,click,xp:()=>keys.reduce((n,k)=>n+S[k].wins*100,0),shows,state:S,pool,options,deShort}
+return {view:render,drawn,playing,cards,vitrine,click,xp:()=>keys.reduce((n,k)=>n+S[k].wins*100,0)+L.bonus,level:()=>LV[L.lvl][0],shows,state:S,pool,options,deShort}
 }
