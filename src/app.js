@@ -90,7 +90,7 @@ matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applyLo
 applyLook()
 checkDaily()
 show('home')
-// Wortlisten im Hintergrund laden; Lernstand aus Wordcraft einmalig zuordnen
+// Wortlisten im Hintergrund laden; Lernstand der Vorgängerversion einmalig zuordnen
 const idle = window.requestIdleCallback || (f => setTimeout(f, 300))
 idle(() => loadDeck().then(deck => { if (migrateCards(deck)) save(); dropLegacy() }).catch(() => {}))
 if ('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.() && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {})

@@ -1,4 +1,4 @@
-/* Wordcraft Palm Springs – Charts. Reads existing progress without migrating it. */
+/* Pitchword Palm Springs – Charts. Reads existing progress without migrating it. */
 (function(){
 'use strict';
 const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);

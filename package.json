@@ -1,5 +1,5 @@
 {
-  "name": "wordcraft",
+  "name": "pitchword",
   "private": true,
   "scripts": {
     "build:web": "node scripts/build-web.mjs",

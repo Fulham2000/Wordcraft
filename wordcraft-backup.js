@@ -1,4 +1,4 @@
-/* One backup format for Wordcraft and Classic; legacy files are accepted too. */
+/* One backup format for Pitchword and Classic; legacy files are accepted too. */
 (function(){
  const keys={data:'vokabel-v1',fav:'wordcraft-heavy-favorites-v1',prefs:'wordcraft-springs-v1',seen:'wordcraft-presentations-v1',cups:'wordcraft-cups-v1',cupLevel:'wordcraft-cups-level-v1'};
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -34,7 +34,7 @@
   return result;
  }
  function snapshot(){return {format:2,data,fav:get('fav',[]),prefs:{charts:[],...get('prefs',{})},seen:get('seen',{}),cups:get('cups',{}),cupLevel:get('cupLevel',{lvl:1,bonus:0})}}
- function download(){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));a.href=url;a.download='Wordcraft-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+ function download(){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));a.href=url;a.download='Pitchword-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
  function restore(snapshot){
   const entries=Object.entries(snapshot).filter(([k])=>own(keys,k)).map(([k,v])=>[keys[k],JSON.stringify(v)]);
   const old=entries.map(([key])=>[key,localStorage.getItem(key)]);

@@ -142,7 +142,7 @@ function levelBar(){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{api.toast('Speicher voll. Bitte Lernstand sichern.')}}
 
-// Karten: Wordcraft-Vokabeln, Schwierigkeit aus Lernstand und Struktur
+// Karten: Pitchword-Vokabeln, Schwierigkeit aus Lernstand und Struktur
 const W=()=>api.words()
 const byId=id=>W().find(w=>w.id===id)
 const usable=w=>w&&!w.ephemeral&&typeof w.en==='string'&&typeof w.de==='string'&&w.en.trim()&&w.de.trim()&&w.en.length<=70
@@ -285,7 +285,7 @@ function finish(){
  else{s.log[m.round]=m.hearts+' '+c.plus[0];if(final){s.wins++;s.best=Math.max(s.best,m.hearts);s.wall.push({d:day(),h:m.hearts,w:[...s.who],l:m.lv});L.bonus+=LVXP[m.lv]-100;saveL();s.wall=s.wall.slice(-24);s.round=0;s.who=null;s.log=[];head=c.win;line=c.winLine+' +'+LVXP[m.lv]+' XP Bonus!';btnTxt='Neue Show'}
   else{s.round++;const nx=c.cast[s.who[s.round]];head=c.pass;line=c.passLine(name,c.stages[s.round][1],nx[1]+' '+nx[0]);btnTxt=c.next}}
  save()
- shareText=`Wordcraft · ${c.name} · ${LV[m.lv][0]}\n${face} ${dt} mit ${name}: ${head}\n${c.plus[0]} ${m.hearts} · ${c.minus[0]} ${m.red}${m.sparks?' · ✨ '+m.sparks:''}`
+ shareText=`Pitchword · ${c.name} · ${LV[m.lv][0]}\n${face} ${dt} mit ${name}: ${head}\n${c.plus[0]} ${m.hearts} · ${c.minus[0]} ${m.red}${m.sparks?' · ✨ '+m.sparks:''}`
  last={k,lv:m.lv,dt,name,head,line,btn:btnTxt,big:out?c.loseFace:final?c.face:face,hearts:m.hearts,red:m.red,sparks:m.sparks}
  m=null;go('result')
  if(final)ceremony(k,s.wins)
@@ -303,7 +303,7 @@ function ceremony(k,n){
 }
 function share(){
  if(!shareText)return
- if(api.share)return api.share(shareText,'Wordcraft-Ergebnis')
+ if(api.share)return api.share(shareText,'Pitchword-Ergebnis')
  if(navigator.share)navigator.share({text:shareText}).catch(()=>{})
  else navigator.clipboard?.writeText(shareText).then(()=>api.toast('Ergebnis kopiert.'),()=>api.toast('Teilen nicht möglich.'))
 }

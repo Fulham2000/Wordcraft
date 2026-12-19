@@ -1,11 +1,11 @@
-# Wordcraft · App Store
+# Pitchword · App Store
 
 > **Pitchword 6.0 (19.12.2026):** Die App heißt jetzt Pitchword. Vor der Einreichung offen:
-> Anbieterangaben in `src/core/legal.js` eintragen (dann erscheint das Impressum), Händlerstatus (EU/DSA) in App Store Connect,
+> Anbieterangaben in `src/_sys/legal.js` eintragen (dann erscheint das Impressum), Händlerstatus (EU/DSA) in App Store Connect,
 > Store-Texte und Screenshots für Pitchword neu, Markenprüfung „Pitchword“, Nutzungsrechte am Bild von Gründer und Roboter,
-> „Auf Mac verfügbar“ abschalten, Test auf iPad im Kompatibilitätsmodus. Die Texte unten beschreiben noch Wordcraft.
+> „Auf Mac verfügbar“ abschalten, Test auf iPad im Kompatibilitätsmodus. Die Texte unten beschreiben noch die Classic-Version.
 
-Wordcraft erscheint ausschließlich als iPhone-App im Apple App Store. Bundle-ID: `com.wordcraft.vokabeln` (lässt sich nach dem Anlegen in App Store Connect nicht mehr ändern). Nur iPhone, nur Hochformat, ab iOS 15.
+Pitchword erscheint ausschließlich als iPhone-App im Apple App Store. Bundle-ID: `com.wordcraft.vokabeln` (lässt sich nach dem Anlegen in App Store Connect nicht mehr ändern). Nur iPhone, nur Hochformat, ab iOS 15.
 
 ## Bauen
 
@@ -23,7 +23,7 @@ Wordcraft erscheint ausschließlich als iPhone-App im Apple App Store. Bundle-ID
 
 ## Store-Eintrag (Deutsch)
 
-**Name** (max. 30): Wordcraft – Englisch-Vokabeln
+**Name** (max. 30): Pitchword – Englisch-Vokabeln
 
 **Untertitel** (max. 30): Turniere von A2 bis C1
 
@@ -31,7 +31,7 @@ Wordcraft erscheint ausschließlich als iPhone-App im Apple App Store. Bundle-ID
 
 **Beschreibung**:
 
-Wordcraft macht Englisch-Vokabeln zum Spiel. Über 3.000 Karten aus Alltag, Reisen, Beruf, Nachrichten und Redewendungen – mit Beispielsätzen, Aussprache und einer Wiederholung, die sich merkt, was dir noch schwerfällt.
+Pitchword macht Englisch-Vokabeln zum Spiel. Über 3.000 Karten aus Alltag, Reisen, Beruf, Nachrichten und Redewendungen – mit Beispielsätzen, Aussprache und einer Wiederholung, die sich merkt, was dir noch schwerfällt.
 
 PLAYGROUND MIT TURNIEREN
 Sieben Shows mit je drei Runden: vom Dating-Abend über das Pub-Quiz bis zur Büro-Show. Jede Nachricht ist eine Vokabelkarte. Wähle dein Sprachniveau – A2, B1, B2 oder C1 – und gewinne bis zu 200 XP pro Sieg.
@@ -76,7 +76,7 @@ Fragebogen: keine Gewalt, kein Glücksspiel, keine Käufe, keine Interaktion zwi
 
 ## Hinweise für die Prüfung (App Review)
 
-> Wordcraft ist eine Lern-App für englische Vokabeln. Kein Konto nötig, alle Inhalte sind sofort verfügbar. Die Turniere finden sich unter „Play“. Haptik und Teilen nutzen die iOS-Funktionen; Sicherungen werden über das Teilen-Menü in „Dateien“ gespeichert.
+> Pitchword ist eine Lern-App für englische Vokabeln. Kein Konto nötig, alle Inhalte sind sofort verfügbar. Die Turniere finden sich unter „Play“. Haptik und Teilen nutzen die iOS-Funktionen; Sicherungen werden über das Teilen-Menü in „Dateien“ gespeichert.
 
 ## Prüfliste
 

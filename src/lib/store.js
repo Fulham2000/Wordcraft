@@ -57,8 +57,8 @@ function sanitize (s) {
   return out
 }
 
-// Übernahme aus Wordcraft: Einstellungen, gelernte Wörter (nur die, die es in Pitchword gibt, siehe migrateCards)
-// und ein Startwert für die Valuation. Die alten Wordcraft-Daten bleiben unverändert erhalten.
+// Übernahme aus der Vorgängerversion: Einstellungen, gelernte Wörter (nur die, die es in Pitchword gibt, siehe migrateCards)
+// und ein Startwert für die Valuation. Die alten Daten bleiben unverändert erhalten.
 // Vergleichsschlüssel für Begriffe: klein, ohne „to “ am Anfang und ohne Satzzeichen am Rand
 export const termKey = t => String(t || '').trim().toLowerCase().replace(/^to\s+/, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
 function migrateFromWordcraft (s) {
@@ -97,7 +97,7 @@ export function save () {
 export function replaceState (next) { state = sanitize(next); state.migrated = true; save() }
 export function resetState () { state = fresh(); state.migrated = true; save() }
 
-// Karten aus Wordcraft, deren englischer Begriff in Pitchword vorkommt, übernehmen ihren Lernstand
+// Karten der Vorgängerversion, deren englischer Begriff in Pitchword vorkommt, übernehmen ihren Lernstand
 export function migrateCards (deck) {
   if (!state.legacy) return 0
   let n = 0

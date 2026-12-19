@@ -1,4 +1,4 @@
-// Pitchword – Wiederholung nach Leitner (aus Wordcraft übernommen: Abstände 1, 3, 7, 14, 30 Tage)
+// Pitchword – Wiederholung nach Leitner (aus der Vorgängerversion übernommen: Abstände 1, 3, 7, 14, 30 Tage)
 // Stufe 0 = neu oder zuletzt falsch, Stufe 5 = sitzt (Wiederholung nach 30 Tagen).
 import { S, today, shiftDay } from './store.js'
 

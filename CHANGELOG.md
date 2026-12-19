@@ -23,7 +23,7 @@
 - iPhone-App zeigt nur fertige Spiele (keine Platzhalter „bald“); Freischaltungen nennen nur verfügbare Spiele. Die Webversion zeigt weiterhin alle 20.
 - Datenschutz öffnet sich als Ansicht in der App mit „Schließen“; Datenschutzerklärung auf Pitchword umgeschrieben, mit Link zurück zur App.
 - Impressum erscheint, sobald die Anbieterangaben in `src/_sys/legal.js` eingetragen sind.
-- „Wordcraft Classic“ nur noch in der Webversion (in der App gab es keinen Weg zurück).
+- „Pitchword Classic“ nur noch in der Webversion (in der App gab es keinen Weg zurück).
 - Backup in der iPhone-App als echte Datei über das Teilen-Menü.
 - Große Textgrößen: Kopfzeile, Tab-Leiste (feste Größe wie bei iOS), Optionen, Spielraster, Portfolio und Sprechblase laufen nicht mehr über.
 - Startbild dunkel mit Schriftzug, dunkler App-Hintergrund ohne weißes Aufblitzen.
@@ -39,11 +39,11 @@
 - Die Feier bei einer neuen Funding-Runde zeigt beide Figuren mit Pokal.
 
 ## 19.12.2026 – Pitchword Phase 1
-- Wordcraft wird zu **Pitchword**: Englisch für Tech, Startups und das Silicon Valley. Die bisherige App bleibt als „Wordcraft Classic“ (wordcraft.html) erreichbar.
+- Die App heißt jetzt **Pitchword**: Englisch für Tech, Startups und das Silicon Valley. Die bisherige App bleibt als „Pitchword Classic“ (wordcraft.html) erreichbar.
 - Fortschritt als Unternehmenswert: neun Funding-Runden von Garage bis IPO, jede schaltet Spiele frei. Combos (×1,5 / ×2 / ×3), Daily KPI, Uptime-Serie mit einem Wartungsfenster pro Woche, Trophäen.
 - Startseite: Funding-Karte, Daily Standup (5 Karten, doppelte Valuation), Review Queue mit „Morgen fällig“, 20 Spielkacheln in vier Gruppen (Build, Ship, Scale, Exit), Spiel der Woche.
 - Drei spielbare Kernspiele: Pitch Duel (Tippen oder Wischen), Merge Conflict (Paare verbinden), Speed Run (60 Sekunden). Die übrigen 17 folgen.
 - 10 Kategorien mit zunächst je 15 Karten (Ziel 150 je Kategorie), Wiederholung nach 1, 3, 7, 14 und 30 Tagen.
 - Look: Glas, weiche Schatten, Neonfarben; Dunkel, Hell oder System; Bewegung reduzierbar; Haptik, Töne und Aussprache (US oder UK).
-- Übernahme aus Wordcraft: Einstellungen, Lernstand passender Begriffe und ein Startkapital aus früheren richtigen Antworten. Die alten Daten bleiben unverändert.
+- Übernahme aus der Vorgängerversion: Einstellungen, Lernstand passender Begriffe und ein Startkapital aus früheren richtigen Antworten. Die alten Daten bleiben unverändert.
 - Werkzeuge: `node scripts/check-content.mjs` prüft die Wortkarten; `npm run ios:sync` kopiert jetzt auch `src/` nach www.

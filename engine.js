@@ -459,7 +459,7 @@ function academyTick(){let el=$('academy-clock'),a=academyRun&&academyStore().ru
 function bridgeAction(label,sub,path,action){return '<button class="home-action" onclick="'+action+'"><span class="home-action-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg></span><span class="home-action-copy"><strong>'+E(label)+'</strong><small>'+E(sub)+'</small></span><span class="arrow" aria-hidden="true">›</span></button>'}
 
 
-function bridgeStart(s,n){return '<section class="la-approved"><h1 class="wordcraft-mark">Word<span class="wordcraft-ending">craft</span></h1><p class="bridge-motto">Keep it up.</p><img src="/la-approved-hero-v38.webp" alt="Bauhaus-Haus mit Blick über Los Angeles" width="440" height="112"></section><div class="home-actions">'+
+function bridgeStart(s,n){return '<section class="la-approved"><h1 class="wordcraft-mark">Pitch<span class="wordcraft-ending">word</span></h1><p class="bridge-motto">Keep it up.</p><img src="/la-approved-hero-v38.webp" alt="Bauhaus-Haus mit Blick über Los Angeles" width="440" height="112"></section><div class="home-actions">'+
 bridgeAction('Daily Training','20 questions','<circle cx="12" cy="12" r="10"/><path d="m9 6 8 6-8 6z" fill="currentColor" stroke="none"/>','start(20)')+
 bridgeAction('Vocabulary',n.toLocaleString('de-AT')+' words','<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1zM12 5v15"/>',"go('words')")+
 bridgeAction('Progress','Your journey','<rect x="4" y="12" width="3" height="9" rx="1"/><rect x="10.5" y="7" width="3" height="14" rx="1"/><rect x="17" y="2" width="3" height="19" rx="1"/>',"go('stats')")+

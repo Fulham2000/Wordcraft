@@ -14,7 +14,7 @@ async function shareText(text,title){
 }
 async function saveBackupNative(json,name){
  const FS=Cap.Filesystem,SH=Cap.Share;if(!FS||!SH)return toast('Sicherung nicht möglich.')
- try{const r=await FS.writeFile({path:name,data:json,directory:'CACHE',encoding:'utf8'});await SH.share({title:'Wordcraft-Sicherung',dialogTitle:'Sicherung speichern',files:[r.uri]})}
+ try{const r=await FS.writeFile({path:name,data:json,directory:'CACHE',encoding:'utf8'});await SH.share({title:'Pitchword-Sicherung',dialogTitle:'Sicherung speichern',files:[r.uri]})}
  catch(e){if(!/cancel/i.test(String(e?.message||e)))toast('Sicherung nicht möglich.')}
 }
 const P={look:0,len:10,dir:0,motion:true,auto:false,sound:false,voice:false,haptic:true,size:0,snow:false,mascot:'original',mistake:false,charts:[],...stored}
@@ -96,7 +96,7 @@ function toast(t){clearTimeout(msg);$('toast').textContent=t;msg=setTimeout(()=>
 function persist(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(F,JSON.stringify(fav));localStorage.setItem(SEEN,JSON.stringify(seen));save();if(!storageOK)throw Error()}catch{toast('Speicher voll. Bitte Lernstand sichern.')}}
 function style(){
 document.body.dataset.look=P.look;
-document.title='Wordcraft · '+themeNames[P.look];
+document.title='Pitchword · '+themeNames[P.look];
 document.body.classList.toggle('still',!P.motion);
 document.body.style.fontSize=([16,18,20][P.size]||16)+'px';
 const dark=matchMedia('(prefers-color-scheme: dark)').matches;if(iphoneApp&&barStyle!==dark){barStyle=dark;try{Cap.SystemBars?.setStyle({style:dark?'DARK':'LIGHT'})}catch{}};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',(dark?['#16140F','#0C1824','#1A1215']:['#F4F1EA','#E8F1F8','#FFF1EE'])[P.look]);
@@ -123,7 +123,7 @@ ${goalRing()}
 ${dailyCard()}
 <div class="row"><h2>Deine Themen</h2>${btn('words:all','Alle '+W.length)}</div>
 ${tabs(groups,'group',group)}${homeTopics()}
-<h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}${iphoneApp?'':`<a class="line" href="classic.html?view=tests"><span><strong>Harvard & The League</strong><small>Tests in Wordcraft Classic</small></span>${icon('arrow')}</a>`}`
+<h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}${iphoneApp?'':`<a class="line" href="classic.html?view=tests"><span><strong>Harvard & The League</strong><small>Tests in Pitchword Classic</small></span>${icon('arrow')}</a>`}`
 }
 function goalRing(){
  const d=day(),goal=+data.goal,f=Math.min(1,d/Math.max(1,goal)),r=19,c=2*Math.PI*r
@@ -167,12 +167,12 @@ card('Antworttöne',toggle('sound','Töne bei richtig und falsch')+(iphoneApp||'
 card('Lokale Daten',note('Lernstand und Favoriten werden nur auf diesem Gerät gespeichert. Wenn du '+(iphoneApp?'die App löschst':'Browserdaten löschst')+' oder das Gerät wechselst, brauchst du eine Sicherung.'))+
 card('Backup',note('Wörter, Lernstand, Favoriten und Charts als Datei.')+`<div class="backupRow">${btn('backup',iphoneApp?'Sicherung speichern':'Sicherung herunterladen','sample')}${btn('import','Sicherung laden','sample')}</div><input hidden type="file" id="importNew" accept=".json">`)+
 card('Rechtliches & Hilfe',line('legal:privacy','Datenschutz','Kein Konto, keine Werbung, kein Tracking')+(legalContact.name?line('legal:imprint','Impressum','Anbieterkennzeichnung'):'')+line('legal:support','Hilfe & Kontakt','Sicherung, Aussprache, Haptik')+line('legal:licenses','Lizenzen','Verwendete Open-Source-Bausteine'))+
-card('Über Wordcraft',`<p class="optText">Englisch–Deutsch-Vokabeln mit ${W.length.toLocaleString('de')} Karten, Turnieren und Charts.</p>${iphoneApp?'':`<a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>${icon('arrow')}</a>`}`)
-][pane]+`<p class="versionMark"><b>Wordcraft · Version ${appVersion.n}</b><span>Stand ${appVersion.date}</span></p></div>`
+card('Über Pitchword',`<p class="optText">Englisch–Deutsch-Vokabeln mit ${W.length.toLocaleString('de')} Karten, Turnieren und Charts.</p>${iphoneApp?'':`<a class="line" href="classic.html"><span><strong>Pitchword Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>${icon('arrow')}</a>`}`)
+][pane]+`<p class="versionMark"><b>Pitchword · Version ${appVersion.n}</b><span>Stand ${appVersion.date}</span></p></div>`
 }
 function mascotOptions(){
  return '<h2>Maskottchen</h2>'+note('Begleitet dich in der Kopfzeile, auf Ergebnissen und in den Turnieren.')+
- '<div class="panel mascot-preview"><div class="logo">'+mascotImage(P.mascot)+'Wordcraft</div></div>'+
+ '<div class="panel mascot-preview"><div class="logo">'+mascotImage(P.mascot)+'Pitchword</div></div>'+
  mascots.map(m=>`<button class="line mascot-select" data-a="mascot:${m.id}" aria-pressed="${P.mascot===m.id}">${mascotImage(m.id)}<strong>${E(m.name)}</strong>${P.mascot===m.id?'<span class="mascot-check" aria-label="Aktiv">'+icon('check')+'</span>':''}</button>`).join('');
 }
 function charts(){return title('Charts')+window.wordcraftCharts(P,seen)}
@@ -180,7 +180,7 @@ function playground(){
  // Playground zeigt nur noch die Turniere; die Spiele bleiben im Code und über Home erreichbar (Quick Spin, Daily Five, Second Chance, Smart Repetition)
  return title('Playground')+(cups?cups.cards():'');
 }
-function topBar(p){return `<header class="topbar">${btn('home',mascotImage(P.mascot)+'<span>Wordcraft</span>','logo')}<b class="bar-title" aria-hidden="true"></b>${btn('cup',(hits()*10+(cups?.xp()||0)).toLocaleString('de')+' XP','xp')}</header>`}
+function topBar(p){return `<header class="topbar">${btn('home',mascotImage(P.mascot)+'<span>Pitchword</span>','logo')}<b class="bar-title" aria-hidden="true"></b>${btn('cup',(hits()*10+(cups?.xp()||0)).toLocaleString('de')+' XP','xp')}</header>`}
 function navBar(p){D.innerHTML=nav.map(([a,t,k=a])=>{const active=p===a||a==='games'&&p==='tour'||a==='chart'&&p==='charts'||a==='gear'&&['words','add'].includes(p);return `<button class="${active?'on':''}" data-a="${a}"${active?' aria-current="page"':''}>${icon(k)}<span>${E(t)}</span></button>`}).join('')}
 // Großer Titel schrumpft beim Scrollen in die Kopfzeile (wie in iOS)
 let titleWatch
@@ -205,15 +205,15 @@ if(p==='tour')cups?.drawn()
 }
 // Rechtliches & Hilfe (Optionen → Daten). Kontaktdaten vor der Einreichung bei Google Play eintragen; leere Felder werden nicht angezeigt.
 const legalContact={name:'',address:'',email:''}
-const legalNote='Wordcraft ist ein unabhängiges Lernprojekt. Alle Personen, Shows und Turniere in den Spielen sind erfunden; Ähnlichkeiten mit echten Personen, Sendungen oder Marken sind nicht beabsichtigt.'
+const legalNote='Pitchword ist ein unabhängiges Lernprojekt. Alle Personen, Shows und Turniere in den Spielen sind erfunden; Ähnlichkeiten mit echten Personen, Sendungen oder Marken sind nicht beabsichtigt.'
 let legalKind='privacy'
 function legalPage(){
  const c=legalContact,who=[c.name,c.address,c.email&&'E-Mail: '+c.email].filter(Boolean),T=t=>`<p class="optText">${t}</p>`,H=t=>`<h3>${E(t)}</h3>`
  const where=iphoneApp?'im Speicher der App auf deinem Gerät':'im Speicher deines Browsers'
- const body={privacy:T('Kurz gesagt: Wordcraft braucht kein Konto, zeigt keine Werbung und verfolgt dich nicht. Dein Lernstand bleibt auf deinem Gerät.')+
+ const body={privacy:T('Kurz gesagt: Pitchword braucht kein Konto, zeigt keine Werbung und verfolgt dich nicht. Dein Lernstand bleibt auf deinem Gerät.')+
   H('Was gespeichert wird')+T('Lernstand, Favoriten, Charts, Turniere und Einstellungen werden nur lokal gespeichert, '+where+'. Nichts davon wird an uns oder Dritte übertragen. Es gibt keine Registrierung, keine Analyse- oder Tracking-Dienste und keine Cookies.')+
   (iphoneApp?H('iCloud-Backup')+T('Wenn das iCloud-Backup deines iPhones eingeschaltet ist, kann iOS die App-Daten in deine eigene Gerätesicherung aufnehmen. Das steuerst du in den iPhone-Einstellungen.'):'')+
-  H('Sicherung und Teilen')+T('Eine Sicherung ist eine Datei, die nur du verwahrst. Beim Teilen nutzt Wordcraft das Teilen-Menü deines Geräts; was du teilst und mit wem, entscheidest du.')+
+  H('Sicherung und Teilen')+T('Eine Sicherung ist eine Datei, die nur du verwahrst. Beim Teilen nutzt Pitchword das Teilen-Menü deines Geräts; was du teilst und mit wem, entscheidest du.')+
   H('Aussprache')+T('Wörter liest die Sprachausgabe deines Geräts vor. Je nach Geräteeinstellung kann das Betriebssystem dafür einen Online-Dienst nutzen.')+
   H('Berechtigungen')+T(iphoneApp?'Die App fragt keine Berechtigungen an. Kamera, Mikrofon, Standort, Fotos und Kontakte werden nicht verwendet.':'Die Webversion fragt keine Berechtigungen an.')+
   H('Deine Rechte')+T('Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Alle Daten löschst du, indem du '+(iphoneApp?'die App löschst.':'die Website-Daten im Browser entfernst.'))+
@@ -223,7 +223,7 @@ function legalPage(){
   H('Keine Aussprache?')+T('Prüfe den Stummschalter und die Lautstärke. Unter Optionen → Töne lässt sich „Englisch vorlesen“ ein- und ausschalten. Weitere englische Stimmen gibt es in den iPhone-Einstellungen unter Bedienungshilfen → Gesprochene Inhalte → Stimmen.')+
   H('Keine Haptik?')+T('Unter Optionen → Töne „Haptik“ einschalten. In den iPhone-Einstellungen muss unter „Töne & Haptik“ die Systemhaptik aktiv sein.')+
   H('Hinweis zu Namen und Marken')+T(E(legalNote))+(c.email?H('Kontakt')+T(`<a href="mailto:${E(c.email)}">${E(c.email)}</a>`):''),
- licenses:T('Wordcraft nutzt folgende Open-Source-Bausteine:')+T(iphoneApp?'Capacitor und seine Plugins (MIT-Lizenz)':'PDF.js (Apache-Lizenz 2.0) für den PDF-Import in Wordcraft Classic')}[legalKind]||''
+ licenses:T('Pitchword nutzt folgende Open-Source-Bausteine:')+T(iphoneApp?'Capacitor und seine Plugins (MIT-Lizenz)':'PDF.js (Apache-Lizenz 2.0) für den PDF-Import in Pitchword Classic')}[legalKind]||''
  const t={privacy:'Datenschutz',imprint:'Impressum',support:'Hilfe & Kontakt',licenses:'Lizenzen'}[legalKind]||'Hilfe & Kontakt'
  return title(t,'gear','Optionen')+`<section class="optBox legalBox">${body}</section>`
 }
@@ -422,7 +422,7 @@ case 'pass':case 'fail':mark(a==='pass');break
 case 'reveal':g.q.reveal=true;draw();break
 case 'next':nextNew();break
 case 'import':$('importNew')?.click();break
-case 'backup':persist();if(iphoneApp)saveBackupNative(JSON.stringify(window.wordcraftBackup.snapshot()),'Wordcraft-'+new Date().toISOString().slice(0,10)+'.json');else window.wordcraftBackup.download();break
+case 'backup':persist();if(iphoneApp)saveBackupNative(JSON.stringify(window.wordcraftBackup.snapshot()),'Pitchword-'+new Date().toISOString().slice(0,10)+'.json');else window.wordcraftBackup.download();break
 }
 })
 R.oninput=e=>{if(e.target.id==='find'){offset=0;listWords()}}
