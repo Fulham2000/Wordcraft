@@ -1,6 +1,6 @@
 {
   "appId": "com.wordcraft.vokabeln",
-  "appName": "Wordcraft",
+  "appName": "Pitchword",
   "webDir": "www",
   "ios": {
     "contentInset": "never"

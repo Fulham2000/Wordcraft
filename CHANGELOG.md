@@ -1,5 +1,9 @@
 # Changelog
 
+## 19.12.2026 – App-Icon
+- Neues App-Icon: Gründer und Roboter mit dem Schriftzug „Pitchword“ (iPhone und Web).
+- Name unter dem Icon auf dem iPhone: Pitchword (App-Kennung bleibt gleich).
+
 ## 19.12.2026 – Garage-Crew
 - Startseite: Gründer und Roboter als Garage-Szene mit „Begriff des Tages“ (täglich neu, antippen zum Anhören).
 - Die Feier bei einer neuen Funding-Runde zeigt beide Figuren mit Pokal.
