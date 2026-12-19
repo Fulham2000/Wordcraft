@@ -6,7 +6,7 @@ Statische Englisch–Deutsch-App. Lokal mit python3 -m http.server starten. Die 
 
 Version: steht in springs.js (appVersion) und wird unter Optionen in jedem Reiter rechts unten angezeigt; bei jedem Update erhöhen und den Cache-Namen in sw.js hochzählen.
 
-Android: Wordcraft erscheint ausschließlich als Android-App (Capacitor, Paket com.wordcraft.vokabeln). npm ci und npm run android:sync, dann npm run android:open. Jeder Push baut auf GitHub eine Debug-APK und ein App-Bundle. Store-Unterlagen, Signatur und Prüfliste: store/android/PLAYSTORE.md. In der App gibt es keinen Service Worker und keinen Zugang zu Classic.
+iPhone: Wordcraft erscheint ausschließlich als iPhone-App im App Store (Capacitor, Bundle-ID com.wordcraft.vokabeln). npm ci und npm run ios:sync, dann npm run ios:open. Jeder Push baut auf GitHub die App für den Simulator. Store-Texte, Screenshots und Prüfliste: store/APPSTORE.md. In der App gibt es keinen Service Worker und keinen Zugang zu Classic. Dateien unter ios/App/App/public werden erzeugt und nicht von Hand bearbeitet.
 
 Version 5.2 (19.12.2026): Sprachniveau A2, B1, B2, C1 über den Turnieren im Playground (Karten je Viertel der Schwierigkeit, ab B2 ähnlichere falsche Antworten, Fehler und Tempo je Stufe, Sieg 100/125/150/200 XP; gespeichert unter wordcraft-cups-level-v1 und Teil der Sicherung). Neuer Bereich Rechtliches & Hilfe in den Optionen, Datenschutzseite privacy.html.
 
