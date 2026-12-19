@@ -1,6 +1,9 @@
 # Changelog
 
 ## 19.12.2026 – Across the Pond, sechs Stile, App-Symbole
+- Name: überall „Pitchword“ statt „Wordcraft“ in den sichtbaren Texten.
+- Zurückwischen vom linken Rand beendet die Runde (mit Rückfrage) oder führt von der Ergebnisseite nach Hause. Classic hat einen Weg zurück zum neuen Pitchword.
+- Übersetzungen geprüft: 11 Karten korrigiert (u. a. Konversionsrate, Wireframe, Aufsichtsratssitzung, pilot run, apartment statt flat).
 - Neues Spiel „Across the Pond“: britisches oder amerikanisches Englisch. Drei Runden (Warm-up, Unterwegs, Profi) zu je fünf Fragen, immer drei Antworten, Flagge 🇬🇧/🇺🇸 unter dem Wort, Erklärung nach jeder Antwort, Schwierigkeits- und Tempobonus. 74 Einträge: Alltag, falsche Freunde, Slang, Schreibweise. Vorlesen in der passenden Aussprache.
 - Sechs Stil-Varianten in den Optionen und per `/style`: Roadshow, Underwriter, Bookbuilding, Bullhorn, Listing, CapTable – jeweils dunkel und hell.
 - App-Symbol wählbar (Garage-Crew und sechs Farbvarianten mit dezentem Schriftzug). In der iPhone-App wechselt das echte Symbol.

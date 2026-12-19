@@ -53,9 +53,9 @@
   "id": "ai-006",
   "cat": "ai",
   "en": "prompt",
-  "de": "Eingabe, Anweisung an eine KI",
+  "de": "Prompt, Anweisung an eine KI",
   "ex": "Rewrite the prompt and ask for bullet points.",
-  "exDe": "Schreib die Eingabe um und bitte um Stichpunkte.",
+  "exDe": "Schreib den Prompt um und bitte um Stichpunkte.",
   "level": "B1",
   "register": "work"
  },
@@ -144,8 +144,8 @@
   "cat": "ai",
   "en": "open-source",
   "de": "quelloffen",
-  "ex": "They released the model as open-source.",
-  "exDe": "Sie haben das Modell quelloffen veröffentlicht.",
+  "ex": "They released an open-source model.",
+  "exDe": "Sie haben ein quelloffenes Modell veröffentlicht.",
   "level": "B1",
   "register": "work"
  }

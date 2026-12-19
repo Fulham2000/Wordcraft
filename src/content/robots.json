@@ -92,10 +92,10 @@
  {
   "id": "robots-010",
   "cat": "robots",
-  "en": "prototype run",
-  "de": "Testserie, Probefertigung",
-  "ex": "The first prototype run had twenty units.",
-  "exDe": "Die erste Testserie hatte zwanzig Stück.",
+  "en": "pilot run",
+  "de": "Pilotserie, Probefertigung",
+  "ex": "The first pilot run had twenty units.",
+  "exDe": "Die erste Pilotserie hatte zwanzig Stück.",
   "level": "C1",
   "register": "work"
  },

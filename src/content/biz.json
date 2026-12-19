@@ -103,9 +103,9 @@
   "id": "biz-011",
   "cat": "biz",
   "en": "board meeting",
-  "de": "Vorstandssitzung, Aufsichtsratssitzung",
+  "de": "Aufsichtsratssitzung, Board-Sitzung",
   "ex": "The board meeting starts at nine sharp.",
-  "exDe": "Die Vorstandssitzung beginnt pünktlich um neun.",
+  "exDe": "Die Aufsichtsratssitzung beginnt pünktlich um neun.",
   "level": "B1",
   "register": "formal"
  },

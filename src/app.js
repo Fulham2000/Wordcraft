@@ -2,6 +2,7 @@
 import { S, save, uptime, migrateCards, dropLegacy } from './lib/store.js'
 import { money, checkDaily } from './lib/valuation.js'
 import { icon, E, toast } from './lib/dom.js'
+import { haptic } from './lib/feedback.js'
 import { loadDeck } from './content/categories.js'
 
 export const app = { page: 'home' }
@@ -70,6 +71,17 @@ document.addEventListener('keydown', e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')
   if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !document.querySelector('dialog[open]'))) { e.preventDefault(); palette() }
 })
+// Zurückwischen vom linken Rand: beendet die Runde (mit Rückfrage) oder führt von der Ergebnisseite nach Hause
+let edge = null
+document.addEventListener('touchstart', e => { const t = e.touches[0]; edge = e.touches.length === 1 && t.clientX < 24 && !document.querySelector('dialog[open]') ? { x: t.clientX, y: t.clientY, t: e.timeStamp } : null }, { passive: true })
+document.addEventListener('touchend', e => {
+  if (!edge) return
+  const t = e.changedTouches[0], dx = t.clientX - edge.x, dy = Math.abs(t.clientY - edge.y), fast = dx / Math.max(1, e.timeStamp - edge.t) > 0.5
+  edge = null
+  if (dx < 60 || dy > dx * 0.6 || (dx < innerWidth * 0.3 && !fast)) return
+  const b = document.querySelector('main [data-quit], main [data-home]'); if (b) { haptic('tap'); b.click() }
+}, { passive: true })
+document.addEventListener('touchcancel', () => { edge = null }, { passive: true })
 let swipeY = null
 nav.addEventListener('pointerdown', e => { swipeY = e.clientY }, { passive: true })
 nav.addEventListener('pointerup', e => { if (swipeY !== null && swipeY - e.clientY > 36) { swallowClick = true; setTimeout(() => { swallowClick = false }, 400); palette() } swipeY = null }, { passive: true })
