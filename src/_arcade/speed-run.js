@@ -34,7 +34,7 @@ export default {
           if (!alive) return
           const ok = opts[k] === c, res = round.answer(c, ok, performance.now() - t0)
           btns.forEach((x, j) => { x.disabled = true; if (opts[j] === c) x.classList.add('ok'); else if (j === k) x.classList.add('bad') })
-          ui.combo(round.combo); ui.gain(res.gain); ui.say(ok ? 'Richtig' : 'Falsch')
+          ui.combo(round.combo); ui.gain(res.gain, ok ? b : null); ui.say(ok ? 'Richtig' : 'Falsch')
           i++
           setTimeout(ask, ok ? 220 : 650)
         }

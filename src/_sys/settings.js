@@ -38,7 +38,7 @@ export function options (main) {
    <button data-act="privacy"><span class="lbl">Datenschutz<small>Alles bleibt auf deinem Gerät. Kein Konto, kein Tracking.</small></span><span aria-hidden="true">›</span></button>
    ${legalContact.name ? '<button data-act="imprint"><span class="lbl">Impressum<small>Anbieter und Kontakt</small></span><span aria-hidden="true">›</span></button>' : ''}
    ${native ? '' : '<a href="wordcraft.html" style="color:inherit;text-decoration:none"><span class="lbl">Wordcraft Classic öffnen<small>Die bisherige Webversion mit deinem alten Lernstand</small></span></a>'}
-   <div><span class="lbl">Pitchword ${APP_VERSION}<small>Englisch für Tech und Startups · ohne Konto, ohne Werbung</small></span></div>
+   <div><span class="lbl">Pitchword<small>Englisch für Tech und Startups · ohne Konto, ohne Werbung</small></span><span class="mono" style="color:var(--ink3)">v${APP_VERSION}.0 · ${BUILD_DATE}</span></div>
   </div>`
   main.onclick = async e => {
     const s = S()
@@ -80,6 +80,7 @@ export function options (main) {
 }
 
 export const APP_VERSION = '6.0'
+export const BUILD_DATE = '2026-12-19'
 
 // Datenschutz als Ansicht in der App (kein Seitenwechsel, damit es immer einen Weg zurück gibt)
 async function showPrivacy () {

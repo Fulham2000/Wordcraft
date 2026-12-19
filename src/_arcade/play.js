@@ -1,12 +1,12 @@
 // Pitchword – Spielrahmen (Fokusmodus), Ergebnisseite und Funding-Zeremonie
 import { S, save, today } from '../lib/store.js'
 import { pick } from '../lib/srs.js'
-import { money, stages, stageIndex } from '../lib/valuation.js'
+import { money, stages, stageIndex, trophies } from '../lib/valuation.js'
 import { speak, haptic } from '../lib/feedback.js'
 import { loadDeck } from '../content/categories.js'
 import { gameById, loadGame, perkLabel } from './registry.js'
 import { createRound, medalName } from './engine.js'
-import { E, icon, toast, sheet } from '../lib/dom.js'
+import { E, icon, toast, sheet, particles, pulse } from '../lib/dom.js'
 import { show, play } from '../app.js'
 
 const medalIcon = m => ['📄', '🥉', '🥈', '🥇'][m] || '📄'
@@ -45,10 +45,12 @@ export async function startGame (main, gameId, opts = {}) {
     },
     timer (sec) { timerEl.hidden = false; timerEl.textContent = sec + ' s'; timerEl.classList.toggle('low', sec <= 10) },
     say (text) { say.textContent = text },
-    gain (v) {
+    // Belohnung: Pulse am gewählten Knopf, Partikel-Stream und Betrag
+    gain (v, el) {
+      if (el) { pulse(el); particles(el) }
       if (!v) return
-      const el = document.createElement('div'); el.className = 'gainFly num'; el.textContent = '+' + money(v); el.setAttribute('aria-hidden', 'true')
-      document.body.append(el); setTimeout(() => el.remove(), 950)
+      const fly = document.createElement('div'); fly.className = 'gainFly num'; fly.textContent = '+' + money(v); fly.setAttribute('aria-hidden', 'true')
+      document.body.append(fly); setTimeout(() => fly.remove(), 950)
     },
     speakBtn: (text) => `<button class="spk" data-say="${E(text)}" aria-label="Aussprache anhören">${icon('sound')}</button>`
   }
@@ -61,7 +63,8 @@ export async function startGame (main, gameId, opts = {}) {
   mod.run(round, ui)
 }
 
-function result (main, { round: r, medal, isRecord, trophies }, again) {
+function result (main, { round: r, medal, isRecord, trophies: newTrophies }, again) {
+  const trophiesNew = newTrophies
   document.body.classList.add('focus')
   const s = S(), st = stages[stageIndex()]
   const acc = r.answered ? Math.round(r.correct / r.answered * 100) : 0
@@ -79,16 +82,40 @@ function result (main, { round: r, medal, isRecord, trophies }, again) {
   main.querySelector('[data-again]').focus({ preventScroll: true })
   window.scrollTo(0, 0)
   if (r.stageUp) setTimeout(() => ceremony(r.stageUp), 350)
-  else if (trophies.length) toast('Neue Trophäe im Portfolio!')
+  else if (trophiesNew.filter(id => !id.startsWith('stage-')).length) setTimeout(() => trophyReveal(trophiesNew.filter(id => !id.startsWith('stage-'))), 350)
+}
+
+// Card-Flip: Rückseite (Pitchword) dreht sich zur Vorderseite mit der neuen Stufe oder Trophäe
+function flipCard (back, front) {
+  return `<div class="flip" aria-hidden="true"><div class="card"><div class="face back"><b>Pitch<span style="background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text">word</span></b><i>${E(back)}</i></div><div class="face front">${front}</div></div></div>`
+}
+function turn () {
+  const f = document.querySelector('dialog[open] .flip'); if (!f) return
+  setTimeout(() => { f.classList.add('on'); haptic('combo5') }, 420)
+  setTimeout(() => particles(f.querySelector('.card'), 18), 900)
 }
 
 function ceremony (st) {
   haptic('stage')
-  const ipo = st.id === 'ipo'
+  const ipo = st.id === 'ipo', badge = ipo ? '🔔' : st.id === 'unicorn' ? '🦄' : '🏆'
   sheet({
     title: ipo ? 'Ding ding ding! Du bist an der Börse.' : `Funding-Runde: ${st.name}`,
     cls: 'ceremony',
-    html: `<div class="cereArt" aria-hidden="true"><img src="src/img/pw-founder.webp" alt="" width="285" height="640"><span class="badge">${ipo ? '🔔' : st.id === 'unicorn' ? '🦄' : '🏆'}</span><img src="src/img/pw-robot.webp" alt="" width="288" height="640"></div><p>Dein Unternehmen ist jetzt <b>${money(st.min)}</b> wert.${perkLabel(st) ? ` Neu freigeschaltet: <b>${E(perkLabel(st))}</b>.` : ''}</p>`,
+    html: flipCard('funding_round --next', `<span class="tag mono">stage ${stages.indexOf(st) + 1}/${stages.length}</span><div class="cereArt"><img src="src/img/pw-founder.webp" alt="" width="285" height="640"><span class="badge">${badge}</span><img src="src/img/pw-robot.webp" alt="" width="288" height="640"></div>`) +
+      `<p>Dein Unternehmen ist jetzt <b class="num">${money(st.min)}</b> wert.${perkLabel(st) ? ` Neu freigeschaltet: <b>${E(perkLabel(st))}</b>.` : ''}</p>`,
     buttons: [{ label: ipo ? 'Glocke läuten' : 'Weiter bauen', primary: true }]
   })
+  turn()
+}
+
+// Neue Trophäe (ohne Stufen-Trophäen, die hat die Zeremonie)
+function trophyReveal (ids) {
+  const t = trophies.find(x => x.id === ids[0]); if (!t) return
+  haptic('combo5')
+  sheet({
+    title: 'Neue Trophäe', cls: 'ceremony',
+    html: flipCard('badge --unlock', `<span class="tag mono">${E(t.id)}</span><div style="display:grid;justify-items:center;gap:6px"><span class="badgeBig">${t.icon}</span><b>${E(t.name)}</b></div>`) + `<p>${E(t.text)}.${ids.length > 1 ? ` Dazu ${ids.length - 1} weitere im Portfolio.` : ''}</p>`,
+    buttons: [{ label: 'Weiter', primary: true }]
+  })
+  turn()
 }

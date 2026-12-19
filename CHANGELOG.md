@@ -1,9 +1,20 @@
 # Changelog
 
+## 19.12.2026 – Pitchword 6.0: Design- und Code-Audit
+- Neuer Look: OLED-Schwarz (#0A0A0A), feine Lichtkanten, metallischer Schriftzug, Monospace für Zahlen, Zeitangaben und Versionen (`v6.0.0`).
+- Command-Bar: schwebende Leiste mit ⌘-Knopf, wird beim Scrollen kompakt.
+- Command Palette: ⌘-Knopf, nach oben wischen auf der Leiste oder ⌘K / „/“ auf einer Tastatur. Befehle wie `/game start speed-run`, `/stats`, `/theme dark`, `/sound`.
+- Portfolio: Aktivitätsraster der letzten 17 Wochen.
+- Mikro-Interaktionen: Puls und Partikel bei richtigen Antworten, Karten-Flip bei neuen Stufen und Trophäen, Fokusmodus blendet die Leiste weich aus.
+- Klänge: weiche, gedämpfte Töne statt Piepser.
+- Behoben: App wurde doppelt gestartet (unterschiedliche Modul-Adressen), dadurch doppelte Ereignisse; „Merge Conflict“ speicherte die beste Kombo nicht; Ton blieb nach Sperrbildschirm stumm; fehlgeschlagenes Spiel-Laden ließ den Fokusmodus hängen.
+- Leistung: wichtige Module werden vorgeladen, keine Unschärfe-Effekte pro Kachel, kein `background-attachment: fixed`.
+- Aufgeräumt: ungenutzte Maskottchen- und Icon-Dateien entfernt.
+
 ## 19.12.2026 – Pitchword 6.0: App-Store-Prüfung
 - iPhone-App zeigt nur fertige Spiele (keine Platzhalter „bald“); Freischaltungen nennen nur verfügbare Spiele. Die Webversion zeigt weiterhin alle 20.
 - Datenschutz öffnet sich als Ansicht in der App mit „Schließen“; Datenschutzerklärung auf Pitchword umgeschrieben, mit Link zurück zur App.
-- Impressum erscheint, sobald die Anbieterangaben in `src/core/legal.js` eingetragen sind.
+- Impressum erscheint, sobald die Anbieterangaben in `src/_sys/legal.js` eingetragen sind.
 - „Wordcraft Classic“ nur noch in der Webversion (in der App gab es keinen Weg zurück).
 - Backup in der iPhone-App als echte Datei über das Teilen-Menü.
 - Große Textgrößen: Kopfzeile, Tab-Leiste (feste Größe wie bei iOS), Optionen, Spielraster, Portfolio und Sprechblase laufen nicht mehr über.

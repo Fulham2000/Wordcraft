@@ -34,7 +34,7 @@ export default {
         const ok = opts[i] === c, res = round.answer(c, ok, performance.now() - t0)
         btns.forEach((b, j) => { b.disabled = true; if (opts[j] === c) b.classList.add('ok'); else if (j === i) b.classList.add('bad'); else b.classList.add('dim') })
         card.style.transform = ''
-        ui.combo(round.combo); ui.gain(res.gain)
+        ui.combo(round.combo); ui.gain(res.gain, ok ? btns[i] : null)
         ui.say(ok ? 'Richtig' : `Falsch. Richtig ist: ${c[d.field]}`)
         if (!ok && round.prefs.retry && !retried.has(c.id)) { retried.add(c.id); queue.push(c); total++ }
         idx++

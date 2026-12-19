@@ -22,27 +22,52 @@ export function haptic (kind) {
   } catch {}
 }
 
-// Kurze, leise Töne über WebAudio (kein Audio-Download nötig)
-let ctx
-function beep (freqs, dur = 0.09, type = 'sine', gain = 0.05) {
+// Gedämpfte, organische Klänge über WebAudio (kein Download): weiche Mallet-Töne mit Tiefpass und kurzem Raumhall
+let ctx, out
+function audio () {
+  if (!ctx) {
+    ctx = new AudioContext()
+    const comp = ctx.createDynamicsCompressor(), lp = ctx.createBiquadFilter(), master = ctx.createGain()
+    lp.type = 'lowpass'; lp.frequency.value = 2600; master.gain.value = 0.55
+    // kurzer Raum: Impulsantwort aus abklingendem Rauschen
+    const len = Math.round(ctx.sampleRate * 0.6), ir = ctx.createBuffer(2, len, ctx.sampleRate)
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3) }
+    const verb = ctx.createConvolver(), wet = ctx.createGain(); verb.buffer = ir; wet.gain.value = 0.16
+    lp.connect(master); lp.connect(verb); verb.connect(wet); wet.connect(master); master.connect(comp); comp.connect(ctx.destination)
+    out = lp
+  }
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+  return ctx
+}
+// Ein Mallet-Ton: Grundton + leiser Oberton, schneller Anschlag, natürliches Abklingen
+function mallet (f, t, dur = 0.5, vol = 0.12) {
+  const c = ctx
+  for (const [mul, v, type] of [[1, 1, 'sine'], [4, 0.12, 'sine'], [2.01, 0.18, 'triangle']]) {
+    const o = c.createOscillator(), g = c.createGain()
+    o.type = type; o.frequency.value = f * mul
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur / mul ** 0.3)
+    o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.05)
+  }
+}
+// Holzklang für Fehler: gefiltertes Rauschen + tiefer Ton
+function knock (t) {
+  const c = ctx, len = Math.round(c.sampleRate * 0.08), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0)
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4)
+  const n = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain()
+  n.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 2; g.gain.value = 0.35
+  n.connect(bp).connect(g).connect(out); n.start(t)
+  mallet(146.8, t, 0.35, 0.1)
+}
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5]
+function play (fn) {
   if (!S().prefs.sound) return
-  try {
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)()
-    let t = ctx.currentTime
-    for (const f of freqs) {
-      const o = ctx.createOscillator(), g = ctx.createGain()
-      o.type = type; o.frequency.value = f
-      g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
-      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur)
-      t += dur * 0.8
-    }
-  } catch {}
+  try { audio(); fn(ctx.currentTime + 0.01) } catch {}
 }
 export const sound = {
-  ok: combo => beep([660 + Math.min(combo, 10) * 30, 990 + Math.min(combo, 10) * 30], 0.08),
-  bad: () => beep([220, 165], 0.12, 'triangle', 0.04),
-  stage: () => beep([523, 659, 784, 1047], 0.14, 'sine', 0.06),
-  tick: () => beep([880], 0.03, 'square', 0.015)
+  ok: combo => play(t => { const k = Math.min(combo || 0, 6); mallet(PENTA[k], t, 0.45, 0.1); mallet(PENTA[k + 2], t + 0.07, 0.5, 0.08) }),
+  bad: () => play(t => knock(t)),
+  stage: () => play(t => [0, 2, 4, 5].forEach((k, i) => mallet(PENTA[k], t + i * 0.11, 0.9, 0.1))),
+  tick: () => play(t => mallet(1760, t, 0.06, 0.02))
 }
 
 // Eine Systemstimme für alles, Akzent US oder UK nach Wahl

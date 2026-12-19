@@ -1,37 +1,50 @@
-/* Pitchword – Design-Tokens. Dunkelmodus zuerst, hell folgt iOS (oder Wahl in den Optionen). */
+/* Pitchword · Design-Tokens
+   Dunkel zuerst: OLED-Schwarz, hauchdünne Lichtränder, kühle Metallic-Akzente, Monospace für Zahlen.
+   Hell folgt iOS (oder der Wahl in den Optionen). */
 :root{
- --bg:#0B0D12;--bg2:#11141B;--ink:#F3F4F6;--ink2:#A7ADBA;--ink3:#6B7280;
- --surface:rgba(255,255,255,.06);--surface2:rgba(255,255,255,.1);--line:rgba(255,255,255,.1);--edge:rgba(255,255,255,.16);
- --cyan:#22D3EE;--lime:#A3E635;--violet:#A78BFA;--gold:#FBBF24;--red:#F87171;--green:#4ADE80;
- --on-accent:#0B0D12;
- --glow:0 0 0 1px rgba(255,255,255,.06),0 10px 30px -12px rgba(0,0,0,.8);
- --press:inset 0 2px 6px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.06);
- --raise:0 1px 0 rgba(255,255,255,.08) inset,0 8px 20px -10px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.4);
- --blur:saturate(180%) blur(24px);
- --r-s:12px;--r-m:18px;--r-l:26px;
+ --bg:#0A0A0A;--bg2:#111111;--bg3:#161616;
+ --ink:#EDEDED;--ink2:#A1A1A1;--ink3:#707070;
+ --surface:rgba(255,255,255,.035);--surface2:rgba(255,255,255,.07);
+ --line:rgba(255,255,255,.08);--edge:rgba(255,255,255,.16);
+ /* Akzente: Cyber-Cyan, Violett aus dem Logo, gedämpftes Lime und Gold */
+ --cyan:#3FD5E8;--lime:#B4E55C;--violet:#A594F9;--gold:#E8C26A;--red:#F2767A;--green:#5BD68C;
+ --metal:linear-gradient(180deg,#FAFAFA 0%,#C9CDD3 48%,#8E949C 100%);
+ --on-accent:#0A0A0A;
+ --glow:0 0 0 1px rgba(255,255,255,.04),0 12px 32px -16px rgba(0,0,0,.9);
+ --press:inset 0 1px 3px rgba(0,0,0,.6);
+ --raise:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.6);
+ --blur:saturate(160%) blur(20px);
+ --r-s:10px;--r-m:14px;--r-l:20px;
  --pad:16px;--gap:12px;
- --spring:cubic-bezier(.3,1.4,.5,1);--ease:cubic-bezier(.2,.8,.2,1);
+ --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+ --spring:cubic-bezier(.3,1.3,.5,1);--ease:cubic-bezier(.2,.8,.2,1);
  color-scheme:dark;
 }
 :root[data-theme="light"]{
- --bg:#F5F6F8;--bg2:#FFFFFF;--ink:#0F172A;--ink2:#475569;--ink3:#64748B;
- --surface:rgba(255,255,255,.72);--surface2:rgba(255,255,255,.9);--line:rgba(15,23,42,.08);--edge:rgba(255,255,255,.9);
- --cyan:#0891B2;--lime:#4D7C0F;--violet:#6D28D9;--gold:#B45309;--red:#DC2626;--green:#15803D;
+ --bg:#FAFAFA;--bg2:#FFFFFF;--bg3:#F2F2F2;
+ --ink:#0A0A0A;--ink2:#52525B;--ink3:#71717A;
+ --surface:rgba(255,255,255,.8);--surface2:rgba(10,10,10,.05);
+ --line:rgba(10,10,10,.08);--edge:rgba(255,255,255,1);
+ --cyan:#0E7C8C;--lime:#4D7C0F;--violet:#5B47D6;--gold:#9A6B05;--red:#C62828;--green:#15803D;
+ --metal:linear-gradient(180deg,#3F3F46 0%,#18181B 100%);
  --on-accent:#FFFFFF;
- --glow:0 0 0 1px rgba(15,23,42,.05),0 10px 30px -14px rgba(15,23,42,.25);
- --press:inset 0 2px 6px rgba(15,23,42,.15),inset 0 -1px 0 rgba(255,255,255,.8);
- --raise:0 1px 0 rgba(255,255,255,1) inset,0 8px 20px -12px rgba(15,23,42,.35),0 1px 3px rgba(15,23,42,.12);
+ --glow:0 0 0 1px rgba(10,10,10,.06),0 10px 28px -18px rgba(10,10,10,.35);
+ --press:inset 0 1px 3px rgba(10,10,10,.15);
+ --raise:inset 0 1px 0 rgba(255,255,255,1),0 1px 2px rgba(10,10,10,.08);
  color-scheme:light;
 }
 @media (prefers-color-scheme:light){
  :root[data-theme="auto"]{
-  --bg:#F5F6F8;--bg2:#FFFFFF;--ink:#0F172A;--ink2:#475569;--ink3:#64748B;
-  --surface:rgba(255,255,255,.72);--surface2:rgba(255,255,255,.9);--line:rgba(15,23,42,.08);--edge:rgba(255,255,255,.9);
-  --cyan:#0891B2;--lime:#4D7C0F;--violet:#6D28D9;--gold:#B45309;--red:#DC2626;--green:#15803D;
+  --bg:#FAFAFA;--bg2:#FFFFFF;--bg3:#F2F2F2;
+  --ink:#0A0A0A;--ink2:#52525B;--ink3:#71717A;
+  --surface:rgba(255,255,255,.8);--surface2:rgba(10,10,10,.05);
+  --line:rgba(10,10,10,.08);--edge:rgba(255,255,255,1);
+  --cyan:#0E7C8C;--lime:#4D7C0F;--violet:#5B47D6;--gold:#9A6B05;--red:#C62828;--green:#15803D;
+  --metal:linear-gradient(180deg,#3F3F46 0%,#18181B 100%);
   --on-accent:#FFFFFF;
-  --glow:0 0 0 1px rgba(15,23,42,.05),0 10px 30px -14px rgba(15,23,42,.25);
-  --press:inset 0 2px 6px rgba(15,23,42,.15),inset 0 -1px 0 rgba(255,255,255,.8);
-  --raise:0 1px 0 rgba(255,255,255,1) inset,0 8px 20px -12px rgba(15,23,42,.35),0 1px 3px rgba(15,23,42,.12);
+  --glow:0 0 0 1px rgba(10,10,10,.06),0 10px 28px -18px rgba(10,10,10,.35);
+  --press:inset 0 1px 3px rgba(10,10,10,.15);
+  --raise:inset 0 1px 0 rgba(255,255,255,1),0 1px 2px rgba(10,10,10,.08);
   color-scheme:light;
  }
 }

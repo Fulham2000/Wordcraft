@@ -1,7 +1,7 @@
 // Pitchword – Einstieg: Look, Kopfzeile, Tab-Leiste und Seitenwechsel
 import { S, save, uptime, migrateCards, dropLegacy } from './lib/store.js'
 import { money, checkDaily } from './lib/valuation.js'
-import { icon, E } from './lib/dom.js'
+import { icon, E, toast } from './lib/dom.js'
 import { loadDeck } from './content/categories.js'
 
 export const app = { page: 'home' }
@@ -12,7 +12,7 @@ export function applyLook () {
   root.dataset.theme = p.theme
   root.dataset.motion = p.motion ? 'on' : 'off'
   const dark = p.theme === 'dark' || (p.theme === 'auto' && !matchMedia('(prefers-color-scheme: light)').matches)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B0D12' : '#F5F6F8')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0A0A0A' : '#FAFAFA')
 }
 
 export function renderTop () {
@@ -24,7 +24,8 @@ export function renderTop () {
 
 const tabs = [['home', 'Home'], ['games', 'Spiele'], ['portfolio', 'Portfolio'], ['options', 'Optionen']]
 function renderNav () {
-  nav.innerHTML = tabs.map(([id, label]) => `<button data-go="${id}" ${app.page === id ? 'aria-current="page"' : ''}>${icon(id)}<span>${label}</span></button>`).join('')
+  nav.innerHTML = tabs.map(([id, label]) => `<button data-go="${id}" ${app.page === id ? 'aria-current="page"' : ''}>${icon(id)}<span>${label}</span></button>`).join('') +
+    `<button class="cmd" data-palette aria-label="Befehle öffnen (⌘K)" title="Befehle (⌘K)">${icon('command')}</button>`
 }
 
 const pages = {
@@ -38,6 +39,7 @@ export async function show (page = 'home') {
   if (!pages[page]) page = 'home'
   app.page = page
   document.body.classList.remove('focus')
+  nav.classList.remove('compact')
   renderTop(); renderNav()
   main.style.animation = 'none'; void main.offsetWidth; main.style.animation = ''
   await pages[page]()
@@ -47,14 +49,39 @@ export async function show (page = 'home') {
 // Spielstart im Fokusmodus (ohne Kopf und Tab-Leiste)
 export async function play (gameId, opts = {}) {
   document.body.classList.add('focus')
-  const { startGame } = await import('./_arcade/play.js')
-  await startGame(main, gameId, opts)
+  try { const { startGame } = await import('./_arcade/play.js'); await startGame(main, gameId, opts) }
+  catch (e) { console.warn(e); toast('Spiel konnte nicht geladen werden. Bitte nochmal versuchen.'); show('home') }
 }
 
+let swallowClick = false
 document.addEventListener('click', e => {
+  if (swallowClick) { swallowClick = false; if (e.target.closest('nav.tabs')) return }
+  if (e.target.closest('[data-palette]')) return palette()
   const b = e.target.closest('[data-go]'); if (!b) return
   show(b.dataset.go)
 })
+
+// Command Palette: ⌘K / Strg+K oder „/“ (Hardware-Tastatur), nach oben wischen auf der Command-Bar
+const palette = () => import('./_sys/palette.js').then(m => m.openPalette())
+document.addEventListener('keydown', e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')
+  if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !document.querySelector('dialog[open]'))) { e.preventDefault(); palette() }
+})
+let swipeY = null
+nav.addEventListener('pointerdown', e => { swipeY = e.clientY }, { passive: true })
+nav.addEventListener('pointerup', e => { if (swipeY !== null && swipeY - e.clientY > 36) { swallowClick = true; setTimeout(() => { swallowClick = false }, 400); palette() } swipeY = null }, { passive: true })
+nav.addEventListener('pointercancel', () => { swipeY = null }, { passive: true })
+
+// Command-Bar verkleinert sich beim Scrollen nach unten und wächst beim Hochscrollen (rAF-gedrosselt)
+let lastY = 0, ticking = false
+addEventListener('scroll', () => {
+  if (ticking) return; ticking = true
+  requestAnimationFrame(() => {
+    const y = scrollY, down = y > lastY + 4, up = y < lastY - 4
+    if (down && y > 60) nav.classList.add('compact'); else if (up || y < 20) nav.classList.remove('compact')
+    lastY = y; ticking = false
+  })
+}, { passive: true })
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applyLook)
 
 applyLook()

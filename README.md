@@ -1,8 +1,8 @@
-# Wordcraft – Englisch-Vokabeln
+# Pitchword (vormals Wordcraft)
 
 [App öffnen](https://vokabel-lernstudio.vercel.app/)
 
-Statische Englisch–Deutsch-App. Lokal mit python3 -m http.server starten. Die neue Oberfläche verwendet springs.js, springs.css und scene.svg. engine.js verwaltet den bisherigen Wortschatz und den lokalen Speicher vokabel-v1. Über Optionen → App ist die klassische Oberfläche erreichbar. PDF.js liegt unter vendor mit eigener Lizenz.
+Statische Englisch–Deutsch-App. Lokal mit python3 -m http.server starten. Pitchword liegt unter src/ (Einstieg index.html, Module in _core, _arcade, _analytics, _sys und lib). Wordcraft Classic (wordcraft.html) verwendet springs.js und springs.css. engine.js verwaltet den bisherigen Wortschatz und den lokalen Speicher vokabel-v1. Über Optionen → App ist die klassische Oberfläche erreichbar. PDF.js liegt unter vendor mit eigener Lizenz.
 
 Version: steht in springs.js (appVersion) und wird unter Optionen in jedem Reiter rechts unten angezeigt; bei jedem Update erhöhen und den Cache-Namen in sw.js hochzählen.
 

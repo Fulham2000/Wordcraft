@@ -32,7 +32,7 @@ export default {
         a.el.classList.remove('sel')
         if (ok) {
           ;[a.el, el].forEach(x => { x.classList.add('ok'); x.disabled = true; setTimeout(() => { x.classList.remove('ok'); x.classList.add('done') }, 380) })
-          if (!settled.has(c.id)) { settled.add(c.id); const res = round.answer(c, true); ui.gain(res.gain) } else round.combo++ // schon als Fehler gewertet: nur weiterzählen
+          if (!settled.has(c.id)) { settled.add(c.id); const res = round.answer(c, true); ui.gain(res.gain, el) } else { round.combo++; round.bestCombo = Math.max(round.bestCombo, round.combo) } // schon als Fehler gewertet: nur weiterzählen
           ui.combo(round.combo); ui.say('Richtig verbunden')
           matched++; open--
           ui.progress(matched / all.length)
