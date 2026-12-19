@@ -30,6 +30,8 @@ const fresh = () => ({
     sound: true, voice: false, accent: 'US', haptic: true,
     motion: true,          // zusätzlich gilt „Bewegung reduzieren“ von iOS
     theme: 'auto',         // auto | dark | light
+    style: 'roadshow',     // Stil-Variante: roadshow | underwriter | bookbuilding | bullhorn | listing | captable
+    icon: 'original',      // App-Symbol (nur iPhone-App wechselt das echte Symbol)
     goal: 20               // Daily KPI: richtige Antworten pro Tag
   },
   migrated: false
@@ -49,6 +51,8 @@ function sanitize (s) {
   if (![0, 1, 2].includes(p.dir)) p.dir = 0
   if (!['US', 'UK'].includes(p.accent)) p.accent = 'US'
   if (!['auto', 'dark', 'light'].includes(p.theme)) p.theme = 'auto'
+  if (!['roadshow', 'underwriter', 'bookbuilding', 'bullhorn', 'listing', 'captable'].includes(p.style)) p.style = 'roadshow'
+  if (!['original', 'roadshow', 'underwriter', 'bookbuilding', 'bullhorn', 'listing', 'captable'].includes(p.icon)) p.icon = 'original'
   if (![10, 20, 30, 50].includes(p.goal)) p.goal = 20
   return out
 }

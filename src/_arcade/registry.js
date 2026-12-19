@@ -1,7 +1,7 @@
 import { stageIndex, stageAt } from '../lib/valuation.js'
 import { today, weekKey } from '../lib/store.js'
 
-// Pitchword – die 20 Spiele. built: Modul ist fertig (Phase 1: drei Starterspiele).
+// Pitchword – die 21 Spiele. built: Modul ist fertig (vier Starterspiele).
 // group: build (Bedeutung), ship (Tempo), scale (Kontext), exit (Boss und Spezial)
 export const groups = [
   { id: 'build', name: 'Build', sub: 'Wortbedeutung', tone: 'cyan' },
@@ -21,6 +21,7 @@ export const games = [
   { id: 'bug-bash', name: 'Bug Bash', group: 'ship', unlock: 'seed', icon: '🐞', desc: 'Falsch geschriebene Wörter zerquetschen.' },
   { id: 'hot-deploy', name: 'Hot Deploy', group: 'ship', unlock: 'seed', icon: '🔥', desc: 'Deutsch nach Englisch tippen, auf Zeit.' },
   { id: 'latency', name: 'Latency', group: 'ship', unlock: 'seed', icon: '🎧', desc: 'Hören, verstehen, antippen. Deine Reaktionszeit in Millisekunden.' },
+  { id: 'across-the-pond', name: 'Across the Pond', group: 'scale', unlock: 'garage', icon: '🇬🇧', built: true, desc: 'Britisch oder amerikanisch? Drei Runden mit Flaggen, Erklärungen und steigender Schwierigkeit.' },
   { id: 'standup', name: 'Standup', group: 'scale', unlock: 'series-a', icon: '💬', desc: 'Team-Chat: Welche Antwort passt?' },
   { id: 'cold-email', name: 'Cold Email', group: 'scale', unlock: 'series-a', icon: '✉️', desc: 'Satzbausteine in die richtige Reihenfolge bringen.' },
   { id: 'slang-or-formal', name: 'Slang or Formal?', group: 'scale', unlock: 'series-a', icon: '👔', desc: 'Board-Meeting oder Kaffeeküche?' },
@@ -35,7 +36,7 @@ export const games = [
 export const gameById = id => games.find(g => g.id === id)
 
 // In der iPhone-App erscheinen nur fertige Spiele (keine Platzhalter, App Store 2.1).
-// Die Webversion ist die Testversion und zeigt alle 20 Spiele mit „bald“.
+// Die Webversion ist die Testversion und zeigt alle 21 Spiele mit „bald“.
 export const native = !!globalThis.Capacitor?.isNativePlatform?.()
 export const available = g => !!g.built || !native
 export const shownGames = () => games.filter(available)

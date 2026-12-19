@@ -112,6 +112,7 @@ body.focus nav.tabs{opacity:0;transform:translate(-50%,24px) scale(.96);pointer-
 .hud .t{flex:1;min-width:0}
 .hud .t b{display:block;font-size:.95rem}
 .hud .t .bar{margin:6px 0 0;height:6px}
+.hud .cnt{display:block;margin-top:4px;font-size:.68rem;color:var(--ink3);min-height:1em}
 .hud .combo{min-width:56px;text-align:center;font-weight:800;font-size:.85rem;padding:6px 10px;border-radius:999px;background:var(--surface);color:var(--ink2);transition:transform .2s var(--spring)}
 .hud .combo{font-family:var(--mono)}
 .hud .combo.hot{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
@@ -298,3 +299,38 @@ dialog.palette::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur
 /* Fokusmodus: Kopf und Leiste gleiten weg, Spielfläche blendet weich ein */
 body.focus main{animation:focusIn .35s var(--ease)}
 @keyframes focusIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+/* Across the Pond – große Karte mit Wort, Flagge darunter, drei Antworten A/B/C */
+.pondTop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.72rem;color:var(--ink3);margin:2px 4px 10px}
+.pondTop b{color:var(--ink);font-weight:600}
+.pcard{--tone:var(--violet);position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:clamp(220px,36svh,330px);padding:16px;border-radius:var(--r-l);color:#fff;
+ background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 62%,#000),color-mix(in srgb,var(--tone) 36%,#000));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 40px -22px color-mix(in srgb,var(--tone) 70%,#000);margin-bottom:12px;overflow:hidden}
+.pcard[data-side="us"]{--tone:var(--cyan)}
+.pcard::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 85% 0%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
+.pcard .tag{justify-self:start;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.pcard .mid{display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;padding:10px 0}
+.pcard h1{font-size:clamp(2rem,10vw,2.8rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;overflow-wrap:anywhere;hyphens:auto}
+.pcard .flag{font-size:2rem;line-height:1.1;margin-top:6px}
+.pcard small{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.pcard .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.95rem;opacity:.95}
+.pcard .spk{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.pcard .spk svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.opts.abc .opt{justify-content:flex-start;gap:14px;text-align:left;min-height:62px;padding:10px 14px;font-size:1.05rem}
+.opts.abc .opt i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--surface2);color:var(--ink2)}
+.opts.abc .opt.ok i{background:var(--green);color:#fff}.opts.abc .opt.bad i{background:var(--red);color:#fff}
+.pondEx{margin-top:12px;padding:14px;border-radius:var(--r-m);display:grid;gap:8px;animation:focusIn .3s var(--ease)}
+.pondEx .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pondEx .head .mono{font-size:.78rem;color:var(--ink2)}
+.pondEx .okT{color:var(--green)}.pondEx .badT{color:var(--red)}
+.pondEx p{font-size:.92rem;line-height:1.45;color:var(--ink2)}
+.pondEx .pair{color:var(--ink);font-size:.98rem}
+.pondEx .btn{margin-top:4px}
+.pondIntro{display:grid;gap:10px;justify-items:center;text-align:center;padding:26px 18px;border-radius:var(--r-l);margin-top:8vh}
+.pondIntro .kick{font-size:.72rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.pondIntro h1{font-size:2rem;letter-spacing:-.03em}
+.pondIntro p{color:var(--ink2);max-width:32ch}
+@media (max-height:640px){.pcard{min-height:180px;padding:12px}.pcard h1{font-size:1.9rem}.opts.abc .opt{min-height:54px}}
+.pcard .tally{position:absolute;top:14px;right:14px;z-index:1;display:flex;gap:6px;font-family:var(--mono);font-size:.74rem;font-weight:600}
+.pcard .tally span{padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.qcard .tally{display:flex;gap:6px;font-family:var(--mono);font-size:.7rem;color:var(--ink3)}
+.qcard .tally .y{color:var(--green)}.qcard .tally .n{color:var(--red)}

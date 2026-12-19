@@ -1,5 +1,5 @@
 // Speed Run – 60 Sekunden, drei Antworten pro Karte, sofort weiter. Kombos zählen doppelt und dreifach.
-import { pick, distractors, shuffle } from '../lib/srs.js'
+import { pick, distractors, shuffle, tally } from '../lib/srs.js'
 import { E } from '../lib/dom.js'
 
 const SECONDS = 60
@@ -24,9 +24,10 @@ export default {
       if (!alive) return
       if (i >= pool.length) pool.push(...shuffle(round.deck).slice(0, 20)) // mehr Karten nachlegen
       const c = pool[i], d = round.dir(c)
+      ui.progress(1 - left / SECONDS, `Karte ${i + 1}`)
       const opts = shuffle([c, ...distractors(round.deck, c, 2, d.field)])
       const t0 = performance.now()
-      ui.stage.innerHTML = `<div class="glass qcard"><span class="lang">${d.qLang === 'en' ? 'Englisch → Deutsch' : 'Deutsch → Englisch'}</span><h1 lang="${d.qLang}">${E(d.q)}</h1></div>
+      ui.stage.innerHTML = `<div class="glass qcard"><span class="lang">${d.qLang === 'en' ? 'Englisch → Deutsch' : 'Deutsch → Englisch'}</span>${tally(c.id)}<h1 lang="${d.qLang}">${E(d.q)}</h1></div>
        <div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}" lang="${d.aLang}">${E(o[d.field])}</button>`).join('')}</div>`
       const btns = [...ui.stage.querySelectorAll('.opt')]
       btns.forEach((b, k) => {

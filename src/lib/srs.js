@@ -17,6 +17,13 @@ export function record (id, ok, day = today()) {
   return c
 }
 
+// Kleiner Zähler: wie oft diese Karte bisher richtig und falsch beantwortet wurde
+export function tally (id, pills = false) {
+  const c = S().cards[id], y = c?.ok || 0, n = c?.bad || 0
+  const label = `Bisher ${y}-mal richtig, ${n}-mal falsch`
+  return pills ? `<span class="tally" role="img" aria-label="${label}"><span>✓ ${y}</span><span>✗ ${n}</span></span>`
+    : `<span class="tally" role="img" aria-label="${label}"><span class="y">✓ ${y}</span><span class="n">✗ ${n}</span></span>`
+}
 export const isNew = id => !S().cards[id]?.seen
 export const isDue = (id, day = today()) => { const c = S().cards[id]; return !!c?.due && c.due <= day }
 export const isLearned = id => (S().cards[id]?.level || 0) >= 2

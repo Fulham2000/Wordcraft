@@ -1,4 +1,4 @@
-// Pitchword – Startseite: Funding-Leiste, Daily Standup, Review Queue und alle 20 Spiele im Raster
+// Pitchword – Startseite: Funding-Leiste, Daily Standup, Review Queue und alle 21 Spiele im Raster
 import { S, today, weekKey } from '../lib/store.js'
 import { stage, stages, stageIndex, stageAt, progress, money } from '../lib/valuation.js'
 import { haptic, speak } from '../lib/feedback.js'

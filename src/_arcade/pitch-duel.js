@@ -1,6 +1,6 @@
 // Pitch Duel – zwei Bedeutungen, eine stimmt. Antippen oder die Karte zur richtigen Seite wischen.
 // Wird auch für Daily Standup und Review Queue genutzt.
-import { distractors, shuffle } from '../lib/srs.js'
+import { distractors, shuffle, tally } from '../lib/srs.js'
 import { S } from '../lib/store.js'
 import { speak } from '../lib/feedback.js'
 import { E } from '../lib/dom.js'
@@ -15,7 +15,7 @@ export default {
     const next = () => {
       if (!alive) return
       if (idx >= queue.length) { alive = false; return round.end() }
-      ui.progress(idx / total)
+      ui.progress(idx / total, `Karte ${idx + 1} von ${queue.length}`)
       ask(queue[idx])
     }
     function ask (c) {
@@ -23,7 +23,7 @@ export default {
       const wrong = distractors(round.deck, c, 1, d.field)[0]
       const opts = shuffle([c, wrong].filter(Boolean))
       const t0 = performance.now()
-      ui.stage.innerHTML = `<div class="glass qcard" id="qc"><span class="lang">${d.qLang === 'en' ? 'Englisch → Deutsch' : 'Deutsch → Englisch'}</span>
+      ui.stage.innerHTML = `<div class="glass qcard" id="qc"><span class="lang">${d.qLang === 'en' ? 'Englisch → Deutsch' : 'Deutsch → Englisch'}</span>${tally(c.id)}
         <h1 lang="${d.qLang}">${E(d.q)}</h1>${d.qLang === 'en' ? ui.speakBtn(c.en) : ''}<span class="hint">Antippen oder Karte zur Seite wischen</span></div>
         <div class="opts duel">${opts.map((o, i) => `<button class="opt" data-i="${i}" lang="${d.aLang}">${E(o[d.field])}</button>`).join('')}</div><div id="after"></div>`
       if (d.qLang === 'en' && S().prefs.voice) speak(c.en)

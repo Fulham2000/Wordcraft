@@ -35,7 +35,7 @@ export default {
           if (!settled.has(c.id)) { settled.add(c.id); const res = round.answer(c, true); ui.gain(res.gain, el) } else { round.combo++; round.bestCombo = Math.max(round.bestCombo, round.combo) } // schon als Fehler gewertet: nur weiterzählen
           ui.combo(round.combo); ui.say('Richtig verbunden')
           matched++; open--
-          ui.progress(matched / all.length)
+          ui.progress(matched / all.length, `${matched} von ${all.length} Paaren`)
           if (!open) { b++; setTimeout(board, 520) }
         } else {
           ;[a.el, el].forEach(x => { x.classList.add('bad'); setTimeout(() => x.classList.remove('bad'), 400) })
@@ -47,6 +47,6 @@ export default {
         sel = null
       }
     }
-    ui.combo(0); ui.progress(0); board()
+    ui.combo(0); ui.progress(0, `0 von ${all.length} Paaren`); board()
   }
 }

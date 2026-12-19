@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.12.2026 – Across the Pond, sechs Stile, App-Symbole
+- Neues Spiel „Across the Pond“: britisches oder amerikanisches Englisch. Drei Runden (Warm-up, Unterwegs, Profi) zu je fünf Fragen, immer drei Antworten, Flagge 🇬🇧/🇺🇸 unter dem Wort, Erklärung nach jeder Antwort, Schwierigkeits- und Tempobonus. 74 Einträge: Alltag, falsche Freunde, Slang, Schreibweise. Vorlesen in der passenden Aussprache.
+- Sechs Stil-Varianten in den Optionen und per `/style`: Roadshow, Underwriter, Bookbuilding, Bullhorn, Listing, CapTable – jeweils dunkel und hell.
+- App-Symbol wählbar (Garage-Crew und sechs Farbvarianten mit dezentem Schriftzug). In der iPhone-App wechselt das echte Symbol.
+- Zähler auf jeder Karte: wie oft das Wort bisher richtig und falsch beantwortet wurde.
+- Fortschritt im Spiel benannt („Karte 3 von 10“, „Frage 13 von 15“, „2 von 8 Paaren“), auch für VoiceOver.
+- Behoben: Klicks in den Optionen konnten vom Stil-Attribut am Dokument abgefangen werden.
+
 ## 19.12.2026 – Pitchword 6.0: Design- und Code-Audit
 - Neuer Look: OLED-Schwarz (#0A0A0A), feine Lichtkanten, metallischer Schriftzug, Monospace für Zahlen, Zeitangaben und Versionen (`v6.0.0`).
 - Command-Bar: schwebende Leiste mit ⌘-Knopf, wird beim Scrollen kompakt.

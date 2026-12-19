@@ -3,6 +3,7 @@ import { S, save, today, replaceState, resetState } from '../lib/store.js'
 import { speak, haptic, canSpeak } from '../lib/feedback.js'
 import { native } from '../_arcade/registry.js'
 import { legalContact } from './legal.js'
+import { STYLES, ICONS, setStyle, setIcon, iconSwitchable } from './looks.js'
 import { E, toast, sheet } from '../lib/dom.js'
 import { show, applyLook, renderTop } from '../app.js'
 
@@ -26,6 +27,11 @@ export function options (main) {
    ${sw('sound', 'Antworttöne')}${sw('haptic', 'Haptik', 'Leichtes Tippen bei Antworten und Kombos')}</div>
   <h2 class="section">Look</h2>
   <div class="glass list"><div><span class="lbl">Erscheinungsbild</span>${seg('theme', [['auto', 'Auto'], ['dark', 'Dunkel'], ['light', 'Hell']])}</div>${sw('motion', 'Bewegung', 'Aus: keine Animationen. „Bewegung reduzieren“ in iOS gilt immer.')}</div>
+  <h2 class="section">Stil</h2>
+  <div class="styles" role="group" aria-label="Stil">${STYLES.map(st => `<button data-look="${st.id}" aria-pressed="${S().prefs.style === st.id}"><span class="sw" style="background:${st.sw[0]}" aria-hidden="true">${st.sw.slice(1).map((c, i) => `<i style="background:${c};height:${[100, 70, 45][i]}%"></i>`).join('')}</span><span><b>${st.name}</b><small>${st.desc}</small></span></button>`).join('')}</div>
+  <h2 class="section">App-Symbol</h2>
+  <div class="glass list"><div class="block"><span class="lbl">Symbol auf dem Home-Bildschirm<small>${iconSwitchable() ? 'iOS bestätigt den Wechsel mit einem kurzen Hinweis.' : 'Wechselt in der iPhone-App das echte Symbol. Im Browser gilt es nur für „Zum Home-Bildschirm“.'}</small></span>
+   <div class="icons" role="group" aria-label="App-Symbol">${ICONS.map(ic => `<button data-icon="${ic.id}" aria-pressed="${S().prefs.icon === ic.id}"><img src="src/img/icons/${ic.id}.webp" alt="" width="60" height="60" loading="lazy" decoding="async"><small>${ic.name}</small></button>`).join('')}</div></div></div>
   <h2 class="section">Daten</h2>
   <div class="glass list">
    <button data-act="export"><span class="lbl">Backup sichern<small>Lernstand als Datei</small></span></button>
@@ -43,6 +49,16 @@ export function options (main) {
   main.onclick = async e => {
     const s = S()
     const set = e.target.closest('[data-set]'), tog = e.target.closest('[data-toggle]'), act = e.target.closest('[data-act]')
+    const sty = e.target.closest('button[data-look]'), ico = e.target.closest('button[data-icon]')
+    if (sty) {
+      if (setStyle(sty.dataset.look)) { haptic('ok'); applyLook(); main.querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', b === sty)) }
+      return
+    }
+    if (ico) {
+      if (ico.getAttribute('aria-pressed') === 'true') return
+      if (await setIcon(ico.dataset.icon)) { haptic('ok'); main.querySelectorAll('[data-icon]').forEach(b => b.setAttribute('aria-pressed', b === ico)); if (!iconSwitchable()) toast('Symbol gewählt. Gilt beim nächsten „Zum Home-Bildschirm“.') }
+      return
+    }
     if (set) {
       const k = set.dataset.set, raw = set.dataset.v
       s.prefs[k] = /^\d+$/.test(raw) ? +raw : raw

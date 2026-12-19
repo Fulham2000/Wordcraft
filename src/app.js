@@ -11,8 +11,11 @@ export function applyLook () {
   const p = S().prefs, root = document.documentElement
   root.dataset.theme = p.theme
   root.dataset.motion = p.motion ? 'on' : 'off'
+  root.dataset.style = p.style
   const dark = p.theme === 'dark' || (p.theme === 'auto' && !matchMedia('(prefers-color-scheme: light)').matches)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0A0A0A' : '#FAFAFA')
+  root.dataset.mode = dark ? 'dark' : 'light'
+  // Statusleiste in der Hintergrundfarbe des Stils
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim() || (dark ? '#0A0A0A' : '#FAFAFA'))
 }
 
 export function renderTop () {

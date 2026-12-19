@@ -74,9 +74,10 @@ export const sound = {
 let voices = []
 const loadVoices = () => { voices = window.speechSynthesis?.getVoices?.() || [] }
 loadVoices(); window.speechSynthesis?.addEventListener?.('voiceschanged', loadVoices)
-export function speak (text) {
+// lang: 'en-GB' oder 'en-US' erzwingen (Across the Pond), sonst Akzent aus den Optionen
+export function speak (text, lang) {
   const syn = window.speechSynthesis; if (!syn || !text) return
-  const lang = S().prefs.accent === 'UK' ? 'en-GB' : 'en-US'
+  if (lang !== 'en-GB' && lang !== 'en-US') lang = S().prefs.accent === 'UK' ? 'en-GB' : 'en-US'
   try {
     syn.cancel()
     const u = new SpeechSynthesisUtterance(text)

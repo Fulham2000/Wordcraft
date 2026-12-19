@@ -4,7 +4,7 @@ import { S, save, dayStat, today, uptime } from './store.js'
 // Jede Stufe hat eine eigene Rate pro richtiger Antwort. So wächst der Wert wie bei einem echten Startup
 // und das Ziel IPO braucht rund 2.000 richtige Antworten (mit Kombos weniger).
 export const stages = [
-  { id: 'garage', name: 'Garage', min: 0, rate: 1000, perk: '3 Starterspiele' },
+  { id: 'garage', name: 'Garage', min: 0, rate: 1000, perk: '4 Starterspiele' },
   { id: 'pre-seed', name: 'Pre-Seed', min: 50e3, rate: 5000, perk: 'alle Build-Spiele' },
   { id: 'seed', name: 'Seed', min: 500e3, rate: 25e3, perk: 'alle Ship-Spiele' },
   { id: 'series-a', name: 'Series A', min: 5e6, rate: 100e3, perk: 'Scale-Spiele' },

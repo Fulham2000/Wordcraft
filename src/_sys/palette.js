@@ -5,6 +5,7 @@ import { haptic, speak } from '../lib/feedback.js'
 import { shownGames, unlocked } from '../_arcade/registry.js'
 import { E, toast } from '../lib/dom.js'
 import { show, play, applyLook } from '../app.js'
+import { STYLES, ICONS, setStyle, setIcon } from './looks.js'
 
 function commands () {
   const s = S(), games = shownGames().filter(g => g.built && unlocked(g))
@@ -21,6 +22,8 @@ function commands () {
     { cmd: '/theme dark', label: 'Erscheinungsbild dunkel', run: () => { s.prefs.theme = 'dark'; save(); applyLook() } },
     { cmd: '/theme light', label: 'Erscheinungsbild hell', run: () => { s.prefs.theme = 'light'; save(); applyLook() } },
     { cmd: '/theme auto', label: 'Erscheinungsbild wie iPhone', run: () => { s.prefs.theme = 'auto'; save(); applyLook() } },
+    ...STYLES.map(st => ({ cmd: `/style ${st.id}`, label: `Stil ${st.name}`, run: () => { setStyle(st.id); applyLook(); toast(`Stil: ${st.name}`) } })),
+    ...ICONS.map(ic => ({ cmd: `/icon ${ic.id}`, label: `App-Symbol ${ic.name}`, run: () => setIcon(ic.id) })),
     toggle('sound', 'Antworttöne'), toggle('haptic', 'Haptik'), toggle('voice', 'Vorlesen'), toggle('motion', 'Bewegung')
   ]
 }

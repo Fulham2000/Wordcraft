@@ -30,14 +30,19 @@ export async function startGame (main, gameId, opts = {}) {
   })
   main.innerHTML = `<div class="hud">
    <button class="x" data-quit aria-label="Runde beenden">${icon('close')}</button>
-   <div class="t"><b>${E(title)}${boost > 1 ? ' · 2× Valuation' : ''}</b><div class="bar" aria-hidden="true"><i style="width:0%"></i></div></div>
+   <div class="t"><b>${E(title)}${boost > 1 ? ' · 2× Valuation' : ''}</b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Fortschritt"><i style="width:0%"></i></div><small class="cnt mono"></small></div>
    <span class="timer num" hidden></span>
    <span class="combo num" aria-live="polite">×1</span>
   </div><div class="stage"></div><div class="sr" aria-live="assertive" id="say"></div>`
-  const stage = main.querySelector('.stage'), bar = main.querySelector('.hud .bar i'), comboEl = main.querySelector('.combo'), timerEl = main.querySelector('.timer'), say = main.querySelector('#say')
+  const stage = main.querySelector('.stage'), bar = main.querySelector('.hud .bar i'), barBox = main.querySelector('.hud .bar'), cnt = main.querySelector('.hud .cnt'), comboEl = main.querySelector('.combo'), timerEl = main.querySelector('.timer'), say = main.querySelector('#say')
   const ui = {
     stage,
-    progress (f) { bar.style.width = Math.round(Math.min(1, Math.max(0, f)) * 100) + '%' },
+    // label: sichtbarer Stand unter dem Balken, z. B. „Karte 3 von 10“ (auch für VoiceOver)
+    progress (f, label) {
+      const pct = Math.round(Math.min(1, Math.max(0, f)) * 100)
+      bar.style.width = pct + '%'; barBox.setAttribute('aria-valuenow', pct)
+      if (label !== undefined) { cnt.textContent = label; barBox.setAttribute('aria-valuetext', label) }
+    },
     combo (n) {
       comboEl.textContent = n >= 3 ? `🔥 ${n}` : `×${n || 1}`
       comboEl.classList.toggle('hot', n >= 3)
