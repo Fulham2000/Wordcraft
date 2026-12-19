@@ -1,0 +1,10 @@
+# Android-Projekt und Werkzeuge gehören nicht in die Webversion
+android
+node_modules
+www
+scripts
+store
+.github
+package.json
+package-lock.json
+capacitor.config.json

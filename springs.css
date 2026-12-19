@@ -717,3 +717,8 @@ input.switch:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
 .cupLevelNote{margin:0 2px 14px;font-size:max(12px,.8125em);color:var(--muted);line-height:1.35}
 .cupLevelNote b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.cupLevels button{transition:none}}
+/* Rechtliches & Hilfe */
+.legalBox h3{margin:18px 0 6px;font-size:1em}
+.legalBox h3:first-child{margin-top:0}
+.legalBox .optText{margin:0 0 8px;line-height:1.5}
+.legalBox a{text-decoration:underline}

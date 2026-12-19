@@ -2,6 +2,20 @@
 const R=$('studio'),D=$('dock'),H=data.history,W=data.words,F='wordcraft-heavy-favorites-v1',K='wordcraft-springs-v1'
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 const stored=read(K,{})
+// Android-App (Capacitor): native Plugins für Vibration, Teilen, Sicherung, Zurück-Taste und Systemleisten
+const androidApp=!!globalThis.Capacitor?.isNativePlatform?.(),Cap=globalThis.Capacitor?.Plugins||{}
+let barStyle=null
+const vib=ms=>{try{if(androidApp&&Cap.Haptics)Cap.Haptics.vibrate({duration:ms});else navigator.vibrate?.(ms)}catch{}}
+async function shareText(text,title){
+ if(androidApp&&Cap.Share){try{await Cap.Share.share({title,text,dialogTitle:title})}catch{}return}
+ if(navigator.share)return navigator.share({text}).catch(()=>{})
+ navigator.clipboard?.writeText(text).then(()=>toast('Text kopiert.'),()=>toast('Teilen nicht möglich.'))
+}
+async function saveBackupNative(json,name){
+ const FS=Cap.Filesystem,SH=Cap.Share;if(!FS||!SH)return toast('Sicherung nicht möglich.')
+ try{const r=await FS.writeFile({path:name,data:json,directory:'CACHE',encoding:'utf8'});await SH.share({title:'Wordcraft-Sicherung',dialogTitle:'Sicherung speichern',files:[r.uri]})}
+ catch(e){if(!/cancel/i.test(String(e?.message||e)))toast('Sicherung nicht möglich.')}
+}
 const P={look:0,len:10,dir:0,motion:true,auto:false,sound:false,voice:false,haptic:true,size:0,snow:false,mascot:'original',mistake:false,charts:[],...stored}
 // The previous Bauhaus and Night themes have been retired. Do not silently select a new theme for old preferences.
 if(stored.themeEdition!==2){P.look=0;P.themeEdition=2}
@@ -76,7 +90,7 @@ function record(w,ok,ms,game,sessionId,target){
  H.push({id:w.id,ok,date:today(),sessionId,sessionTarget:target,mode:'en-de',game,ms})
  noteTrainingHour(ok);medalForAnswer(ok,today());sound(ok);persist()
 }
-const cups=window.wordcraftCups?window.wordcraftCups({words:()=>W,btn,note,icon,toast,show,record,difficulty:w=>vocabularyDifficulty(w),page:()=>page,haptic:()=>P.haptic,mascotSrc:()=>(mascots.find(m=>m.id===P.mascot)||mascots[0]).src,mascotId:()=>P.mascot,cleanDe,fanfare:()=>{if(P.sound)tones([523,659,784,1047],.11,.32)}}):null
+const cups=window.wordcraftCups?window.wordcraftCups({words:()=>W,btn,note,icon,toast,show,record,difficulty:w=>vocabularyDifficulty(w),page:()=>page,haptic:()=>P.haptic,vibrate:vib,share:shareText,mascotSrc:()=>(mascots.find(m=>m.id===P.mascot)||mascots[0]).src,mascotId:()=>P.mascot,cleanDe,fanfare:()=>{if(P.sound)tones([523,659,784,1047],.11,.32)}}):null
 function toast(t){clearTimeout(msg);$('toast').textContent=t;msg=setTimeout(()=>$('toast').textContent='',2900)}
 function persist(){try{localStorage.setItem(K,JSON.stringify(P));localStorage.setItem(F,JSON.stringify(fav));localStorage.setItem(SEEN,JSON.stringify(seen));save();if(!storageOK)throw Error()}catch{toast('Speicher voll. Bitte Lernstand sichern.')}}
 function style(){
@@ -84,7 +98,7 @@ document.body.dataset.look=P.look;
 document.title='Wordcraft · '+themeNames[P.look];
 document.body.classList.toggle('still',!P.motion);
 document.body.style.fontSize=([16,18,20][P.size]||16)+'px';
-const dark=matchMedia('(prefers-color-scheme: dark)').matches;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',(dark?['#16140F','#0C1824','#1A1215']:['#F4F1EA','#E8F1F8','#FFF1EE'])[P.look]);
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;if(androidApp&&barStyle!==dark){barStyle=dark;try{Cap.SystemBars?.setStyle({style:dark?'DARK':'LIGHT'})}catch{}};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',(dark?['#16140F','#0C1824','#1A1215']:['#F4F1EA','#E8F1F8','#FFF1EE'])[P.look]);
 const snow=$('snowfall');if(snow){const enabled=P.look===1&&P.snow&&P.motion;snow.hidden=!enabled;if(enabled&&!snow.children?.length){snow.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--d:${3+i%5}px;--t:${8+i%8}s;--delay:-${(i*7)%17}s;--drift:${(i%2?1:-1)*(12+i%5*7)}px"></i>`).join('')}}
 }
 // Keep the first six cards in the same order, including within a topic filter.
@@ -108,7 +122,7 @@ ${goalRing()}
 ${dailyCard()}
 <div class="row"><h2>Deine Themen</h2>${btn('words:all','Alle '+W.length)}</div>
 ${tabs(groups,'group',group)}${homeTopics()}
-<h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}<a class="line" href="classic.html?view=tests"><span><strong>Harvard & The League</strong><small>Tests in Wordcraft Classic</small></span>${icon('arrow')}</a>`
+<h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}${androidApp?'':`<a class="line" href="classic.html?view=tests"><span><strong>Harvard & The League</strong><small>Tests in Wordcraft Classic</small></span>${icon('arrow')}</a>`}`
 }
 function goalRing(){
  const d=day(),goal=+data.goal,f=Math.min(1,d/Math.max(1,goal)),r=19,c=2*Math.PI*r
@@ -149,9 +163,10 @@ card('Tagesziel',`<div class="selectLine goalLine" role="group" aria-label="Tage
 card('Wortschatz',line('words:all','Alle Vokabeln',W.length.toLocaleString('de')+' Vokabeln · suchen, merken, hinzufügen')),
 card('Aussprache',toggle('voice','Englisch vorlesen')+btn('sample',icon('sound')+'Stimme testen','sample'))+
 card('Antworttöne',toggle('sound','Töne bei richtig und falsch')+('vibrate' in navigator?toggle('haptic','Vibration'):'')),
-card('Lokale Daten',note('Lernstand und Favoriten werden nur auf diesem Gerät gespeichert. Wenn du Browserdaten löschst oder das Gerät wechselst, brauchst du eine Sicherung.'))+
-card('Backup',note('Wörter, Lernstand, Favoriten und Charts als Datei.')+`<div class="backupRow">${btn('backup','Sicherung herunterladen','sample')}${btn('import','Sicherung laden','sample')}</div><input hidden type="file" id="importNew" accept=".json">`)+
-card('Über Wordcraft',`<p class="optText">Englisch–Deutsch-Vokabeln mit ${W.length.toLocaleString('de')} Karten, Turnieren und Charts.</p><a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>${icon('arrow')}</a>`)
+card('Lokale Daten',note('Lernstand und Favoriten werden nur auf diesem Gerät gespeichert. Wenn du '+(androidApp?'die App deinstallierst':'Browserdaten löschst')+' oder das Gerät wechselst, brauchst du eine Sicherung.'))+
+card('Backup',note('Wörter, Lernstand, Favoriten und Charts als Datei.')+`<div class="backupRow">${btn('backup',androidApp?'Sicherung speichern':'Sicherung herunterladen','sample')}${btn('import','Sicherung laden','sample')}</div><input hidden type="file" id="importNew" accept=".json">`)+
+card('Rechtliches & Hilfe',line('legal:privacy','Datenschutz','Kein Konto, keine Werbung, kein Tracking')+(legalContact.name?line('legal:imprint','Impressum','Anbieterkennzeichnung'):'')+line('legal:support','Hilfe & Kontakt','Sicherung, Aussprache, Vibration')+line('legal:licenses','Lizenzen','Verwendete Open-Source-Bausteine'))+
+card('Über Wordcraft',`<p class="optText">Englisch–Deutsch-Vokabeln mit ${W.length.toLocaleString('de')} Karten, Turnieren und Charts.</p>${androidApp?'':`<a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>${icon('arrow')}</a>`}`)
 ][pane]+`<p class="versionMark"><b>Wordcraft · Version ${appVersion.n}</b><span>Stand ${appVersion.date}</span></p></div>`
 }
 function mascotOptions(){
@@ -178,14 +193,38 @@ function fitTabs(){R.querySelectorAll('.tabs').forEach(t=>{const on=t.querySelec
 function show(p,stay=false){const changed=p!==page
 clearTimeout(delay);clearInterval(tick);window.speechSynthesis?.cancel();page=p;style()
 R.className='page-'+p+(stay||!changed?'':' enter');D.hidden=false
-navBar(p)
-R.innerHTML=topBar(p)+({home,cup:loot,chart:charts,gear:options,charts,games:playground,tour:()=>cups?cups.view():playground(),words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
+navBar(p==='legal'?'gear':p)
+R.innerHTML=topBar(p)+({home,cup:loot,chart:charts,gear:options,charts,games:playground,legal:legalPage,tour:()=>cups?cups.view():playground(),words:wordsPage,add:()=>title('Neue Karte','words:all','Wörter')+`<form id="newWord" class="panel"><input class="full" required aria-label="Englisch" placeholder="Englisch" name="en"><input class="full" required aria-label="Deutsch" placeholder="Deutsch" name="de"><input class="full" aria-label="Kategorie" placeholder="Kategorie" name="cat"><button class="primary">Speichern</button></form>`})[p]()
 if(p==='words')listWords()
 if(p==='tour'&&cups?.playing()){D.hidden=true;R.classList.add('cup-playing')}
 if(p==='games')tick=setInterval(()=>{const el=$('hourglass-slot');if(el)el.textContent=hourglassPreview()},15000)
 fitTabs();watchTitle()
 if(!stay)window.scrollTo(0,0)
 if(p==='tour')cups?.drawn()
+}
+// Rechtliches & Hilfe (Optionen → Daten). Kontaktdaten vor der Einreichung bei Google Play eintragen; leere Felder werden nicht angezeigt.
+const legalContact={name:'',address:'',email:''}
+const legalNote='Wordcraft ist ein unabhängiges Lernprojekt. Alle Personen, Shows und Turniere in den Spielen sind erfunden; Ähnlichkeiten mit echten Personen, Sendungen oder Marken sind nicht beabsichtigt.'
+let legalKind='privacy'
+function legalPage(){
+ const c=legalContact,who=[c.name,c.address,c.email&&'E-Mail: '+c.email].filter(Boolean),T=t=>`<p class="optText">${t}</p>`,H=t=>`<h3>${E(t)}</h3>`
+ const where=androidApp?'im Speicher der App auf deinem Gerät':'im Speicher deines Browsers'
+ const body={privacy:T('Kurz gesagt: Wordcraft braucht kein Konto, zeigt keine Werbung und verfolgt dich nicht. Dein Lernstand bleibt auf deinem Gerät.')+
+  H('Was gespeichert wird')+T('Lernstand, Favoriten, Charts, Turniere und Einstellungen werden nur lokal gespeichert, '+where+'. Nichts davon wird an uns oder Dritte übertragen. Es gibt keine Registrierung, keine Analyse- oder Tracking-Dienste und keine Cookies.')+
+  (androidApp?H('Android-Datensicherung')+T('Wenn die Datensicherung deines Android-Geräts eingeschaltet ist, kann Android die App-Daten in deine eigene Gerätesicherung bei Google aufnehmen. Das steuerst du in den Android-Einstellungen.'):'')+
+  H('Sicherung und Teilen')+T('Eine Sicherung ist eine Datei, die nur du verwahrst. Beim Teilen nutzt Wordcraft das Teilen-Menü deines Geräts; was du teilst und mit wem, entscheidest du.')+
+  H('Aussprache')+T('Wörter liest die Sprachausgabe deines Geräts vor. Je nach Geräteeinstellung kann das Betriebssystem dafür einen Online-Dienst nutzen.')+
+  H('Berechtigungen')+T(androidApp?'Die App nutzt nur Internet (für die Sprachausgabe des Systems) und Vibration. Kamera, Mikrofon, Standort und Kontakte werden nicht verwendet.':'Die Webversion fragt keine Berechtigungen an.')+
+  H('Deine Rechte')+T('Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Alle Daten löschst du, indem du '+(androidApp?'die App deinstallierst oder in den Android-Einstellungen ihren Speicher löschst.':'die Website-Daten im Browser entfernst.'))+
+  (who.length?H('Verantwortlich')+T(who.map(E).join('<br>')):'')+T('<small>Stand: Dezember 2026</small>'),
+ imprint:H('Angaben gemäß § 5 DDG')+T(who.map(E).join('<br>'))+H('Hinweis')+T(E(legalNote)),
+ support:H('Lernstand auf ein neues Gerät')+T('Optionen → Daten → „Sicherung '+(androidApp?'speichern':'herunterladen')+'“. Die Datei zum Beispiel in Google Drive oder „Dateien“ ablegen und auf dem neuen Gerät unter „Sicherung laden“ öffnen.')+
+  H('Keine Aussprache?')+T('Prüfe Lautstärke und Medienton. Unter Optionen → Töne lässt sich „Englisch vorlesen“ ein- und ausschalten. Fehlt eine englische Stimme, installiere sie in den Android-Einstellungen unter Sprachausgabe.')+
+  H('Keine Vibration?')+T('Unter Optionen → Töne „Vibration“ einschalten. In den Android-Einstellungen muss die Vibration bei Berührung aktiv sein.')+
+  H('Hinweis zu Namen und Marken')+T(E(legalNote))+(c.email?H('Kontakt')+T(`<a href="mailto:${E(c.email)}">${E(c.email)}</a>`):''),
+ licenses:T('Wordcraft nutzt folgende Open-Source-Bausteine:')+T(androidApp?'Capacitor und seine Plugins (MIT-Lizenz)':'PDF.js (Apache-Lizenz 2.0) für den PDF-Import in Wordcraft Classic')}[legalKind]||''
+ const t={privacy:'Datenschutz',imprint:'Impressum',support:'Hilfe & Kontakt',licenses:'Lizenzen'}[legalKind]||'Hilfe & Kontakt'
+ return title(t,'gear','Optionen')+`<section class="optBox legalBox">${body}</section>`
 }
 function wordsPage(){
  const heavy=wordFilter==='heavy';
@@ -269,7 +308,7 @@ ask()
 // Zwei kurze, weiche Sinustöne mit Ein- und Ausblendung statt eines Piepsers
 function tones(list,gap=.085,len=.22){try{ctx??=new AudioContext();ctx.resume();const t0=ctx.currentTime;list.forEach((f,i)=>{const a=ctx.createOscillator(),v=ctx.createGain(),t=t0+i*gap;a.type='sine';a.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.06,t+.012);v.gain.exponentialRampToValueAtTime(.0008,t+len);a.connect(v);v.connect(ctx.destination);a.start(t);a.stop(t+len+.02)})}catch{}}
 function sound(ok){
-if(P.haptic)navigator.vibrate?.(ok?12:35)
+if(P.haptic)vib(ok?12:35)
 if(!P.sound)return
 tones(ok?[659,988]:[392,294])
 }
@@ -358,6 +397,7 @@ if(nav.some(([k])=>a===k)||['charts','games','add'].includes(a)){offset=0;show(a
 switch(a){
 case 'group':group=i;show('home',true);break
 case 'pane':pane=i;show('gear');break
+case 'legal':legalKind=['privacy','imprint','support','licenses'].includes(s)?s:'support';show('legal');break
 case 'mascot':if(mascots.some(m=>m.id===s)){P.mascot=s;persist();show('gear',true)}break
 case 'opt':P[s]=+v;persist();show('gear',true);break
 case 'len':P.len=[5,10,20,30][i];persist();show('gear',true);break
@@ -381,7 +421,7 @@ case 'pass':case 'fail':mark(a==='pass');break
 case 'reveal':g.q.reveal=true;draw();break
 case 'next':nextNew();break
 case 'import':$('importNew')?.click();break
-case 'backup':persist();window.wordcraftBackup.download();break
+case 'backup':persist();if(androidApp)saveBackupNative(JSON.stringify(window.wordcraftBackup.snapshot()),'Wordcraft-'+new Date().toISOString().slice(0,10)+'.json');else window.wordcraftBackup.download();break
 }
 })
 R.oninput=e=>{if(e.target.id==='find'){offset=0;listWords()}}
@@ -406,5 +446,12 @@ W.unshift(make(en,de,cat));if(!cats.includes(cat))cats.push(cat);wordFilter='all
 window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
 show('home')
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>style())}catch{}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>toast('Offline-Modus nicht verfügbar.'))
+// Android-Zurück-Taste: Dialog schließen, sonst Zurück-Knopf der Seite, sonst Home, auf Home die App in den Hintergrund
+if(androidApp)Cap.App?.addListener?.('backButton',()=>{
+ const cer=document.querySelector('.cupCeremony');if(cer){cer.remove();return}
+ const b=R.querySelector('header [data-a="back"],.back-chip');if(b){b.click();return}
+ if(page!=='home'){show('home');return}
+ Cap.App.minimizeApp?.()
+})
+if('serviceWorker' in navigator&&!androidApp)navigator.serviceWorker.register('/sw.js').catch(()=>toast('Offline-Modus nicht verfügbar.'))
 })()

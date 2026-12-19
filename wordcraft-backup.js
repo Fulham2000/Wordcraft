@@ -1,6 +1,6 @@
 /* One backup format for Wordcraft and Classic; legacy files are accepted too. */
 (function(){
- const keys={data:'vokabel-v1',fav:'wordcraft-heavy-favorites-v1',prefs:'wordcraft-springs-v1',seen:'wordcraft-presentations-v1',cups:'wordcraft-cups-v1'};
+ const keys={data:'vokabel-v1',fav:'wordcraft-heavy-favorites-v1',prefs:'wordcraft-springs-v1',seen:'wordcraft-presentations-v1',cups:'wordcraft-cups-v1',cupLevel:'wordcraft-cups-level-v1'};
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
  const date=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
@@ -21,6 +21,7 @@
   if(fav!==undefined){if(!Array.isArray(fav)||!fav.every(pair))throw Error('favorites');result.fav=fav.map(w=>({en:w.en,de:w.de,cat:typeof w.cat==='string'?w.cat:'Heavy'}))}
   if(seen!==undefined){if(!obj(seen)||!Object.values(seen).every(count))throw Error('presentations');result.seen=seen}
   if(wrapped&&own(input,'cups')){if(!obj(input.cups))throw Error('cups');result.cups=input.cups}
+  if(wrapped&&own(input,'cupLevel')&&obj(input.cupLevel))result.cupLevel=input.cupLevel
   if(wrapped&&own(input,'prefs')){
    const p=input.prefs;
    if(!obj(p)||!Array.isArray(p.charts)||!p.charts.every(r=>obj(r)&&typeof r.name==='string'&&count(r.score)&&count(r.n)&&r.n>0&&r.score<=r.n&&Number.isFinite(r.time)&&r.time>=0&&date(r.date)))throw Error('charts');
@@ -32,7 +33,7 @@
   }
   return result;
  }
- function snapshot(){return {format:2,data,fav:get('fav',[]),prefs:{charts:[],...get('prefs',{})},seen:get('seen',{}),cups:get('cups',{})}}
+ function snapshot(){return {format:2,data,fav:get('fav',[]),prefs:{charts:[],...get('prefs',{})},seen:get('seen',{}),cups:get('cups',{}),cupLevel:get('cupLevel',{lvl:1,bonus:0})}}
  function download(){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));a.href=url;a.download='Wordcraft-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
  function restore(snapshot){
   const entries=Object.entries(snapshot).filter(([k])=>own(keys,k)).map(([k,v])=>[keys[k],JSON.stringify(v)]);

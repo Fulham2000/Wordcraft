@@ -296,13 +296,14 @@ function ceremony(k,n){
  el.className='cupCeremony';el.dataset.cup=k;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',c.win)
  el.innerHTML=`<div class="cerCard"><small>${E(c.name)} · ${n}. ${E(c.unit[0])}</small><h2 lang="en">${E(c.win)}</h2><button class="cerPrize" aria-label="${E(c.prize[2])}">${ic(c.prize[0])}</button><p>${E(c.prize[2])}</p><button class="textAction cerClose">Weiter</button></div>`
  const close=()=>el.remove()
- el.querySelector('.cerPrize').onclick=e=>{const b=e.currentTarget;if(b.classList.contains('lifted'))return close();b.classList.add('lifted');el.querySelector('p').textContent='Gehört dir! '+c.prize[1]+' steht jetzt in deiner Vitrine. Tippe nochmal zum Weitermachen.';try{navigator.vibrate?.([30,40,60])}catch{};api.fanfare?.()
+ el.querySelector('.cerPrize').onclick=e=>{const b=e.currentTarget;if(b.classList.contains('lifted'))return close();b.classList.add('lifted');el.querySelector('p').textContent='Gehört dir! '+c.prize[1]+' steht jetzt in deiner Vitrine. Tippe nochmal zum Weitermachen.';try{api.haptic?.()&&(api.vibrate?api.vibrate(60):navigator.vibrate?.([30,40,60]))}catch{};api.fanfare?.()
   const fx=document.createElement('div');fx.className='cerConfetti';fx.setAttribute('aria-hidden','true');fx.innerHTML=Array.from({length:26},(_,i)=>`<i style="--x:${(i*37+7)%100}%;--d:${(i%7)*.08}s;--r:${(i*47)%360}deg"></i>`).join('');el.appendChild(fx)}
  el.querySelector('.cerClose').onclick=close
  document.body.appendChild(el);setTimeout(()=>el.querySelector('.cerPrize')?.focus(),50)
 }
 function share(){
  if(!shareText)return
+ if(api.share)return api.share(shareText,'Wordcraft-Ergebnis')
  if(navigator.share)navigator.share({text:shareText}).catch(()=>{})
  else navigator.clipboard?.writeText(shareText).then(()=>api.toast('Ergebnis kopiert.'),()=>api.toast('Teilen nicht möglich.'))
 }
@@ -324,7 +325,7 @@ function click(a,s,el){
  if(a==='tourskip'&&shows[s])return start(s,true)
  if(a==='tourquit'&&shows[s]){if(!confirm('Show wirklich abbrechen? Du startest dann wieder bei Runde 1.'))return;Object.assign(S[s],{round:0,who:null,log:[]});save();return go('hub')}
  if(a==='tourpick')return pick(+s,el)
- if(a==='tourlvl'){const i=+s;if(!(i>=0&&i<=3)||i===L.lvl)return;L.lvl=i;saveL();if(api.haptic?.())try{navigator.vibrate?.(8)}catch{};return api.show(api.page(),true)}
+ if(a==='tourlvl'){const i=+s;if(!(i>=0&&i<=3)||i===L.lvl)return;L.lvl=i;saveL();if(api.haptic?.())try{api.vibrate?api.vibrate(8):navigator.vibrate?.(8)}catch{};return api.show(api.page(),true)}
  if(a==='tourshare')return share()
 }
 // Nach dem Zeichnen startet die Antwortzeit (für den Doppelpunkt bei schnellen Antworten)
