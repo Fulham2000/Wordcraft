@@ -28,8 +28,8 @@ if(!Array.isArray(P.charts))P.charts=[]
 P.mistake=P.mistake===true
 const themeNames=['Palm Springs','Denver','Miami'];
 const mascots=[
- {id:'original',name:'Original',src:'/mascot-original-transparent.png'},
- {id:'rebel',name:'Rebel',src:'/mascot-rebel-transparent.png'},
+ {id:'original',name:'Original',src:'/mascot-original-transparent.webp'},
+ {id:'rebel',name:'Rebel',src:'/mascot-rebel-transparent.webp'},
  {id:'ginger',name:'Ginger',src:'/mascot-60s-ginger.webp'},
  {id:'cateye',name:'Cat Eye',src:'/mascot-60s-cateye.webp'},
  {id:'outta',name:'Outta Sight',src:'/mascot-60s-outta.webp'},
@@ -109,7 +109,7 @@ function homeTopics(){
  const visible=entries.slice(0,6),extra=entries.slice(6);
  return '<div class="grid topic-grid">'+visible.map(render).join('')+'</div>'+
  (extra.length?`<details class="sneaky-topics"><summary class="sneaky-card">
- <span class="sneaky-peek" aria-hidden="true"><img src="/mascot-rebel-transparent.png" width="56" height="56" alt="" decoding="async"></span>
+ <span class="sneaky-peek" aria-hidden="true"><img src="/mascot-rebel-transparent.webp" width="56" height="56" alt="" decoding="async"></span>
  <span class="sneaky-copy"><span class="sneaky-kicker">Sneaky, Sneaky</span>
  <strong class="sneaky-closed">+${extra.length} weitere ${extra.length===1?'Kategorie':'Kategorien'}</strong>
  <strong class="sneaky-open">Kategorien einklappen</strong>
