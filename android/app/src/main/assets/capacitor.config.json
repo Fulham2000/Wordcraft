@@ -1,0 +1,16 @@
+{
+	"appId": "com.wordcraft.vokabeln",
+	"appName": "Wordcraft",
+	"webDir": "www",
+	"android": {
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	},
+	"plugins": {
+		"SystemBars": {
+			"insetsHandling": "css",
+			"initialViewportFitValueHint": "cover"
+		}
+	}
+}

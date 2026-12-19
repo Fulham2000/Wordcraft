@@ -3,15 +3,14 @@
   "private": true,
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
-    "android:sync": "node scripts/build-web.mjs && cap sync android",
-    "android:open": "cap open android"
+    "ios:sync": "node scripts/build-web.mjs && cap sync ios",
+    "ios:open": "cap open ios"
   },
   "dependencies": {
-    "@capacitor/android": "^8.7.1",
-    "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.7.1",
     "@capacitor/filesystem": "^8.1.6",
     "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.7.1",
     "@capacitor/share": "^8.0.3"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
-// Kopiert die Web-App aus dem Hauptordner nach www/ (webDir für die Android-App mit Capacitor).
-// Die Webversion bleibt davon unberührt. Aufruf über npm run android:sync.
-// Classic, Entwickler- und Testdateien sowie der Service Worker gehören nicht in die Android-App.
+// Kopiert die Web-App aus dem Hauptordner nach www/ (webDir für die iPhone-App mit Capacitor).
+// Die Webversion bleibt davon unberührt. Aufruf über npm run ios:sync.
+// Classic, Entwickler- und Testdateien sowie der Service Worker gehören nicht in die iPhone-App.
 import {cpSync,mkdirSync,readdirSync,rmSync,statSync} from 'node:fs';
 import {join,extname,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';

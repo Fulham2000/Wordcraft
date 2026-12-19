@@ -2,12 +2,13 @@
 const R=$('studio'),D=$('dock'),H=data.history,W=data.words,F='wordcraft-heavy-favorites-v1',K='wordcraft-springs-v1'
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 const stored=read(K,{})
-// Android-App (Capacitor): native Plugins für Vibration, Teilen, Sicherung, Zurück-Taste und Systemleisten
-const androidApp=!!globalThis.Capacitor?.isNativePlatform?.(),Cap=globalThis.Capacitor?.Plugins||{}
+// iPhone-App (Capacitor): native Plugins für Haptik, Teilen, Sicherung und Statusleiste
+const iphoneApp=!!globalThis.Capacitor?.isNativePlatform?.(),Cap=globalThis.Capacitor?.Plugins||{}
 let barStyle=null
-const vib=ms=>{try{if(androidApp&&Cap.Haptics)Cap.Haptics.vibrate({duration:ms});else navigator.vibrate?.(ms)}catch{}}
+// Auf dem iPhone kurze Impulse statt Vibration: leicht für Treffer und Auswahl, deutlicher Hinweis bei Fehlern
+const vib=ms=>{try{if(iphoneApp&&Cap.Haptics){if(ms>=30)Cap.Haptics.notification({type:'WARNING'});else Cap.Haptics.impact({style:ms>=12?'MEDIUM':'LIGHT'})}else navigator.vibrate?.(ms)}catch{}}
 async function shareText(text,title){
- if(androidApp&&Cap.Share){try{await Cap.Share.share({title,text,dialogTitle:title})}catch{}return}
+ if(iphoneApp&&Cap.Share){try{await Cap.Share.share({title,text,dialogTitle:title})}catch{}return}
  if(navigator.share)return navigator.share({text}).catch(()=>{})
  navigator.clipboard?.writeText(text).then(()=>toast('Text kopiert.'),()=>toast('Teilen nicht möglich.'))
 }
@@ -98,7 +99,7 @@ document.body.dataset.look=P.look;
 document.title='Wordcraft · '+themeNames[P.look];
 document.body.classList.toggle('still',!P.motion);
 document.body.style.fontSize=([16,18,20][P.size]||16)+'px';
-const dark=matchMedia('(prefers-color-scheme: dark)').matches;if(androidApp&&barStyle!==dark){barStyle=dark;try{Cap.SystemBars?.setStyle({style:dark?'DARK':'LIGHT'})}catch{}};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',(dark?['#16140F','#0C1824','#1A1215']:['#F4F1EA','#E8F1F8','#FFF1EE'])[P.look]);
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;if(iphoneApp&&barStyle!==dark){barStyle=dark;try{Cap.SystemBars?.setStyle({style:dark?'DARK':'LIGHT'})}catch{}};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',(dark?['#16140F','#0C1824','#1A1215']:['#F4F1EA','#E8F1F8','#FFF1EE'])[P.look]);
 const snow=$('snowfall');if(snow){const enabled=P.look===1&&P.snow&&P.motion;snow.hidden=!enabled;if(enabled&&!snow.children?.length){snow.innerHTML=Array.from({length:28},(_,i)=>`<i style="--x:${(i*37+11)%100}%;--d:${3+i%5}px;--t:${8+i%8}s;--delay:-${(i*7)%17}s;--drift:${(i%2?1:-1)*(12+i%5*7)}px"></i>`).join('')}}
 }
 // Keep the first six cards in the same order, including within a topic filter.
@@ -122,7 +123,7 @@ ${goalRing()}
 ${dailyCard()}
 <div class="row"><h2>Deine Themen</h2>${btn('words:all','Alle '+W.length)}</div>
 ${tabs(groups,'group',group)}${homeTopics()}
-<h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}${androidApp?'':`<a class="line" href="classic.html?view=tests"><span><strong>Harvard & The League</strong><small>Tests in Wordcraft Classic</small></span>${icon('arrow')}</a>`}`
+<h2>Mehr üben</h2>${line('words:heavy','Heavy',fav.length+' Lieblingswörter',icon('heart'))}${line('start:errors','Second Chance','Zuletzt falsch beantwortet')}${line('start:due','Smart Repetition','Heute fällige Wiederholungen')}${iphoneApp?'':`<a class="line" href="classic.html?view=tests"><span><strong>Harvard & The League</strong><small>Tests in Wordcraft Classic</small></span>${icon('arrow')}</a>`}`
 }
 function goalRing(){
  const d=day(),goal=+data.goal,f=Math.min(1,d/Math.max(1,goal)),r=19,c=2*Math.PI*r
@@ -162,11 +163,11 @@ card('Antworten',toggle('auto','Bei Treffern automatisch weiter')+toggle('mistak
 card('Tagesziel',`<div class="selectLine goalLine" role="group" aria-label="Tagesziel">${goals.map(n=>`<button data-a="goal:${n}" aria-pressed="${n===g0}">${n}</button>`).join('')}</div>`+note('Richtige Antworten pro Tag.'))+
 card('Wortschatz',line('words:all','Alle Vokabeln',W.length.toLocaleString('de')+' Vokabeln · suchen, merken, hinzufügen')),
 card('Aussprache',toggle('voice','Englisch vorlesen')+btn('sample',icon('sound')+'Stimme testen','sample'))+
-card('Antworttöne',toggle('sound','Töne bei richtig und falsch')+('vibrate' in navigator?toggle('haptic','Vibration'):'')),
-card('Lokale Daten',note('Lernstand und Favoriten werden nur auf diesem Gerät gespeichert. Wenn du '+(androidApp?'die App deinstallierst':'Browserdaten löschst')+' oder das Gerät wechselst, brauchst du eine Sicherung.'))+
-card('Backup',note('Wörter, Lernstand, Favoriten und Charts als Datei.')+`<div class="backupRow">${btn('backup',androidApp?'Sicherung speichern':'Sicherung herunterladen','sample')}${btn('import','Sicherung laden','sample')}</div><input hidden type="file" id="importNew" accept=".json">`)+
-card('Rechtliches & Hilfe',line('legal:privacy','Datenschutz','Kein Konto, keine Werbung, kein Tracking')+(legalContact.name?line('legal:imprint','Impressum','Anbieterkennzeichnung'):'')+line('legal:support','Hilfe & Kontakt','Sicherung, Aussprache, Vibration')+line('legal:licenses','Lizenzen','Verwendete Open-Source-Bausteine'))+
-card('Über Wordcraft',`<p class="optText">Englisch–Deutsch-Vokabeln mit ${W.length.toLocaleString('de')} Karten, Turnieren und Charts.</p>${androidApp?'':`<a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>${icon('arrow')}</a>`}`)
+card('Antworttöne',toggle('sound','Töne bei richtig und falsch')+(iphoneApp||'vibrate' in navigator?toggle('haptic',iphoneApp?'Haptik':'Vibration'):'')),
+card('Lokale Daten',note('Lernstand und Favoriten werden nur auf diesem Gerät gespeichert. Wenn du '+(iphoneApp?'die App löschst':'Browserdaten löschst')+' oder das Gerät wechselst, brauchst du eine Sicherung.'))+
+card('Backup',note('Wörter, Lernstand, Favoriten und Charts als Datei.')+`<div class="backupRow">${btn('backup',iphoneApp?'Sicherung speichern':'Sicherung herunterladen','sample')}${btn('import','Sicherung laden','sample')}</div><input hidden type="file" id="importNew" accept=".json">`)+
+card('Rechtliches & Hilfe',line('legal:privacy','Datenschutz','Kein Konto, keine Werbung, kein Tracking')+(legalContact.name?line('legal:imprint','Impressum','Anbieterkennzeichnung'):'')+line('legal:support','Hilfe & Kontakt','Sicherung, Aussprache, Haptik')+line('legal:licenses','Lizenzen','Verwendete Open-Source-Bausteine'))+
+card('Über Wordcraft',`<p class="optText">Englisch–Deutsch-Vokabeln mit ${W.length.toLocaleString('de')} Karten, Turnieren und Charts.</p>${iphoneApp?'':`<a class="line" href="classic.html"><span><strong>Wordcraft Classic</strong><small>Die ursprüngliche Oberfläche im Retro-Look</small></span>${icon('arrow')}</a>`}`)
 ][pane]+`<p class="versionMark"><b>Wordcraft · Version ${appVersion.n}</b><span>Stand ${appVersion.date}</span></p></div>`
 }
 function mascotOptions(){
@@ -208,21 +209,21 @@ const legalNote='Wordcraft ist ein unabhängiges Lernprojekt. Alle Personen, Sho
 let legalKind='privacy'
 function legalPage(){
  const c=legalContact,who=[c.name,c.address,c.email&&'E-Mail: '+c.email].filter(Boolean),T=t=>`<p class="optText">${t}</p>`,H=t=>`<h3>${E(t)}</h3>`
- const where=androidApp?'im Speicher der App auf deinem Gerät':'im Speicher deines Browsers'
+ const where=iphoneApp?'im Speicher der App auf deinem Gerät':'im Speicher deines Browsers'
  const body={privacy:T('Kurz gesagt: Wordcraft braucht kein Konto, zeigt keine Werbung und verfolgt dich nicht. Dein Lernstand bleibt auf deinem Gerät.')+
   H('Was gespeichert wird')+T('Lernstand, Favoriten, Charts, Turniere und Einstellungen werden nur lokal gespeichert, '+where+'. Nichts davon wird an uns oder Dritte übertragen. Es gibt keine Registrierung, keine Analyse- oder Tracking-Dienste und keine Cookies.')+
-  (androidApp?H('Android-Datensicherung')+T('Wenn die Datensicherung deines Android-Geräts eingeschaltet ist, kann Android die App-Daten in deine eigene Gerätesicherung bei Google aufnehmen. Das steuerst du in den Android-Einstellungen.'):'')+
+  (iphoneApp?H('iCloud-Backup')+T('Wenn das iCloud-Backup deines iPhones eingeschaltet ist, kann iOS die App-Daten in deine eigene Gerätesicherung aufnehmen. Das steuerst du in den iPhone-Einstellungen.'):'')+
   H('Sicherung und Teilen')+T('Eine Sicherung ist eine Datei, die nur du verwahrst. Beim Teilen nutzt Wordcraft das Teilen-Menü deines Geräts; was du teilst und mit wem, entscheidest du.')+
   H('Aussprache')+T('Wörter liest die Sprachausgabe deines Geräts vor. Je nach Geräteeinstellung kann das Betriebssystem dafür einen Online-Dienst nutzen.')+
-  H('Berechtigungen')+T(androidApp?'Die App nutzt nur Internet (für die Sprachausgabe des Systems) und Vibration. Kamera, Mikrofon, Standort und Kontakte werden nicht verwendet.':'Die Webversion fragt keine Berechtigungen an.')+
-  H('Deine Rechte')+T('Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Alle Daten löschst du, indem du '+(androidApp?'die App deinstallierst oder in den Android-Einstellungen ihren Speicher löschst.':'die Website-Daten im Browser entfernst.'))+
+  H('Berechtigungen')+T(iphoneApp?'Die App fragt keine Berechtigungen an. Kamera, Mikrofon, Standort, Fotos und Kontakte werden nicht verwendet.':'Die Webversion fragt keine Berechtigungen an.')+
+  H('Deine Rechte')+T('Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Alle Daten löschst du, indem du '+(iphoneApp?'die App löschst.':'die Website-Daten im Browser entfernst.'))+
   (who.length?H('Verantwortlich')+T(who.map(E).join('<br>')):'')+T('<small>Stand: Dezember 2026</small>'),
  imprint:H('Angaben gemäß § 5 DDG')+T(who.map(E).join('<br>'))+H('Hinweis')+T(E(legalNote)),
- support:H('Lernstand auf ein neues Gerät')+T('Optionen → Daten → „Sicherung '+(androidApp?'speichern':'herunterladen')+'“. Die Datei zum Beispiel in Google Drive oder „Dateien“ ablegen und auf dem neuen Gerät unter „Sicherung laden“ öffnen.')+
-  H('Keine Aussprache?')+T('Prüfe Lautstärke und Medienton. Unter Optionen → Töne lässt sich „Englisch vorlesen“ ein- und ausschalten. Fehlt eine englische Stimme, installiere sie in den Android-Einstellungen unter Sprachausgabe.')+
-  H('Keine Vibration?')+T('Unter Optionen → Töne „Vibration“ einschalten. In den Android-Einstellungen muss die Vibration bei Berührung aktiv sein.')+
+ support:H('Lernstand auf ein neues Gerät')+T('Optionen → Daten → „Sicherung '+(iphoneApp?'speichern':'herunterladen')+'“. Die Datei zum Beispiel in „Dateien“ oder iCloud Drive ablegen und auf dem neuen Gerät unter „Sicherung laden“ öffnen.')+
+  H('Keine Aussprache?')+T('Prüfe den Stummschalter und die Lautstärke. Unter Optionen → Töne lässt sich „Englisch vorlesen“ ein- und ausschalten. Weitere englische Stimmen gibt es in den iPhone-Einstellungen unter Bedienungshilfen → Gesprochene Inhalte → Stimmen.')+
+  H('Keine Haptik?')+T('Unter Optionen → Töne „Haptik“ einschalten. In den iPhone-Einstellungen muss unter „Töne & Haptik“ die Systemhaptik aktiv sein.')+
   H('Hinweis zu Namen und Marken')+T(E(legalNote))+(c.email?H('Kontakt')+T(`<a href="mailto:${E(c.email)}">${E(c.email)}</a>`):''),
- licenses:T('Wordcraft nutzt folgende Open-Source-Bausteine:')+T(androidApp?'Capacitor und seine Plugins (MIT-Lizenz)':'PDF.js (Apache-Lizenz 2.0) für den PDF-Import in Wordcraft Classic')}[legalKind]||''
+ licenses:T('Wordcraft nutzt folgende Open-Source-Bausteine:')+T(iphoneApp?'Capacitor und seine Plugins (MIT-Lizenz)':'PDF.js (Apache-Lizenz 2.0) für den PDF-Import in Wordcraft Classic')}[legalKind]||''
  const t={privacy:'Datenschutz',imprint:'Impressum',support:'Hilfe & Kontakt',licenses:'Lizenzen'}[legalKind]||'Hilfe & Kontakt'
  return title(t,'gear','Optionen')+`<section class="optBox legalBox">${body}</section>`
 }
@@ -421,7 +422,7 @@ case 'pass':case 'fail':mark(a==='pass');break
 case 'reveal':g.q.reveal=true;draw();break
 case 'next':nextNew();break
 case 'import':$('importNew')?.click();break
-case 'backup':persist();if(androidApp)saveBackupNative(JSON.stringify(window.wordcraftBackup.snapshot()),'Wordcraft-'+new Date().toISOString().slice(0,10)+'.json');else window.wordcraftBackup.download();break
+case 'backup':persist();if(iphoneApp)saveBackupNative(JSON.stringify(window.wordcraftBackup.snapshot()),'Wordcraft-'+new Date().toISOString().slice(0,10)+'.json');else window.wordcraftBackup.download();break
 }
 })
 R.oninput=e=>{if(e.target.id==='find'){offset=0;listWords()}}
@@ -446,12 +447,5 @@ W.unshift(make(en,de,cat));if(!cats.includes(cat))cats.push(cat);wordFilter='all
 window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
 show('home')
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>style())}catch{}
-// Android-Zurück-Taste: Dialog schließen, sonst Zurück-Knopf der Seite, sonst Home, auf Home die App in den Hintergrund
-if(androidApp)Cap.App?.addListener?.('backButton',()=>{
- const cer=document.querySelector('.cupCeremony');if(cer){cer.remove();return}
- const b=R.querySelector('header [data-a="back"],.back-chip');if(b){b.click();return}
- if(page!=='home'){show('home');return}
- Cap.App.minimizeApp?.()
-})
-if('serviceWorker' in navigator&&!androidApp)navigator.serviceWorker.register('/sw.js').catch(()=>toast('Offline-Modus nicht verfügbar.'))
+if('serviceWorker' in navigator&&!iphoneApp)navigator.serviceWorker.register('/sw.js').catch(()=>toast('Offline-Modus nicht verfügbar.'))
 })()

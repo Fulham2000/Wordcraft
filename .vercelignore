@@ -1,5 +1,5 @@
-# Android-Projekt und Werkzeuge gehören nicht in die Webversion
-android
+# iOS-Projekt und Werkzeuge gehören nicht in die Webversion
+ios
 node_modules
 www
 scripts
