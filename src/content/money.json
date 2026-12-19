@@ -76,7 +76,7 @@
   "de": "Eigenkapital, Firmenanteile",
   "ex": "Early employees get equity.",
   "exDe": "Frühe Mitarbeitende bekommen Firmenanteile.",
-  "level": "B2",
+  "level": "C1",
   "register": "work"
  },
  {
@@ -126,7 +126,7 @@
   "de": "investieren, anlegen",
   "ex": "Never invest money you need next month.",
   "exDe": "Leg nie Geld an, das du nächsten Monat brauchst.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -136,7 +136,7 @@
   "de": "Aktienoption",
   "ex": "Her stock options vest over four years.",
   "exDe": "Ihre Aktienoptionen werden über vier Jahre unverfallbar.",
-  "level": "C1",
+  "level": "B2",
   "register": "work"
  },
  {
@@ -146,7 +146,7 @@
   "de": "Budget, Etat",
   "ex": "Marketing went over budget again.",
   "exDe": "Das Marketing hat das Budget schon wieder überschritten.",
-  "level": "B1",
+  "level": "A2",
   "register": "work"
  }
 ]

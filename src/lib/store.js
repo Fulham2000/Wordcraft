@@ -22,6 +22,9 @@ const fresh = () => ({
   freezeWeek: '',          // Woche, in der der Freeze-Tag benutzt wurde
   standup: '',             // Tag der letzten Daily-Standup-Runde (doppelte Valuation)
   trophies: [],            // erreichte Trophäen-IDs
+  gate: null,              // höchste Stufe, deren Abschlussrunde bestanden ist (null = noch nicht gesetzt)
+  daily: { day: '', done: [false, false, false] }, // Tagesauftrag: Wiederholen, Spiel des Tages, Bonusfrage
+  boss: '',                // Woche (Montag), in der der Wochen-Boss besiegt wurde
   prefs: {
     len: 10,               // Karten pro Runde
     dir: 0,                // 0 Englisch → Deutsch, 1 Deutsch → Englisch, 2 gemischt
@@ -46,6 +49,9 @@ function sanitize (s) {
   for (const k of ['valuation', 'answered', 'correct']) out[k] = Number.isFinite(out[k]) && out[k] >= 0 ? out[k] : 0
   for (const k of ['cards', 'records', 'days']) if (!out[k] || typeof out[k] !== 'object' || Array.isArray(out[k])) out[k] = {}
   if (!Array.isArray(out.trophies)) out.trophies = []
+  if (!Number.isInteger(out.gate) || out.gate < 0 || out.gate > 8) out.gate = null
+  if (!out.daily || typeof out.daily.day !== 'string' || !Array.isArray(out.daily.done) || out.daily.done.length !== 3) out.daily = { day: '', done: [false, false, false] }
+  if (typeof out.boss !== 'string') out.boss = ''
   const p = out.prefs
   if (![5, 10, 15, 20].includes(p.len)) p.len = 10
   if (![0, 1, 2].includes(p.dir)) p.dir = 0
@@ -115,7 +121,9 @@ export function dayStat (day = today()) {
 
 // Uptime = Serie aufeinanderfolgender Tage mit mindestens einer Antwort.
 // Ein verpasster Tag pro Kalenderwoche wird automatisch als Wartungsfenster (Freeze) überbrückt.
-export function uptime () {
+export function uptime () { return uptimeInfo().run }
+// run: Länge der Serie; bridged: in dieser Woche wurde der Puffer („Bridge Round“) schon gebraucht
+export function uptimeInfo () {
   let run = 0, day = today()
   const frozen = new Set()
   if (!state.days[day]?.n) day = shiftDay(day, -1) // heute noch nicht gespielt: Serie zählt bis gestern
@@ -125,7 +133,7 @@ export function uptime () {
     if (run > 0 && !frozen.has(wk) && state.days[shiftDay(day, -1)]?.n) { frozen.add(wk); day = shiftDay(day, -1); continue }
     break
   }
-  return run
+  return { run, bridged: frozen.has(weekKey(today())) }
 }
 // Montag der Woche als Schlüssel
 export function weekKey (day) {

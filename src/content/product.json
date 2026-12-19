@@ -46,7 +46,7 @@
   "de": "Feedbackschleife, Rückkopplung",
   "ex": "Short feedback loops make better products.",
   "exDe": "Kurze Feedbackschleifen machen bessere Produkte.",
-  "level": "C1",
+  "level": "B2",
   "register": "work"
  },
  {
@@ -86,7 +86,7 @@
   "de": "benutzerfreundlich",
   "ex": "The settings page is not very user-friendly.",
   "exDe": "Die Einstellungsseite ist nicht sehr benutzerfreundlich.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -106,7 +106,7 @@
   "de": "Prototyp, Versuchsmodell",
   "ex": "Users tested the paper prototype.",
   "exDe": "Nutzer haben den Papier-Prototyp getestet.",
-  "level": "B1",
+  "level": "A2",
   "register": "work"
  },
  {
@@ -146,7 +146,7 @@
   "de": "Dunkelmodus",
   "ex": "Users asked for a dark mode for months.",
   "exDe": "Nutzer haben monatelang nach einem Dunkelmodus gefragt.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  }
 ]

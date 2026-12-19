@@ -16,7 +16,7 @@
   "de": "Sensor, Messfühler",
   "ex": "A dirty sensor confused the robot.",
   "exDe": "Ein verschmutzter Sensor hat den Roboter verwirrt.",
-  "level": "B1",
+  "level": "A2",
   "register": "work"
  },
  {
@@ -26,7 +26,7 @@
   "de": "Nutzlast",
   "ex": "The drone can carry a payload of two kilos.",
   "exDe": "Die Drohne trägt eine Nutzlast von zwei Kilo.",
-  "level": "B2",
+  "level": "C1",
   "register": "work"
  },
  {
@@ -36,7 +36,7 @@
   "de": "Greifer",
   "ex": "The soft gripper can pick up an egg.",
   "exDe": "Der weiche Greifer kann ein Ei aufheben.",
-  "level": "B2",
+  "level": "C1",
   "register": "work"
  },
  {
@@ -96,7 +96,7 @@
   "de": "Pilotserie, Probefertigung",
   "ex": "The first pilot run had twenty units.",
   "exDe": "Die erste Pilotserie hatte zwanzig Stück.",
-  "level": "C1",
+  "level": "B2",
   "register": "work"
  },
  {
@@ -116,7 +116,7 @@
   "de": "Hindernis",
   "ex": "The robot stops when it detects an obstacle.",
   "exDe": "Der Roboter hält an, wenn er ein Hindernis erkennt.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -126,7 +126,7 @@
   "de": "menschenähnlicher Roboter",
   "ex": "The humanoid can climb stairs.",
   "exDe": "Der menschenähnliche Roboter kann Treppen steigen.",
-  "level": "C1",
+  "level": "B2",
   "register": "formal"
  },
  {

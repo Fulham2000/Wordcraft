@@ -19,7 +19,7 @@ export function options (main) {
    <div><span class="lbl">Daily KPI<small>Richtige Antworten pro Tag</small></span>${seg('goal', [[10, '10'], [20, '20'], [30, '30'], [50, '50']])}</div>
   </div>
   <h2 class="section">Antworten</h2>
-  <div class="glass list">${sw('auto', 'Automatisch weiter', 'Nach richtiger Antwort ohne Tippen')}${sw('retry', 'Fehler wiederholen', 'Falsche Karten am Ende der Runde nochmal')}</div>
+  <div class="glass list">${sw('auto', 'Automatisch weiter', 'Nach richtiger Antwort ohne Tippen')}${sw('retry', 'Fehler wiederholen', 'Falsche Karten kommen drei Fragen später zurück')}</div>
   <h2 class="section">Aussprache und Töne</h2>
   <div class="glass list">${sw('voice', 'Englisch vorlesen', canSpeak() ? 'Mit der Systemstimme des iPhones' : 'Auf diesem Gerät nicht verfügbar')}
    <div><span class="lbl">Akzent</span>${seg('accent', [['US', 'US'], ['UK', 'UK']])}</div>

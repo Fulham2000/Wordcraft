@@ -1,5 +1,6 @@
 // Speed Run – 60 Sekunden, drei Antworten pro Karte, sofort weiter. Kombos zählen doppelt und dreifach.
-import { pick, distractors, shuffle, tally } from '../lib/srs.js'
+import { pick, shuffle, tally } from '../lib/srs.js'
+import { wrongFor } from './flow.js'
 import { E } from '../lib/dom.js'
 
 const SECONDS = 60
@@ -12,6 +13,7 @@ export default {
   run (round, ui) {
     alive = true
     let left = SECONDS, i = 0
+    const again = new Set() // Karten, die nach einem Fehler noch einmal kommen (halbe Punkte)
     const end = Date.now() + SECONDS * 1000
     const pool = round.cards
     const finish = () => { if (!alive) return; alive = false; clearInterval(tick); round.cards = pool.slice(0, Math.max(i, 1)); round.end() }
@@ -25,7 +27,9 @@ export default {
       if (i >= pool.length) pool.push(...shuffle(round.deck).slice(0, 20)) // mehr Karten nachlegen
       const c = pool[i], d = round.dir(c)
       ui.progress(1 - left / SECONDS, `Karte ${i + 1}`)
-      const opts = shuffle([c, ...distractors(round.deck, c, 2, d.field)])
+      const retry = again.has(c.id)
+      // Tempo passt sich an: nach drei schnellen Treffern ähnlichere Antworten, nach zwei Fehlern leichtere
+      const opts = shuffle([c, ...wrongFor(round, c, 2, d.field, round.fastRun >= 3 ? 'up' : round.missRun >= 2 ? 'down' : '')])
       const t0 = performance.now()
       ui.stage.innerHTML = `<div class="glass qcard"><span class="lang">${d.qLang === 'en' ? 'Englisch → Deutsch' : 'Deutsch → Englisch'}</span>${tally(c.id)}<h1 lang="${d.qLang}">${E(d.q)}</h1></div>
        <div class="opts">${opts.map((o, k) => `<button class="opt" data-k="${k}" lang="${d.aLang}">${E(o[d.field])}</button>`).join('')}</div>`
@@ -33,10 +37,12 @@ export default {
       btns.forEach((b, k) => {
         b.onclick = () => {
           if (!alive) return
-          const ok = opts[k] === c, res = round.answer(c, ok, performance.now() - t0)
+          const ok = opts[k] === c, res = round.answer(c, ok, performance.now() - t0, { retry })
           btns.forEach((x, j) => { x.disabled = true; if (opts[j] === c) x.classList.add('ok'); else if (j === k) x.classList.add('bad') })
           ui.combo(round.combo); ui.gain(res.gain, ok ? b : null); ui.say(ok ? 'Richtig' : 'Falsch')
           i++
+          if (!ok && round.prefs.retry && !again.has(c.id)) { again.add(c.id); pool.splice(Math.min(i + 3, pool.length), 0, c) }
+          if (res.instinct) ui.flame?.()
           setTimeout(ask, ok ? 220 : 650)
         }
       })

@@ -50,6 +50,12 @@ export function loadGame (id) {
 
 export function unlocked (g) { return stageIndex() >= stageAt(g.unlock) }
 
+// Spiel des Tages (Tagesauftrag): wechselt täglich unter den freigeschalteten, fertigen Spielen
+export function gameOfDay () {
+  const pool = games.filter(g => g.built && unlocked(g))
+  return pool[Math.floor(Date.parse(today()) / 864e5) % pool.length]
+}
+
 // Spiel der Woche: wechselt montags, nur unter freigeschalteten, fertigen Spielen
 export function gameOfWeek () {
   const pool = games.filter(g => g.built && unlocked(g))

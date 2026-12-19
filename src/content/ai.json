@@ -36,7 +36,7 @@
   "de": "Trainingsdaten",
   "ex": "Garbage in, garbage out: check your training data.",
   "exDe": "Mist rein, Mist raus: Prüf deine Trainingsdaten.",
-  "level": "B1",
+  "level": "A2",
   "register": "work"
  },
  {
@@ -86,7 +86,7 @@
   "de": "skalieren, ausbauen",
   "ex": "Can this setup scale to a million users?",
   "exDe": "Lässt sich dieser Aufbau auf eine Million Nutzer skalieren?",
-  "level": "B1",
+  "level": "B2",
   "register": "work"
  },
  {
@@ -106,7 +106,7 @@
   "de": "Anwendungsfall",
   "ex": "What is the main use case for your product?",
   "exDe": "Was ist der wichtigste Anwendungsfall eures Produkts?",
-  "level": "B1",
+  "level": "B2",
   "register": "work"
  },
  {

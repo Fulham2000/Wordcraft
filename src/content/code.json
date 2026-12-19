@@ -6,7 +6,7 @@
   "de": "Programmfehler",
   "ex": "Who wrote this bug?",
   "exDe": "Wer hat diesen Fehler eingebaut?",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -66,7 +66,7 @@
   "de": "Verzögerung, Antwortzeit",
   "ex": "Users notice latency above 100 milliseconds.",
   "exDe": "Nutzer merken Verzögerungen über 100 Millisekunden.",
-  "level": "C1",
+  "level": "B2",
   "register": "work"
  },
  {
@@ -96,7 +96,7 @@
   "de": "Serverseite, Backend",
   "ex": "The backend handles payments.",
   "exDe": "Die Serverseite kümmert sich um Zahlungen.",
-  "level": "B1",
+  "level": "A2",
   "register": "work"
  },
  {

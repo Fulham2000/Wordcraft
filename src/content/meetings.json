@@ -36,7 +36,7 @@
   "de": "bis Feierabend, bis Ende des Tages",
   "ex": "Can you send it by EOD?",
   "exDe": "Kannst du es bis Feierabend schicken?",
-  "level": "B1",
+  "level": "B2",
   "register": "work"
  },
  {
@@ -46,7 +46,7 @@
   "de": "Tagesordnung",
   "ex": "Please send the agenda before the call.",
   "exDe": "Bitte schick die Tagesordnung vor dem Anruf.",
-  "level": "B1",
+  "level": "A2",
   "register": "formal"
  },
  {
@@ -126,7 +126,7 @@
   "de": "mit freundlichen Grüßen",
   "ex": "Kind regards, Anna",
   "exDe": "Mit freundlichen Grüßen, Anna",
-  "level": "B1",
+  "level": "A2",
   "register": "formal"
  },
  {

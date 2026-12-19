@@ -26,7 +26,7 @@
   "de": "Bauernmarkt, Wochenmarkt",
   "ex": "Meet me at the farmers market on Saturday.",
   "exDe": "Triff mich am Samstag auf dem Wochenmarkt.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -36,7 +36,7 @@
   "de": "Trinkgeld geben",
   "ex": "In the US you tip about twenty percent.",
   "exDe": "In den USA gibt man etwa zwanzig Prozent Trinkgeld.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -46,7 +46,7 @@
   "de": "Nebel",
   "ex": "The fog rolls in every afternoon.",
   "exDe": "Der Nebel zieht jeden Nachmittag herein.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -56,7 +56,7 @@
   "de": "eine Fahrgemeinschaft bilden",
   "ex": "We carpool to the office on Mondays.",
   "exDe": "Montags fahren wir als Fahrgemeinschaft ins Büro.",
-  "level": "B2",
+  "level": "B1",
   "register": "casual"
  },
  {
@@ -66,7 +66,7 @@
   "de": "Mitbewohner, Mitbewohnerin",
   "ex": "I share the apartment with two roommates.",
   "exDe": "Ich teile die Wohnung mit zwei Mitbewohnern.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -86,7 +86,7 @@
   "de": "Wanderweg",
   "ex": "There is a great hiking trail near the bridge.",
   "exDe": "Nahe der Brücke gibt es einen tollen Wanderweg.",
-  "level": "B1",
+  "level": "A2",
   "register": "casual"
  },
  {
@@ -116,7 +116,7 @@
   "de": "Umsatzsteuer (wird an der Kasse addiert)",
   "ex": "The price on the tag does not include sales tax.",
   "exDe": "Der Preis auf dem Etikett enthält keine Umsatzsteuer.",
-  "level": "B2",
+  "level": "B1",
   "register": "casual"
  },
  {
@@ -136,7 +136,7 @@
   "de": "Zwiebellook, Kleidung in Schichten",
   "ex": "Wear layered clothing – the weather changes fast.",
   "exDe": "Zieh dich im Zwiebellook an – das Wetter wechselt schnell.",
-  "level": "B2",
+  "level": "B1",
   "register": "casual"
  },
  {
@@ -146,7 +146,7 @@
   "de": "ausbrennen",
   "ex": "Don't burn out in your first year.",
   "exDe": "Brenn im ersten Jahr nicht aus.",
-  "level": "B2",
+  "level": "B1",
   "register": "casual"
  }
 ]

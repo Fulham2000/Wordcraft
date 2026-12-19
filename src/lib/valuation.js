@@ -15,11 +15,22 @@ export const stages = [
   { id: 'ipo', name: 'IPO', min: 10e9, rate: 20e6, perk: 'IPO Roadshow' }
 ]
 
-export function stageIndex (v = S().valuation) { let i = 0; while (i + 1 < stages.length && v >= stages[i + 1].min) i++; return i }
+export function rawIndex (v = S().valuation) { let i = 0; while (i + 1 < stages.length && v >= stages[i + 1].min) i++; return i }
+// Die eigene Stufe steigt erst, wenn die Abschlussrunde bestanden ist (gate). Bestehende Stände behalten ihre Stufe.
+function gate () { const s = S(); if (!Number.isInteger(s.gate)) s.gate = rawIndex(s.valuation); return s.gate }
+export function stageIndex (v) { return v === undefined ? Math.min(rawIndex(), gate()) : rawIndex(v) }
+// Genug Unternehmenswert für die nächste Stufe, aber die Abschlussrunde steht noch aus
+export const examReady = () => rawIndex() > gate()
+export function passExam () {
+  const s = S(); if (!examReady()) return null
+  s.gate = gate() + 1; award('stage-' + stages[s.gate].id); save()
+  return stages[s.gate]
+}
 export const stage = (v) => stages[stageIndex(v)]
 export const stageAt = id => stages.findIndex(s => s.id === id)
-export function progress (v = S().valuation) {
+export function progress (v) {
   const i = stageIndex(v); if (i === stages.length - 1) return 1
+  if (v === undefined) v = S().valuation
   const a = stages[i].min, b = stages[i + 1].min
   return Math.min(1, Math.max(0, (v - a) / (b - a)))
 }
@@ -39,7 +50,7 @@ export function earn (amount) {
   dayStat().val = s.valuation
   const after = stageIndex()
   if (after > before) { for (let i = before + 1; i <= after; i++) award('stage-' + stages[i].id); return stages[after] }
-  return null
+  return null // die nächste Stufe gibt es erst nach der Abschlussrunde (passExam)
 }
 
 export function money (v) {
@@ -55,7 +66,8 @@ export const trophies = [
   ...stages.map(s => ({ id: 'stage-' + s.id, name: s.name, icon: s.id === 'ipo' ? '🔔' : s.id === 'unicorn' ? '🦄' : '🏆', text: s.id === 'garage' ? 'Gegründet' : 'Funding-Runde ' + s.name + ' erreicht' })),
   { id: 'uptime-7', name: '7 Tage Uptime', icon: '🟢', text: 'Eine Woche ohne Ausfall' },
   { id: 'uptime-30', name: 'Zero Downtime', icon: '⚡', text: '30 Tage am Stück gelernt' },
-  { id: 'kpi', name: 'KPI erreicht', icon: '🎯', text: 'Daily KPI zum ersten Mal geschafft' }
+  { id: 'kpi', name: 'KPI erreicht', icon: '🎯', text: 'Daily KPI zum ersten Mal geschafft' },
+  { id: 'boss', name: 'Due Diligence', icon: '🕵️', text: 'Wochen-Boss besiegt' }
 ]
 export function award (id) {
   const s = S(); if (s.trophies.includes(id)) return false

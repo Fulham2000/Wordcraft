@@ -7,8 +7,8 @@ import { POND, FLAG, SIDE, LANG } from '../content/pond.js'
 import { shuffle } from '../lib/srs.js'
 import { E, icon } from '../lib/dom.js'
 import { speak } from '../lib/feedback.js'
-import { comboMult } from '../lib/valuation.js'
 import { tally } from '../lib/srs.js'
+import { jokerBar, wireJokers, stakeScreen, afterLine } from './flow.js'
 
 const PER = 5
 const ROUNDS = [
@@ -55,8 +55,10 @@ export function buildQuestions () {
   const lvl = (k, l) => shuffle(POND.filter(p => p.kind === k && p.lvl === l))
   const r1 = lvl('pair', 1).slice(0, PER).map(p => meaning(p, 0))
   const r2 = lvl('pair', 2).slice(0, PER).map((p, i) => (i < 2 ? meaning(p, 1) : swap(p, 1)))
-  const p3 = lvl('pair', 3)
-  const r3 = [special(lvl('false', 3)[0], 2), special(lvl('slang', 3)[0], 2), spell(lvl('spell', 3)[0], 2), meaning(p3[0], 2), swap(p3[1], 2)]
+  const ff = lvl('false', 3)[0]
+  // kein Paar, das dieselben Wörter wie der „falsche Freund“ dieser Runde abfragt (z. B. ground floor / first floor)
+  const p3 = lvl('pair', 3).filter(p => p.uk !== ff.uk && p.us !== ff.word && p.uk !== ff.word)
+  const r3 = [special(ff, 2), special(lvl('slang', 3)[0], 2), spell(lvl('spell', 3)[0], 2), meaning(p3[0], 2), swap(p3[1], 2)]
   return [...shuffle(r1), ...shuffle(r2), ...shuffle(r3)].map((q, i) => ({
     ...q, i,
     // Karte für Lernsystem und Ergebnisliste
@@ -104,6 +106,9 @@ export default {
       if (i >= qs.length) return round.end()
       const q = qs[i], r = q.round, nInRound = i - r * PER + 1
       ui.progress(i / qs.length, `Frage ${i + 1} von ${qs.length}`)
+      // Letzte Frage: Finale mit Einsatz
+      if (i === qs.length - 1 && !round.final && round.score >= 200) return stakeScreen(ui, round, ask)
+      const final = !!round.final && round.final.ok === null
       const t0 = performance.now()
       stage.innerHTML = `<div class="pondTop mono"><span>Runde ${r + 1}/${ROUNDS.length} · ${E(ROUNDS[r].name)}</span><span>Frage ${nInRound}/${PER} · <b class="num" id="pondScore">${fmt(round.score)}</b> Pkt</span></div>
        <div class="pcard" data-side="${q.side}">
@@ -113,22 +118,25 @@ export default {
         <div class="foot"><span>${E(q.prompt)}</span>${q.wordLang === 'de' ? '' : `<button class="spk" data-pond-say aria-label="Aussprache anhören">${icon('sound')}</button>`}</div>
        </div>
        <div class="opts abc">${q.options.map((o, k) => `<button class="opt" data-k="${k}"><i aria-hidden="true">${'ABC'[k]}</i><span lang="${q.optLang}">${E(o)}</span></button>`).join('')}</div>
-       <div class="pondEx glass" hidden aria-live="polite"></div>`
+       ${final ? '' : jokerBar(round, { fifty: true, sentence: false })}<div class="pondEx glass" hidden aria-live="polite"></div>`
       stage.querySelector('[data-pond-say]')?.addEventListener('click', () => speak(q.word, q.wordLang))
       const btns = [...stage.querySelectorAll('.opt')], box = stage.querySelector('.pondEx')
+      const usedJoker = wireJokers(stage, round, { onFifty: () => { const k = q.options.findIndex(o => o !== q.correct); btns[k].disabled = true; btns[k].classList.add('dim') } })
       btns.forEach((b, k) => {
         b.onclick = () => {
           if (!alive || b.disabled) return
           const ms = performance.now() - t0, ok = q.options[k] === q.correct
-          const res = round.answer(q.card, ok, ms)
+          const res = round.answer(q.card, ok, ms, { joker: usedJoker() })
+          stage.querySelector('.jokers')?.remove()
           let bonus = 0
           if (ok && !round.ended) { bonus = LEVEL_BONUS[r] + (ms < FAST_MS ? FAST_BONUS : 0); round.score += bonus; perRound[r]++ }
+          const stake = final ? round.settleStake(ok) : 0
           btns.forEach((x, j) => { x.disabled = true; if (q.options[j] === q.correct) x.classList.add('ok'); else if (j === k) x.classList.add('bad'); else x.classList.add('dim') })
           ui.combo(round.combo); ui.gain(res.gain, ok ? b : null)
           ui.say(ok ? 'Richtig' : `Falsch. Richtig ist ${q.correct}`)
           stage.querySelector('#pondScore').textContent = fmt(round.score)
-          const pts = ok ? `+${fmt(Math.round(100 * comboMult(round.combo)) + bonus)} Pkt${ms < FAST_MS ? ' · schnell!' : ''}` : 'Kombo weg'
-          box.innerHTML = `<div class="head"><b class="${ok ? 'okT' : 'badT'}">${ok ? 'Richtig' : 'Daneben'}</b><span class="mono">${pts}</span></div>${explain(q)}
+          const pts = ok ? `+${fmt((res.pts || 0) + bonus)} Pkt${ms < FAST_MS ? ' · schnell!' : ''}` : 'Kombo weg'
+          box.innerHTML = `<div class="head"><b class="${ok ? 'okT' : 'badT'}">${ok ? 'Richtig' : 'Daneben'}</b><span class="mono">${pts}</span></div>${afterLine(res, { stake })}${explain(q)}
             <button class="btn primary full" data-next>${i + 1 >= qs.length ? 'Ergebnis' : (i + 1) % PER === 0 ? 'Runde abschließen' : 'Weiter'}</button>`
           box.hidden = false
           const next = box.querySelector('[data-next]')

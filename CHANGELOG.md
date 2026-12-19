@@ -1,5 +1,20 @@
 # Changelog
 
+## 19.12.2026 – Neuer Spielablauf
+- Fehler kommen in derselben Runde zurück: drei Fragen später, mit anderer falscher Antwort und halben Punkten (Pitch Duel, Speed Run, Quiz).
+- Schwierigkeit passt sich an: nach drei schnellen Treffern eine schwerere Karte mit ähnlicheren Antworten, nach zwei Fehlern eine leichtere.
+- Joker, einer pro Runde: Beispielsatz mit Lücke oder 50:50 (bei drei Antworten). Kostet den Kombo-Bonus der Frage, nicht die Serie.
+- Finalfrage mit Einsatz: 10, 25 oder 50 % der Rundenpunkte (Pitch Duel, Quiz, Across the Pond).
+- Ergebnisseite mit nächstem Schritt („Fehler wiederholen“, „Nächste Stufe: schwerer“, Abschlussrunde) und „Morgen fällig“.
+- Tagesauftrag in drei Schritten statt Daily Standup: Wiederholen, Spiel des Tages, Bonusfrage (5× Valuation).
+- Funding-Stufen als Kapitel: Die nächste Stufe gibt es erst nach der Abschlussrunde (10 Fragen, 8 müssen sitzen). Bestehende Stände behalten ihre Stufe.
+- Wochen-Boss „Due Diligence“ am Sonntag: die zehn Karten mit dem längsten Zögern oder den meisten Fehlern; Sieg bringt eine Trophäe und hebt die Karten eine Stufe.
+- Serie mit Puffer sichtbar: „Bridge Round frei“ oder „benutzt“ im Tagesauftrag.
+- Bauchgefühl-Bonus: richtig in unter 0,8 Sekunden gibt +25 Punkte; „Instinkt-Treffer“ im Ergebnis.
+- Schwierigkeitsgrade neu eingestuft: 40 Karten geändert, erstmals 18 Karten auf A2 (jetzt A2 18, B1 31, B2 74, C1 27).
+- Across the Pond: kein doppeltes Thema mehr in Runde 3 (ground floor / first floor).
+- Store-Unterlagen für Pitchword neu (store/APPSTORE.md), Screenshots 6,9″ und 6,5″, Skript für die Anbieterangaben.
+
 ## 19.12.2026 – Across the Pond, sechs Stile, App-Symbole
 - Name: überall „Pitchword“ statt „Wordcraft“ in den sichtbaren Texten.
 - Zurückwischen vom linken Rand beendet die Runde (mit Rückfrage) oder führt von der Ergebnisseite nach Hause. Classic hat einen Weg zurück zum neuen Pitchword.
