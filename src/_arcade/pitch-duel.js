@@ -1,9 +1,9 @@
 // Pitch Duel – zwei Bedeutungen, eine stimmt. Antippen oder die Karte zur richtigen Seite wischen.
 // Wird auch für Daily Standup und Review Queue genutzt.
-import { distractors, shuffle } from '../core/srs.js'
-import { S } from '../core/store.js'
-import { speak } from '../core/feedback.js'
-import { E } from '../ui/dom.js'
+import { distractors, shuffle } from '../lib/srs.js'
+import { S } from '../lib/store.js'
+import { speak } from '../lib/feedback.js'
+import { E } from '../lib/dom.js'
 
 let alive = false
 export default {

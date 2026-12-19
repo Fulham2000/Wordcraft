@@ -1,9 +1,9 @@
 // Pitchword – gemeinsame Runde für alle Spiele: Lernsystem, Valuation, Kombos, Haptik, Töne, Rekorde.
 // Ein Spiel kümmert sich nur um seine Darstellung und meldet jede Antwort über round.answer().
-import { S, save, dayStat, today } from '../core/store.js'
-import { record, isNew } from '../core/srs.js'
-import { gainFor, earn, comboMult, money, checkDaily } from '../core/valuation.js'
-import { haptic, sound, speak } from '../core/feedback.js'
+import { S, save, dayStat, today } from '../lib/store.js'
+import { record, isNew } from '../lib/srs.js'
+import { gainFor, earn, comboMult, money, checkDaily } from '../lib/valuation.js'
+import { haptic, sound, speak } from '../lib/feedback.js'
 
 export function createRound ({ game, deck, cards, boost = 1, title, onEnd }) {
   const prefs = S().prefs

@@ -1,7 +1,7 @@
 // Merge Conflict – vier Paare pro Board: links die Frage, rechts die Bedeutung. Erst links, dann rechts antippen (oder umgekehrt).
 // Jede Karte zählt einmal pro Runde für das Lernsystem: der erste Versuch entscheidet.
-import { shuffle, pick } from '../core/srs.js'
-import { E } from '../ui/dom.js'
+import { shuffle, pick } from '../lib/srs.js'
+import { E } from '../lib/dom.js'
 
 const PER_BOARD = 4
 let alive = false

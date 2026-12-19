@@ -1,6 +1,6 @@
 // Speed Run – 60 Sekunden, drei Antworten pro Karte, sofort weiter. Kombos zählen doppelt und dreifach.
-import { pick, distractors, shuffle } from '../core/srs.js'
-import { E } from '../ui/dom.js'
+import { pick, distractors, shuffle } from '../lib/srs.js'
+import { E } from '../lib/dom.js'
 
 const SECONDS = 60
 let alive = false, tick = null

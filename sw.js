@@ -1,11 +1,7 @@
 // Pitchword – Service Worker für die Webversion (Offline). Die iPhone-App braucht ihn nicht.
-const C='pitchword-4';
-const core=['/','/index.html','/manifest.webmanifest','/src/app.js','/src/core/store.js','/src/core/srs.js','/src/core/valuation.js','/src/core/feedback.js','/src/core/legal.js',
- '/src/ui/tokens.css','/src/ui/app.css','/src/ui/dom.js','/src/ui/home.js','/src/ui/pages.js','/src/ui/play.js',
- '/src/games/registry.js','/src/games/_engine.js','/src/games/pitch-duel.js','/src/games/merge-conflict.js','/src/games/speed-run.js',
- '/src/content/categories.js','/src/content/ai.json','/src/content/biz.json','/src/content/growth.json','/src/content/slang.json','/src/content/product.json',
- '/src/content/code.json','/src/content/robots.json','/src/content/meetings.json','/src/content/money.json','/src/content/bay.json',
- '/src/img/pw-founder.webp','/src/img/pw-robot.webp','/privacy.html','/pw-icon-180.png','/pw-icon-192.png','/pw-icon-512.png'];
+const C='pitchword-5';
+const core=['/','/index.html','/manifest.webmanifest','/src/_analytics/portfolio.js','/src/_arcade/engine.js','/src/_arcade/library.js','/src/_arcade/merge-conflict.js','/src/_arcade/pitch-duel.js','/src/_arcade/play.js','/src/_arcade/registry.js','/src/_arcade/speed-run.js','/src/_core/dashboard.js','/src/_sys/legal.js','/src/_sys/settings.js','/src/app.js','/src/content/ai.json','/src/content/bay.json','/src/content/biz.json','/src/content/categories.js','/src/content/code.json','/src/content/growth.json','/src/content/meetings.json','/src/content/money.json','/src/content/product.json','/src/content/robots.json','/src/content/slang.json','/src/img/pw-founder.webp','/src/img/pw-robot.webp','/src/lib/dom.js','/src/lib/feedback.js','/src/lib/srs.js','/src/lib/store.js','/src/lib/valuation.js','/src/styles/app.css','/src/styles/tokens.css',
+ '/privacy.html','/pw-icon-180.png','/pw-icon-192.png','/pw-icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(core.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if((key.startsWith('wordcraft-springs-')||key.startsWith('pitchword-'))&&key!==C)await caches.delete(key);await self.clients.claim()})()));
 // Netz zuerst, bei Ausfall aus dem Cache (Query wie ?v=1 wird für den Abgleich ignoriert)

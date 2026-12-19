@@ -1,3 +1,6 @@
+import { stageIndex, stageAt } from '../lib/valuation.js'
+import { today, weekKey } from '../lib/store.js'
+
 // Pitchword – die 20 Spiele. built: Modul ist fertig (Phase 1: drei Starterspiele).
 // group: build (Bedeutung), ship (Tempo), scale (Kontext), exit (Boss und Spezial)
 export const groups = [
@@ -42,4 +45,13 @@ export const perkLabel = st => games.some(g => g.unlock === st.id && available(g
 // Spielmodule werden erst beim Start geladen
 export function loadGame (id) {
   return import(`./${id}.js`).then(m => m.default)
+}
+
+export function unlocked (g) { return stageIndex() >= stageAt(g.unlock) }
+
+// Spiel der Woche: wechselt montags, nur unter freigeschalteten, fertigen Spielen
+export function gameOfWeek () {
+  const pool = games.filter(g => g.built && unlocked(g))
+  const n = Math.floor(Date.parse(weekKey(today())) / 6048e5)
+  return pool[((n % pool.length) + pool.length) % pool.length]
 }

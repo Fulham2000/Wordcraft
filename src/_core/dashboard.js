@@ -1,22 +1,15 @@
 // Pitchword – Startseite: Funding-Leiste, Daily Standup, Review Queue und alle 20 Spiele im Raster
-import { S, today, weekKey } from '../core/store.js'
-import { stage, stages, stageIndex, stageAt, progress, money } from '../core/valuation.js'
-import { haptic, speak } from '../core/feedback.js'
+import { S, today, weekKey } from '../lib/store.js'
+import { stage, stages, stageIndex, stageAt, progress, money } from '../lib/valuation.js'
+import { haptic, speak } from '../lib/feedback.js'
 import { loadDeck } from '../content/categories.js'
-import { groups, games, gameById, shownGames, perkLabel } from '../games/registry.js'
-import { E, toast, sheet } from './dom.js'
+import { groups, gameById, shownGames, perkLabel, unlocked, gameOfWeek } from '../_arcade/registry.js'
+import { E, toast, sheet } from '../lib/dom.js'
 import { play } from '../app.js'
 
 const medalIcon = m => ['', '🥉', '🥈', '🥇'][m] || ''
 
-export function unlocked (g) { return stageIndex() >= stageAt(g.unlock) }
 
-// Spiel der Woche: wechselt montags, nur unter freigeschalteten, fertigen Spielen
-export function gameOfWeek () {
-  const pool = games.filter(g => g.built && unlocked(g))
-  const n = Math.floor(Date.parse(weekKey(today())) / 6048e5)
-  return pool[((n % pool.length) + pool.length) % pool.length]
-}
 
 function dueNow () {
   const day = today(); let n = 0

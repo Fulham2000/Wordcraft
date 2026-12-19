@@ -1,7 +1,7 @@
 // Pitchword – Einstieg: Look, Kopfzeile, Tab-Leiste und Seitenwechsel
-import { S, save, uptime, migrateCards, dropLegacy } from './core/store.js'
-import { money, checkDaily } from './core/valuation.js'
-import { icon, E } from './ui/dom.js'
+import { S, save, uptime, migrateCards, dropLegacy } from './lib/store.js'
+import { money, checkDaily } from './lib/valuation.js'
+import { icon, E } from './lib/dom.js'
 import { loadDeck } from './content/categories.js'
 
 export const app = { page: 'home' }
@@ -28,10 +28,10 @@ function renderNav () {
 }
 
 const pages = {
-  home: () => import('./ui/home.js').then(m => m.home(main)),
-  games: () => import('./ui/pages.js').then(m => m.gamesPage(main)),
-  portfolio: () => import('./ui/pages.js').then(m => m.portfolio(main)),
-  options: () => import('./ui/pages.js').then(m => m.options(main))
+  home: () => import('./_core/dashboard.js').then(m => m.home(main)),
+  games: () => import('./_arcade/library.js').then(m => m.gamesPage(main)),
+  portfolio: () => import('./_analytics/portfolio.js').then(m => m.portfolio(main)),
+  options: () => import('./_sys/settings.js').then(m => m.options(main))
 }
 
 export async function show (page = 'home') {
@@ -47,7 +47,7 @@ export async function show (page = 'home') {
 // Spielstart im Fokusmodus (ohne Kopf und Tab-Leiste)
 export async function play (gameId, opts = {}) {
   document.body.classList.add('focus')
-  const { startGame } = await import('./ui/play.js')
+  const { startGame } = await import('./_arcade/play.js')
   await startGame(main, gameId, opts)
 }
 
