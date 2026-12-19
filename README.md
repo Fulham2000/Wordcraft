@@ -1,10 +1,14 @@
-# Wordcraft · Palm Springs
+# Wordcraft – Englisch-Vokabeln
 
 [App öffnen](https://vokabel-lernstudio.vercel.app/)
 
 Statische Englisch–Deutsch-App. Lokal mit python3 -m http.server starten. Die neue Oberfläche verwendet springs.js, springs.css und scene.svg. engine.js verwaltet den bisherigen Wortschatz und den lokalen Speicher vokabel-v1. Über Optionen → App ist die klassische Oberfläche erreichbar. PDF.js liegt unter vendor mit eigener Lizenz.
 
 Version: steht in springs.js (appVersion) und wird unter Optionen in jedem Reiter rechts unten angezeigt; bei jedem Update erhöhen und den Cache-Namen in sw.js hochzählen.
+
+Android: Wordcraft erscheint ausschließlich als Android-App (Capacitor, Paket com.wordcraft.vokabeln). npm ci und npm run android:sync, dann npm run android:open. Jeder Push baut auf GitHub eine Debug-APK und ein App-Bundle. Store-Unterlagen, Signatur und Prüfliste: store/android/PLAYSTORE.md. In der App gibt es keinen Service Worker und keinen Zugang zu Classic.
+
+Version 5.2 (19.12.2026): Sprachniveau A2, B1, B2, C1 über den Turnieren im Playground (Karten je Viertel der Schwierigkeit, ab B2 ähnlichere falsche Antworten, Fehler und Tempo je Stufe, Sieg 100/125/150/200 XP; gespeichert unter wordcraft-cups-level-v1 und Teil der Sicherung). Neuer Bereich Rechtliches & Hilfe in den Optionen, Datenschutzseite privacy.html.
 
 Version 5.1 (18.12.2026): Optionen im Aufbau von Chufflet – Kennzeile „Einstellungen“, vier Reiter (Look, Lernen, Töne, Daten), Live-Vorschau, Karten mit Auswahl-Leisten und Schaltern, Maskottchen als Raster, Version rechts unten. Alle Einstellungen und Speicher-Schlüssel bleiben gleich.
 
