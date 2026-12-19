@@ -1,0 +1,152 @@
+[
+ {
+  "id": "bay-001",
+  "cat": "bay",
+  "en": "commute",
+  "de": "Pendelweg, Arbeitsweg",
+  "ex": "My commute takes an hour each way.",
+  "exDe": "Mein Arbeitsweg dauert pro Strecke eine Stunde.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "bay-002",
+  "cat": "bay",
+  "en": "rent hike",
+  "de": "Mieterhöhung",
+  "ex": "Another rent hike – I might move.",
+  "exDe": "Schon wieder eine Mieterhöhung – vielleicht ziehe ich um.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "bay-003",
+  "cat": "bay",
+  "en": "farmers market",
+  "de": "Bauernmarkt, Wochenmarkt",
+  "ex": "Meet me at the farmers market on Saturday.",
+  "exDe": "Triff mich am Samstag auf dem Wochenmarkt.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "bay-004",
+  "cat": "bay",
+  "en": "to tip",
+  "de": "Trinkgeld geben",
+  "ex": "In the US you tip about twenty percent.",
+  "exDe": "In den USA gibt man etwa zwanzig Prozent Trinkgeld.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "bay-005",
+  "cat": "bay",
+  "en": "fog",
+  "de": "Nebel",
+  "ex": "The fog rolls in every afternoon.",
+  "exDe": "Der Nebel zieht jeden Nachmittag herein.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "bay-006",
+  "cat": "bay",
+  "en": "to carpool",
+  "de": "eine Fahrgemeinschaft bilden",
+  "ex": "We carpool to the office on Mondays.",
+  "exDe": "Montags fahren wir als Fahrgemeinschaft ins Büro.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "bay-007",
+  "cat": "bay",
+  "en": "roommate",
+  "de": "Mitbewohner, Mitbewohnerin",
+  "ex": "I share the flat with two roommates.",
+  "exDe": "Ich teile die Wohnung mit zwei Mitbewohnern.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "bay-008",
+  "cat": "bay",
+  "en": "to grab coffee",
+  "de": "auf einen Kaffee gehen",
+  "ex": "Want to grab coffee later?",
+  "exDe": "Wollen wir später auf einen Kaffee gehen?",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "bay-009",
+  "cat": "bay",
+  "en": "hiking trail",
+  "de": "Wanderweg",
+  "ex": "There is a great hiking trail near the bridge.",
+  "exDe": "Nahe der Brücke gibt es einen tollen Wanderweg.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "bay-010",
+  "cat": "bay",
+  "en": "to be swamped",
+  "de": "völlig überlastet sein",
+  "ex": "Sorry, I'm swamped this week.",
+  "exDe": "Sorry, ich bin diese Woche völlig überlastet.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "bay-011",
+  "cat": "bay",
+  "en": "potluck",
+  "de": "Essen, zu dem jeder etwas mitbringt",
+  "ex": "Bring a salad to the potluck.",
+  "exDe": "Bring einen Salat zum Mitbring-Essen mit.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "bay-012",
+  "cat": "bay",
+  "en": "sales tax",
+  "de": "Umsatzsteuer (wird an der Kasse addiert)",
+  "ex": "The price on the tag does not include sales tax.",
+  "exDe": "Der Preis auf dem Etikett enthält keine Umsatzsteuer.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "bay-013",
+  "cat": "bay",
+  "en": "to grocery shop",
+  "de": "Lebensmittel einkaufen",
+  "ex": "I grocery shop on Sunday mornings.",
+  "exDe": "Ich kaufe sonntagmorgens Lebensmittel ein.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "bay-014",
+  "cat": "bay",
+  "en": "layered clothing",
+  "de": "Zwiebellook, Kleidung in Schichten",
+  "ex": "Wear layered clothing – the weather changes fast.",
+  "exDe": "Zieh dich im Zwiebellook an – das Wetter wechselt schnell.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "bay-015",
+  "cat": "bay",
+  "en": "to burn out",
+  "de": "ausbrennen",
+  "ex": "Don't burn out in your first year.",
+  "exDe": "Brenn im ersten Jahr nicht aus.",
+  "level": "B2",
+  "register": "casual"
+ }
+]

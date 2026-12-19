@@ -1,0 +1,152 @@
+[
+ {
+  "id": "ai-001",
+  "cat": "ai",
+  "en": "inference",
+  "de": "Inferenz (Anwendung eines trainierten Modells)",
+  "ex": "Inference costs dropped after we switched models.",
+  "exDe": "Die Inferenzkosten sanken nach dem Modellwechsel.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "ai-002",
+  "cat": "ai",
+  "en": "to fine-tune",
+  "de": "feinabstimmen, nachtrainieren",
+  "ex": "We fine-tuned the model on support tickets.",
+  "exDe": "Wir haben das Modell mit Support-Tickets nachtrainiert.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "ai-003",
+  "cat": "ai",
+  "en": "hallucination",
+  "de": "Halluzination (erfundene KI-Antwort)",
+  "ex": "The chatbot cited a law that does not exist – a classic hallucination.",
+  "exDe": "Der Chatbot zitierte ein Gesetz, das es nicht gibt – eine klassische Halluzination.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "ai-004",
+  "cat": "ai",
+  "en": "training data",
+  "de": "Trainingsdaten",
+  "ex": "Garbage in, garbage out: check your training data.",
+  "exDe": "Mist rein, Mist raus: Prüf deine Trainingsdaten.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "ai-005",
+  "cat": "ai",
+  "en": "edge case",
+  "de": "Grenzfall, Sonderfall",
+  "ex": "The demo broke on an edge case nobody tested.",
+  "exDe": "Die Demo scheiterte an einem Sonderfall, den niemand getestet hatte.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "ai-006",
+  "cat": "ai",
+  "en": "prompt",
+  "de": "Eingabe, Anweisung an eine KI",
+  "ex": "Rewrite the prompt and ask for bullet points.",
+  "exDe": "Schreib die Eingabe um und bitte um Stichpunkte.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "ai-007",
+  "cat": "ai",
+  "en": "benchmark",
+  "de": "Vergleichstest, Maßstab",
+  "ex": "Our model beats the benchmark by three points.",
+  "exDe": "Unser Modell schlägt den Vergleichstest um drei Punkte.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "ai-008",
+  "cat": "ai",
+  "en": "bias",
+  "de": "Verzerrung, Voreingenommenheit",
+  "ex": "The hiring tool showed a clear gender bias.",
+  "exDe": "Das Einstellungstool zeigte eine deutliche Verzerrung nach Geschlecht.",
+  "level": "B2",
+  "register": "formal"
+ },
+ {
+  "id": "ai-009",
+  "cat": "ai",
+  "en": "to scale",
+  "de": "skalieren, ausbauen",
+  "ex": "Can this setup scale to a million users?",
+  "exDe": "Lässt sich dieser Aufbau auf eine Million Nutzer skalieren?",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "ai-010",
+  "cat": "ai",
+  "en": "neural network",
+  "de": "neuronales Netz",
+  "ex": "A neural network learns patterns from examples.",
+  "exDe": "Ein neuronales Netz lernt Muster aus Beispielen.",
+  "level": "B2",
+  "register": "formal"
+ },
+ {
+  "id": "ai-011",
+  "cat": "ai",
+  "en": "use case",
+  "de": "Anwendungsfall",
+  "ex": "What is the main use case for your product?",
+  "exDe": "Was ist der wichtigste Anwendungsfall eures Produkts?",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "ai-012",
+  "cat": "ai",
+  "en": "to automate",
+  "de": "automatisieren",
+  "ex": "We automated the boring parts of onboarding.",
+  "exDe": "Wir haben die langweiligen Teile des Onboardings automatisiert.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "ai-013",
+  "cat": "ai",
+  "en": "compute",
+  "de": "Rechenleistung",
+  "ex": "Most of our budget goes into compute.",
+  "exDe": "Der Großteil unseres Budgets geht in Rechenleistung.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "ai-014",
+  "cat": "ai",
+  "en": "guardrails",
+  "de": "Schutzvorkehrungen, Leitplanken",
+  "ex": "Add guardrails before the bot talks to customers.",
+  "exDe": "Bau Schutzvorkehrungen ein, bevor der Bot mit Kunden spricht.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "ai-015",
+  "cat": "ai",
+  "en": "open-source",
+  "de": "quelloffen",
+  "ex": "They released the model as open-source.",
+  "exDe": "Sie haben das Modell quelloffen veröffentlicht.",
+  "level": "B1",
+  "register": "work"
+ }
+]

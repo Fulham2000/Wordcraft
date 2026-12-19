@@ -1,10 +1,10 @@
 {
-  "name": "Wordcraft – Englisch-Vokabeln",
-  "short_name": "Wordcraft",
+  "name": "Pitchword – Englisch für Tech und Startups",
+  "short_name": "Pitchword",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#F4F1EA",
-  "background_color": "#F4F1EA",
+  "theme_color": "#0B0D12",
+  "background_color": "#0B0D12",
   "icons": [
     {
       "src": "/mascot-192.png",

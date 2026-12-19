@@ -1,0 +1,152 @@
+[
+ {
+  "id": "meetings-001",
+  "cat": "meetings",
+  "en": "to circle back",
+  "de": "später darauf zurückkommen",
+  "ex": "Let's circle back to this next week.",
+  "exDe": "Lass uns nächste Woche darauf zurückkommen.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "meetings-002",
+  "cat": "meetings",
+  "en": "to loop in",
+  "de": "einbeziehen, in den Verteiler nehmen",
+  "ex": "I'll loop in our designer.",
+  "exDe": "Ich nehme unsere Designerin dazu.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "meetings-003",
+  "cat": "meetings",
+  "en": "action item",
+  "de": "Aufgabe aus einem Meeting, To-do",
+  "ex": "Who owns this action item?",
+  "exDe": "Wer ist für diese Aufgabe zuständig?",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "meetings-004",
+  "cat": "meetings",
+  "en": "EOD (end of day)",
+  "de": "bis Feierabend, bis Ende des Tages",
+  "ex": "Can you send it by EOD?",
+  "exDe": "Kannst du es bis Feierabend schicken?",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "meetings-005",
+  "cat": "meetings",
+  "en": "agenda",
+  "de": "Tagesordnung",
+  "ex": "Please send the agenda before the call.",
+  "exDe": "Bitte schick die Tagesordnung vor dem Anruf.",
+  "level": "B1",
+  "register": "formal"
+ },
+ {
+  "id": "meetings-006",
+  "cat": "meetings",
+  "en": "to reschedule",
+  "de": "verschieben, neu ansetzen",
+  "ex": "Can we reschedule to Thursday?",
+  "exDe": "Können wir auf Donnerstag verschieben?",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "meetings-007",
+  "cat": "meetings",
+  "en": "heads-up",
+  "de": "Vorwarnung, kurzer Hinweis",
+  "ex": "Just a heads-up: the client is coming at ten.",
+  "exDe": "Nur als Hinweis: Der Kunde kommt um zehn.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "meetings-008",
+  "cat": "meetings",
+  "en": "follow-up",
+  "de": "Nachfassen, Folgetermin",
+  "ex": "I'll send a follow-up email.",
+  "exDe": "Ich schicke eine E-Mail zum Nachfassen.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "meetings-009",
+  "cat": "meetings",
+  "en": "to sync",
+  "de": "sich abstimmen",
+  "ex": "Quick sync at three?",
+  "exDe": "Kurz abstimmen um drei?",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "meetings-010",
+  "cat": "meetings",
+  "en": "takeaway",
+  "de": "wichtigste Erkenntnis",
+  "ex": "The key takeaway: we need more data.",
+  "exDe": "Die wichtigste Erkenntnis: Wir brauchen mehr Daten.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "meetings-011",
+  "cat": "meetings",
+  "en": "out of office",
+  "de": "abwesend, nicht im Büro",
+  "ex": "I'm out of office until Monday.",
+  "exDe": "Ich bin bis Montag nicht im Büro.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "meetings-012",
+  "cat": "meetings",
+  "en": "to wrap up",
+  "de": "zum Abschluss bringen",
+  "ex": "Let's wrap up – we're over time.",
+  "exDe": "Lass uns zum Ende kommen – wir haben überzogen.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "meetings-013",
+  "cat": "meetings",
+  "en": "kind regards",
+  "de": "mit freundlichen Grüßen",
+  "ex": "Kind regards, Anna",
+  "exDe": "Mit freundlichen Grüßen, Anna",
+  "level": "B1",
+  "register": "formal"
+ },
+ {
+  "id": "meetings-014",
+  "cat": "meetings",
+  "en": "to cc",
+  "de": "in Kopie setzen",
+  "ex": "Please cc me on that email.",
+  "exDe": "Bitte setz mich bei dieser E-Mail in Kopie.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "meetings-015",
+  "cat": "meetings",
+  "en": "offline",
+  "de": "außerhalb des Meetings, persönlich unter vier Augen",
+  "ex": "Let's take this offline.",
+  "exDe": "Lass uns das außerhalb des Meetings klären.",
+  "level": "C1",
+  "register": "work"
+ }
+]

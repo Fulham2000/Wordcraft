@@ -1,0 +1,152 @@
+[
+ {
+  "id": "product-001",
+  "cat": "product",
+  "en": "MVP (minimum viable product)",
+  "de": "erste, minimal funktionsfähige Produktversion",
+  "ex": "Our MVP was just a form and a spreadsheet.",
+  "exDe": "Unsere erste Version war nur ein Formular und eine Tabelle.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "product-002",
+  "cat": "product",
+  "en": "user story",
+  "de": "Nutzergeschichte (Anforderung aus Nutzersicht)",
+  "ex": "Write a user story for the login flow.",
+  "exDe": "Schreib eine Nutzergeschichte für die Anmeldung.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "product-003",
+  "cat": "product",
+  "en": "A/B test",
+  "de": "A/B-Test (Vergleich zweier Varianten)",
+  "ex": "The A/B test showed a clear winner.",
+  "exDe": "Der A/B-Test zeigte einen klaren Sieger.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "product-004",
+  "cat": "product",
+  "en": "wireframe",
+  "de": "Drahtgittermodell, grober Entwurf",
+  "ex": "Sketch a wireframe before you design.",
+  "exDe": "Skizziere ein Drahtgittermodell, bevor du gestaltest.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "product-005",
+  "cat": "product",
+  "en": "feedback loop",
+  "de": "Rückkopplungsschleife",
+  "ex": "Short feedback loops make better products.",
+  "exDe": "Kurze Rückkopplungsschleifen machen bessere Produkte.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "product-006",
+  "cat": "product",
+  "en": "pain point",
+  "de": "Schwachstelle, Problem des Kunden",
+  "ex": "Find the pain point and solve it.",
+  "exDe": "Finde das Problem des Kunden und löse es.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "product-007",
+  "cat": "product",
+  "en": "roadmap",
+  "de": "Fahrplan, Produktplan",
+  "ex": "Dark mode is on the roadmap for spring.",
+  "exDe": "Der Dunkelmodus steht für das Frühjahr im Produktplan.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "product-008",
+  "cat": "product",
+  "en": "feature request",
+  "de": "Funktionswunsch",
+  "ex": "We got fifty feature requests this week.",
+  "exDe": "Wir haben diese Woche fünfzig Funktionswünsche bekommen.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "product-009",
+  "cat": "product",
+  "en": "user-friendly",
+  "de": "benutzerfreundlich",
+  "ex": "The settings page is not very user-friendly.",
+  "exDe": "Die Einstellungsseite ist nicht sehr benutzerfreundlich.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "product-010",
+  "cat": "product",
+  "en": "to iterate",
+  "de": "schrittweise verbessern",
+  "ex": "Launch early and iterate.",
+  "exDe": "Früh veröffentlichen und schrittweise verbessern.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "product-011",
+  "cat": "product",
+  "en": "prototype",
+  "de": "Prototyp, Versuchsmodell",
+  "ex": "Users tested the paper prototype.",
+  "exDe": "Nutzer haben den Papier-Prototyp getestet.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "product-012",
+  "cat": "product",
+  "en": "product-market fit",
+  "de": "Passung von Produkt und Markt",
+  "ex": "We haven't found product-market fit yet.",
+  "exDe": "Wir haben die Passung von Produkt und Markt noch nicht gefunden.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "product-013",
+  "cat": "product",
+  "en": "to sunset",
+  "de": "auslaufen lassen, einstellen",
+  "ex": "We're sunsetting the old app in June.",
+  "exDe": "Wir stellen die alte App im Juni ein.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "product-014",
+  "cat": "product",
+  "en": "accessibility",
+  "de": "Barrierefreiheit",
+  "ex": "Accessibility is not optional.",
+  "exDe": "Barrierefreiheit ist nicht optional.",
+  "level": "B2",
+  "register": "formal"
+ },
+ {
+  "id": "product-015",
+  "cat": "product",
+  "en": "dark mode",
+  "de": "Dunkelmodus",
+  "ex": "Users asked for a dark mode for months.",
+  "exDe": "Nutzer haben monatelang nach einem Dunkelmodus gefragt.",
+  "level": "B1",
+  "register": "casual"
+ }
+]

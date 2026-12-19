@@ -1,0 +1,152 @@
+[
+ {
+  "id": "biz-001",
+  "cat": "biz",
+  "en": "runway",
+  "de": "finanzieller Spielraum (Zeit bis das Geld ausgeht)",
+  "ex": "We have fourteen months of runway.",
+  "exDe": "Unser Geld reicht noch vierzehn Monate.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "biz-002",
+  "cat": "biz",
+  "en": "burn rate",
+  "de": "monatlicher Geldverbrauch",
+  "ex": "Cut the burn rate or raise more money.",
+  "exDe": "Senk den monatlichen Geldverbrauch oder sammle mehr Geld ein.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "biz-003",
+  "cat": "biz",
+  "en": "cap table",
+  "de": "Gesellschafterliste (wer wie viele Anteile hält)",
+  "ex": "Investors always ask for the cap table first.",
+  "exDe": "Investoren fragen immer zuerst nach der Gesellschafterliste.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "biz-004",
+  "cat": "biz",
+  "en": "to go public",
+  "de": "an die Börse gehen",
+  "ex": "The company plans to go public next year.",
+  "exDe": "Das Unternehmen will nächstes Jahr an die Börse gehen.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "biz-005",
+  "cat": "biz",
+  "en": "lock-up period",
+  "de": "Haltefrist (Aktien dürfen nicht verkauft werden)",
+  "ex": "Employees cannot sell during the lock-up period.",
+  "exDe": "Mitarbeitende dürfen während der Haltefrist nicht verkaufen.",
+  "level": "C1",
+  "register": "formal"
+ },
+ {
+  "id": "biz-006",
+  "cat": "biz",
+  "en": "stakeholder",
+  "de": "Interessengruppe, Beteiligte",
+  "ex": "Keep every stakeholder in the loop.",
+  "exDe": "Halte alle Beteiligten auf dem Laufenden.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "biz-007",
+  "cat": "biz",
+  "en": "revenue",
+  "de": "Umsatz, Einnahmen",
+  "ex": "Revenue doubled, but so did costs.",
+  "exDe": "Der Umsatz hat sich verdoppelt, die Kosten aber auch.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "biz-008",
+  "cat": "biz",
+  "en": "profit margin",
+  "de": "Gewinnspanne",
+  "ex": "Software has a much higher profit margin than hardware.",
+  "exDe": "Software hat eine viel höhere Gewinnspanne als Hardware.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "biz-009",
+  "cat": "biz",
+  "en": "to pivot",
+  "de": "das Geschäftsmodell grundlegend ändern",
+  "ex": "After a year of no sales, we pivoted to B2B.",
+  "exDe": "Nach einem Jahr ohne Verkäufe sind wir auf B2B umgeschwenkt.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "biz-010",
+  "cat": "biz",
+  "en": "co-founder",
+  "de": "Mitgründer, Mitgründerin",
+  "ex": "She met her co-founder at a hackathon.",
+  "exDe": "Sie lernte ihre Mitgründerin bei einem Hackathon kennen.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "biz-011",
+  "cat": "biz",
+  "en": "board meeting",
+  "de": "Vorstandssitzung, Aufsichtsratssitzung",
+  "ex": "The board meeting starts at nine sharp.",
+  "exDe": "Die Vorstandssitzung beginnt pünktlich um neun.",
+  "level": "B1",
+  "register": "formal"
+ },
+ {
+  "id": "biz-012",
+  "cat": "biz",
+  "en": "market share",
+  "de": "Marktanteil",
+  "ex": "We grew our market share to twelve percent.",
+  "exDe": "Wir haben unseren Marktanteil auf zwölf Prozent gesteigert.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "biz-013",
+  "cat": "biz",
+  "en": "headcount",
+  "de": "Personalstärke, Zahl der Mitarbeitenden",
+  "ex": "We are freezing headcount until the next round.",
+  "exDe": "Wir frieren die Personalstärke bis zur nächsten Runde ein.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "biz-014",
+  "cat": "biz",
+  "en": "due diligence",
+  "de": "sorgfältige Prüfung (vor einer Investition)",
+  "ex": "The investors are still doing due diligence.",
+  "exDe": "Die Investoren prüfen noch sorgfältig.",
+  "level": "C1",
+  "register": "formal"
+ },
+ {
+  "id": "biz-015",
+  "cat": "biz",
+  "en": "exit",
+  "de": "Ausstieg, Verkauf des Unternehmens",
+  "ex": "Their exit made the early employees rich.",
+  "exDe": "Ihr Verkauf machte die frühen Mitarbeitenden reich.",
+  "level": "B2",
+  "register": "work"
+ }
+]

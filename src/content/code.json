@@ -1,0 +1,152 @@
+[
+ {
+  "id": "code-001",
+  "cat": "code",
+  "en": "bug",
+  "de": "Programmfehler",
+  "ex": "Who wrote this bug?",
+  "exDe": "Wer hat diesen Fehler eingebaut?",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "code-002",
+  "cat": "code",
+  "en": "to deploy",
+  "de": "ausliefern, in Betrieb nehmen",
+  "ex": "Never deploy on a Friday afternoon.",
+  "exDe": "Liefere nie am Freitagnachmittag aus.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "code-003",
+  "cat": "code",
+  "en": "rollback",
+  "de": "Rückkehr zur vorherigen Version",
+  "ex": "The release failed, so we did a rollback.",
+  "exDe": "Die Veröffentlichung schlug fehl, also sind wir zur alten Version zurück.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "code-004",
+  "cat": "code",
+  "en": "tech debt",
+  "de": "technische Schulden (aufgeschobene Aufräumarbeit)",
+  "ex": "Fixing tech debt slows us down now but saves time later.",
+  "exDe": "Technische Schulden abzubauen bremst jetzt, spart aber später Zeit.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "code-005",
+  "cat": "code",
+  "en": "merge conflict",
+  "de": "Zusammenführungskonflikt",
+  "ex": "Two people edited the same line – merge conflict!",
+  "exDe": "Zwei Leute haben dieselbe Zeile geändert – Konflikt beim Zusammenführen!",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "code-006",
+  "cat": "code",
+  "en": "code review",
+  "de": "Codeprüfung durch Kollegen",
+  "ex": "Every change needs a code review.",
+  "exDe": "Jede Änderung braucht eine Prüfung durch Kollegen.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "code-007",
+  "cat": "code",
+  "en": "latency",
+  "de": "Verzögerung, Antwortzeit",
+  "ex": "Users notice latency above 100 milliseconds.",
+  "exDe": "Nutzer merken Verzögerungen über 100 Millisekunden.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "code-008",
+  "cat": "code",
+  "en": "downtime",
+  "de": "Ausfallzeit",
+  "ex": "We had two hours of downtime last night.",
+  "exDe": "Wir hatten letzte Nacht zwei Stunden Ausfallzeit.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "code-009",
+  "cat": "code",
+  "en": "to debug",
+  "de": "Fehler suchen und beheben",
+  "ex": "I spent the whole day debugging.",
+  "exDe": "Ich habe den ganzen Tag Fehler gesucht.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "code-010",
+  "cat": "code",
+  "en": "backend",
+  "de": "Serverseite, Backend",
+  "ex": "The backend handles payments.",
+  "exDe": "Die Serverseite kümmert sich um Zahlungen.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "code-011",
+  "cat": "code",
+  "en": "workaround",
+  "de": "Umgehungslösung, Notlösung",
+  "ex": "There is a workaround until the fix is ready.",
+  "exDe": "Es gibt eine Notlösung, bis die Korrektur fertig ist.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "code-012",
+  "cat": "code",
+  "en": "legacy code",
+  "de": "Altcode, veralteter Code",
+  "ex": "Nobody wants to touch the legacy code.",
+  "exDe": "Niemand will den Altcode anfassen.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "code-013",
+  "cat": "code",
+  "en": "to refactor",
+  "de": "Code umbauen, ohne das Verhalten zu ändern",
+  "ex": "Refactor first, then add the feature.",
+  "exDe": "Erst den Code umbauen, dann die Funktion ergänzen.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "code-014",
+  "cat": "code",
+  "en": "release notes",
+  "de": "Versionshinweise",
+  "ex": "Read the release notes before updating.",
+  "exDe": "Lies die Versionshinweise vor dem Update.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "code-015",
+  "cat": "code",
+  "en": "on call",
+  "de": "in Rufbereitschaft",
+  "ex": "I'm on call this weekend.",
+  "exDe": "Ich habe dieses Wochenende Rufbereitschaft.",
+  "level": "B2",
+  "register": "work"
+ }
+]

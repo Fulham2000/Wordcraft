@@ -1,0 +1,152 @@
+[
+ {
+  "id": "money-001",
+  "cat": "money",
+  "en": "valuation",
+  "de": "Unternehmensbewertung",
+  "ex": "The new round doubled our valuation.",
+  "exDe": "Die neue Runde hat unsere Bewertung verdoppelt.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "money-002",
+  "cat": "money",
+  "en": "dilution",
+  "de": "Verwässerung (Anteile werden kleiner)",
+  "ex": "Every round means some dilution.",
+  "exDe": "Jede Runde bedeutet etwas Verwässerung.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "money-003",
+  "cat": "money",
+  "en": "bull market",
+  "de": "steigender Markt, Bullenmarkt",
+  "ex": "In a bull market everyone feels smart.",
+  "exDe": "In einem steigenden Markt fühlen sich alle schlau.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "money-004",
+  "cat": "money",
+  "en": "bear market",
+  "de": "fallender Markt, Bärenmarkt",
+  "ex": "Funding gets hard in a bear market.",
+  "exDe": "In einem fallenden Markt wird Finanzierung schwer.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "money-005",
+  "cat": "money",
+  "en": "to raise money",
+  "de": "Geld einsammeln, Kapital aufnehmen",
+  "ex": "We are raising money from angels.",
+  "exDe": "Wir sammeln Geld bei Business Angels ein.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "money-006",
+  "cat": "money",
+  "en": "angel investor",
+  "de": "Business Angel, privater Frühphasen-Investor",
+  "ex": "Our first angel investor was a former teacher.",
+  "exDe": "Unser erster Business Angel war ein früherer Lehrer.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "money-007",
+  "cat": "money",
+  "en": "venture capital",
+  "de": "Risikokapital, Wagniskapital",
+  "ex": "Venture capital is not the only path.",
+  "exDe": "Risikokapital ist nicht der einzige Weg.",
+  "level": "B2",
+  "register": "formal"
+ },
+ {
+  "id": "money-008",
+  "cat": "money",
+  "en": "equity",
+  "de": "Eigenkapital, Firmenanteile",
+  "ex": "Early employees get equity.",
+  "exDe": "Frühe Mitarbeitende bekommen Firmenanteile.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "money-009",
+  "cat": "money",
+  "en": "cash flow",
+  "de": "Geldfluss, Cashflow",
+  "ex": "Positive cash flow lets you sleep at night.",
+  "exDe": "Ein positiver Geldfluss lässt dich nachts schlafen.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "money-010",
+  "cat": "money",
+  "en": "share price",
+  "de": "Aktienkurs",
+  "ex": "The share price jumped after the earnings call.",
+  "exDe": "Der Aktienkurs sprang nach der Ergebniskonferenz.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "money-011",
+  "cat": "money",
+  "en": "to break even",
+  "de": "die Gewinnschwelle erreichen",
+  "ex": "We will break even next quarter.",
+  "exDe": "Wir erreichen nächstes Quartal die Gewinnschwelle.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "money-012",
+  "cat": "money",
+  "en": "quarter",
+  "de": "Quartal, Vierteljahr",
+  "ex": "Q3 was our best quarter.",
+  "exDe": "Das dritte Quartal war unser bestes.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "money-013",
+  "cat": "money",
+  "en": "to invest",
+  "de": "investieren, anlegen",
+  "ex": "Never invest money you need next month.",
+  "exDe": "Leg nie Geld an, das du nächsten Monat brauchst.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "money-014",
+  "cat": "money",
+  "en": "stock option",
+  "de": "Aktienoption",
+  "ex": "Her stock options vest over four years.",
+  "exDe": "Ihre Aktienoptionen werden über vier Jahre unverfallbar.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "money-015",
+  "cat": "money",
+  "en": "budget",
+  "de": "Budget, Etat",
+  "ex": "Marketing went over budget again.",
+  "exDe": "Das Marketing hat das Budget schon wieder überschritten.",
+  "level": "B1",
+  "register": "work"
+ }
+]

@@ -11,4 +11,7 @@ const skip=new Set(['classic.html','offline-ui-425.js','sentence-practice-425.js
 rmSync(out,{recursive:true,force:true});mkdirSync(out);
 let n=0;
 for(const f of readdirSync(root)){const p=join(root,f);if(statSync(p).isFile()&&ext.has(extname(f))&&!skip.has(f)){cpSync(p,join(out,f));n++}}
+// Pitchword: Module, Styles und Inhalte (JSON) liegen unter src/ und werden vollständig kopiert.
+const walk=d=>{for(const f of readdirSync(join(root,d))){const rel=join(d,f),p=join(root,rel);if(statSync(p).isDirectory())walk(rel);else if(['.js','.css','.json','.svg','.png','.webp'].includes(extname(f))){mkdirSync(join(out,d),{recursive:true});cpSync(p,join(out,rel));n++}}};
+walk('src');
 console.log('www/ bereit:',n,'Dateien');

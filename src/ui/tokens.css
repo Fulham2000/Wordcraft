@@ -1,0 +1,39 @@
+/* Pitchword – Design-Tokens. Dunkelmodus zuerst, hell folgt iOS (oder Wahl in den Optionen). */
+:root{
+ --bg:#0B0D12;--bg2:#11141B;--ink:#F3F4F6;--ink2:#A7ADBA;--ink3:#6B7280;
+ --surface:rgba(255,255,255,.06);--surface2:rgba(255,255,255,.1);--line:rgba(255,255,255,.1);--edge:rgba(255,255,255,.16);
+ --cyan:#22D3EE;--lime:#A3E635;--violet:#A78BFA;--gold:#FBBF24;--red:#F87171;--green:#4ADE80;
+ --on-accent:#0B0D12;
+ --glow:0 0 0 1px rgba(255,255,255,.06),0 10px 30px -12px rgba(0,0,0,.8);
+ --press:inset 0 2px 6px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.06);
+ --raise:0 1px 0 rgba(255,255,255,.08) inset,0 8px 20px -10px rgba(0,0,0,.9),0 2px 4px rgba(0,0,0,.4);
+ --blur:saturate(180%) blur(24px);
+ --r-s:12px;--r-m:18px;--r-l:26px;
+ --pad:16px;--gap:12px;
+ --spring:cubic-bezier(.3,1.4,.5,1);--ease:cubic-bezier(.2,.8,.2,1);
+ color-scheme:dark;
+}
+:root[data-theme="light"]{
+ --bg:#F5F6F8;--bg2:#FFFFFF;--ink:#0F172A;--ink2:#475569;--ink3:#64748B;
+ --surface:rgba(255,255,255,.72);--surface2:rgba(255,255,255,.9);--line:rgba(15,23,42,.08);--edge:rgba(255,255,255,.9);
+ --cyan:#0891B2;--lime:#4D7C0F;--violet:#6D28D9;--gold:#B45309;--red:#DC2626;--green:#15803D;
+ --on-accent:#FFFFFF;
+ --glow:0 0 0 1px rgba(15,23,42,.05),0 10px 30px -14px rgba(15,23,42,.25);
+ --press:inset 0 2px 6px rgba(15,23,42,.15),inset 0 -1px 0 rgba(255,255,255,.8);
+ --raise:0 1px 0 rgba(255,255,255,1) inset,0 8px 20px -12px rgba(15,23,42,.35),0 1px 3px rgba(15,23,42,.12);
+ color-scheme:light;
+}
+@media (prefers-color-scheme:light){
+ :root[data-theme="auto"]{
+  --bg:#F5F6F8;--bg2:#FFFFFF;--ink:#0F172A;--ink2:#475569;--ink3:#64748B;
+  --surface:rgba(255,255,255,.72);--surface2:rgba(255,255,255,.9);--line:rgba(15,23,42,.08);--edge:rgba(255,255,255,.9);
+  --cyan:#0891B2;--lime:#4D7C0F;--violet:#6D28D9;--gold:#B45309;--red:#DC2626;--green:#15803D;
+  --on-accent:#FFFFFF;
+  --glow:0 0 0 1px rgba(15,23,42,.05),0 10px 30px -14px rgba(15,23,42,.25);
+  --press:inset 0 2px 6px rgba(15,23,42,.15),inset 0 -1px 0 rgba(255,255,255,.8);
+  --raise:0 1px 0 rgba(255,255,255,1) inset,0 8px 20px -12px rgba(15,23,42,.35),0 1px 3px rgba(15,23,42,.12);
+  color-scheme:light;
+ }
+}
+/* Gruppenfarben */
+[data-tone="cyan"]{--tone:var(--cyan)}[data-tone="lime"]{--tone:var(--lime)}[data-tone="violet"]{--tone:var(--violet)}[data-tone="gold"]{--tone:var(--gold)}

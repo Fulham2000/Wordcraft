@@ -1,0 +1,152 @@
+[
+ {
+  "id": "robots-001",
+  "cat": "robots",
+  "en": "actuator",
+  "de": "Stellantrieb, Aktor",
+  "ex": "Each joint has its own actuator.",
+  "exDe": "Jedes Gelenk hat einen eigenen Stellantrieb.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "robots-002",
+  "cat": "robots",
+  "en": "sensor",
+  "de": "Sensor, Messfühler",
+  "ex": "A dirty sensor confused the robot.",
+  "exDe": "Ein verschmutzter Sensor hat den Roboter verwirrt.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "robots-003",
+  "cat": "robots",
+  "en": "payload",
+  "de": "Nutzlast",
+  "ex": "The drone can carry a payload of two kilos.",
+  "exDe": "Die Drohne trägt eine Nutzlast von zwei Kilo.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "robots-004",
+  "cat": "robots",
+  "en": "gripper",
+  "de": "Greifer",
+  "ex": "The soft gripper can pick up an egg.",
+  "exDe": "Der weiche Greifer kann ein Ei aufheben.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "robots-005",
+  "cat": "robots",
+  "en": "firmware",
+  "de": "Firmware, Gerätesoftware",
+  "ex": "Update the firmware before the test run.",
+  "exDe": "Aktualisiere die Gerätesoftware vor dem Testlauf.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "robots-006",
+  "cat": "robots",
+  "en": "battery life",
+  "de": "Akkulaufzeit",
+  "ex": "Battery life is the real limit.",
+  "exDe": "Die Akkulaufzeit ist die eigentliche Grenze.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "robots-007",
+  "cat": "robots",
+  "en": "autonomous",
+  "de": "selbstständig, autonom",
+  "ex": "The robot navigates the warehouse autonomously.",
+  "exDe": "Der Roboter bewegt sich selbstständig durch das Lager.",
+  "level": "B2",
+  "register": "formal"
+ },
+ {
+  "id": "robots-008",
+  "cat": "robots",
+  "en": "to calibrate",
+  "de": "kalibrieren, einstellen",
+  "ex": "Calibrate the arm every morning.",
+  "exDe": "Kalibriere den Arm jeden Morgen.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "robots-009",
+  "cat": "robots",
+  "en": "circuit board",
+  "de": "Leiterplatte, Platine",
+  "ex": "The circuit board overheated.",
+  "exDe": "Die Platine ist überhitzt.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "robots-010",
+  "cat": "robots",
+  "en": "prototype run",
+  "de": "Testserie, Probefertigung",
+  "ex": "The first prototype run had twenty units.",
+  "exDe": "Die erste Testserie hatte zwanzig Stück.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "robots-011",
+  "cat": "robots",
+  "en": "to assemble",
+  "de": "zusammenbauen, montieren",
+  "ex": "It takes ten minutes to assemble the kit.",
+  "exDe": "Der Bausatz ist in zehn Minuten zusammengebaut.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "robots-012",
+  "cat": "robots",
+  "en": "obstacle",
+  "de": "Hindernis",
+  "ex": "The robot stops when it detects an obstacle.",
+  "exDe": "Der Roboter hält an, wenn er ein Hindernis erkennt.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "robots-013",
+  "cat": "robots",
+  "en": "humanoid",
+  "de": "menschenähnlicher Roboter",
+  "ex": "The humanoid can climb stairs.",
+  "exDe": "Der menschenähnliche Roboter kann Treppen steigen.",
+  "level": "C1",
+  "register": "formal"
+ },
+ {
+  "id": "robots-014",
+  "cat": "robots",
+  "en": "supply chain",
+  "de": "Lieferkette",
+  "ex": "Chip shortages broke our supply chain.",
+  "exDe": "Chipmangel hat unsere Lieferkette unterbrochen.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "robots-015",
+  "cat": "robots",
+  "en": "torque",
+  "de": "Drehmoment",
+  "ex": "The motor needs more torque.",
+  "exDe": "Der Motor braucht mehr Drehmoment.",
+  "level": "C1",
+  "register": "work"
+ }
+]

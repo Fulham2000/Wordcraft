@@ -1,0 +1,152 @@
+[
+ {
+  "id": "growth-001",
+  "cat": "growth",
+  "en": "growth hack",
+  "de": "Wachstumstrick (günstige, kreative Maßnahme)",
+  "ex": "Our best growth hack was a referral bonus.",
+  "exDe": "Unser bester Wachstumstrick war ein Empfehlungsbonus.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "growth-002",
+  "cat": "growth",
+  "en": "conversion rate",
+  "de": "Umwandlungsrate (Anteil, der kauft oder sich anmeldet)",
+  "ex": "The new checkout raised our conversion rate.",
+  "exDe": "Der neue Bezahlvorgang hat unsere Umwandlungsrate erhöht.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "growth-003",
+  "cat": "growth",
+  "en": "churn",
+  "de": "Abwanderung (Kunden, die kündigen)",
+  "ex": "Monthly churn is our biggest problem.",
+  "exDe": "Die monatliche Abwanderung ist unser größtes Problem.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "growth-004",
+  "cat": "growth",
+  "en": "word of mouth",
+  "de": "Mundpropaganda",
+  "ex": "Most users found us through word of mouth.",
+  "exDe": "Die meisten Nutzer haben uns durch Mundpropaganda gefunden.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "growth-005",
+  "cat": "growth",
+  "en": "target audience",
+  "de": "Zielgruppe",
+  "ex": "Who exactly is your target audience?",
+  "exDe": "Wer genau ist eure Zielgruppe?",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "growth-006",
+  "cat": "growth",
+  "en": "to go viral",
+  "de": "sich rasend schnell verbreiten",
+  "ex": "The launch video went viral overnight.",
+  "exDe": "Das Startvideo verbreitete sich über Nacht rasend schnell.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "growth-007",
+  "cat": "growth",
+  "en": "funnel",
+  "de": "Trichter (Weg vom Interessenten zum Kunden)",
+  "ex": "We lose most people at the top of the funnel.",
+  "exDe": "Die meisten verlieren wir ganz oben im Trichter.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "growth-008",
+  "cat": "growth",
+  "en": "retention",
+  "de": "Kundenbindung, Verbleibrate",
+  "ex": "Good retention beats fast growth.",
+  "exDe": "Gute Kundenbindung schlägt schnelles Wachstum.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "growth-009",
+  "cat": "growth",
+  "en": "landing page",
+  "de": "Zielseite (Einstiegsseite einer Kampagne)",
+  "ex": "Test two versions of the landing page.",
+  "exDe": "Teste zwei Versionen der Zielseite.",
+  "level": "B1",
+  "register": "work"
+ },
+ {
+  "id": "growth-010",
+  "cat": "growth",
+  "en": "to onboard",
+  "de": "einarbeiten, an Bord holen",
+  "ex": "It takes two minutes to onboard a new user.",
+  "exDe": "Es dauert zwei Minuten, einen neuen Nutzer einzuführen.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "growth-011",
+  "cat": "growth",
+  "en": "brand awareness",
+  "de": "Markenbekanntheit",
+  "ex": "The podcast ads improved brand awareness.",
+  "exDe": "Die Podcast-Werbung hat die Markenbekanntheit gesteigert.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "growth-012",
+  "cat": "growth",
+  "en": "early adopter",
+  "de": "Frühanwender, früher Nutzer",
+  "ex": "Early adopters forgive a lot of bugs.",
+  "exDe": "Frühe Nutzer verzeihen viele Fehler.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "growth-013",
+  "cat": "growth",
+  "en": "call to action",
+  "de": "Handlungsaufforderung",
+  "ex": "The call to action should be one clear button.",
+  "exDe": "Die Handlungsaufforderung sollte ein klarer Knopf sein.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "growth-014",
+  "cat": "growth",
+  "en": "traction",
+  "de": "Zugkraft, messbarer Erfolg am Markt",
+  "ex": "Investors want to see traction, not slides.",
+  "exDe": "Investoren wollen messbaren Erfolg sehen, keine Folien.",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "growth-015",
+  "cat": "growth",
+  "en": "newsletter",
+  "de": "Rundbrief, Newsletter",
+  "ex": "Sign up for our weekly newsletter.",
+  "exDe": "Melde dich für unseren wöchentlichen Rundbrief an.",
+  "level": "B1",
+  "register": "casual"
+ }
+]

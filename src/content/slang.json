@@ -1,0 +1,152 @@
+[
+ {
+  "id": "slang-001",
+  "cat": "slang",
+  "en": "ship it",
+  "de": "veröffentlich es, raus damit",
+  "ex": "It's good enough – ship it!",
+  "exDe": "Das ist gut genug – raus damit!",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "slang-002",
+  "cat": "slang",
+  "en": "10x",
+  "de": "zehnmal besser, enorm",
+  "ex": "We want a 10x better product, not 10 percent.",
+  "exDe": "Wir wollen ein zehnmal besseres Produkt, nicht zehn Prozent.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "slang-003",
+  "cat": "slang",
+  "en": "dogfooding",
+  "de": "das eigene Produkt selbst benutzen",
+  "ex": "We are dogfooding the app for a month.",
+  "exDe": "Wir benutzen die App einen Monat lang selbst.",
+  "level": "C1",
+  "register": "casual"
+ },
+ {
+  "id": "slang-004",
+  "cat": "slang",
+  "en": "bikeshedding",
+  "de": "endlose Diskussion über Nebensächlichkeiten",
+  "ex": "Stop bikeshedding about the button color.",
+  "exDe": "Hört auf, endlos über die Knopffarbe zu diskutieren.",
+  "level": "C1",
+  "register": "casual"
+ },
+ {
+  "id": "slang-005",
+  "cat": "slang",
+  "en": "to crush it",
+  "de": "etwas super machen, abräumen",
+  "ex": "You crushed it in that demo!",
+  "exDe": "Du hast in der Demo voll abgeräumt!",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "slang-006",
+  "cat": "slang",
+  "en": "moonshot",
+  "de": "kühnes Großprojekt mit geringer Erfolgschance",
+  "ex": "Self-driving trucks were our moonshot.",
+  "exDe": "Selbstfahrende Lkw waren unser kühnes Großprojekt.",
+  "level": "C1",
+  "register": "casual"
+ },
+ {
+  "id": "slang-007",
+  "cat": "slang",
+  "en": "deep dive",
+  "de": "gründliche Analyse",
+  "ex": "Let's do a deep dive on the numbers.",
+  "exDe": "Lass uns die Zahlen gründlich analysieren.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "slang-008",
+  "cat": "slang",
+  "en": "low-hanging fruit",
+  "de": "leicht erreichbare Erfolge",
+  "ex": "Start with the low-hanging fruit.",
+  "exDe": "Fang mit den leicht erreichbaren Erfolgen an.",
+  "level": "B2",
+  "register": "work"
+ },
+ {
+  "id": "slang-009",
+  "cat": "slang",
+  "en": "to move the needle",
+  "de": "spürbar etwas bewirken",
+  "ex": "Will this feature actually move the needle?",
+  "exDe": "Bewirkt diese Funktion wirklich etwas?",
+  "level": "C1",
+  "register": "work"
+ },
+ {
+  "id": "slang-010",
+  "cat": "slang",
+  "en": "hustle",
+  "de": "harter Einsatz, Ackern",
+  "ex": "The hustle is real during launch week.",
+  "exDe": "In der Startwoche wird richtig geackert.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "slang-011",
+  "cat": "slang",
+  "en": "to nerd out",
+  "de": "sich begeistert in Details vertiefen",
+  "ex": "We nerded out about keyboards for an hour.",
+  "exDe": "Wir haben uns eine Stunde lang in Tastaturen vertieft.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "slang-012",
+  "cat": "slang",
+  "en": "rockstar",
+  "de": "Spitzenkraft, Ausnahmetalent",
+  "ex": "She's a rockstar engineer.",
+  "exDe": "Sie ist eine Ausnahme-Entwicklerin.",
+  "level": "B1",
+  "register": "casual"
+ },
+ {
+  "id": "slang-013",
+  "cat": "slang",
+  "en": "in stealth mode",
+  "de": "im Geheimen (Projekt noch nicht öffentlich)",
+  "ex": "The startup is still in stealth mode.",
+  "exDe": "Das Startup arbeitet noch im Geheimen.",
+  "level": "C1",
+  "register": "casual"
+ },
+ {
+  "id": "slang-014",
+  "cat": "slang",
+  "en": "unicorn",
+  "de": "Startup mit über einer Milliarde Dollar Bewertung",
+  "ex": "Only a few startups become unicorns.",
+  "exDe": "Nur wenige Startups werden Einhörner.",
+  "level": "B2",
+  "register": "casual"
+ },
+ {
+  "id": "slang-015",
+  "cat": "slang",
+  "en": "to touch base",
+  "de": "kurz Kontakt aufnehmen, sich abstimmen",
+  "ex": "Let's touch base after lunch.",
+  "exDe": "Lass uns nach dem Mittagessen kurz abstimmen.",
+  "level": "B2",
+  "register": "work"
+ }
+]
