@@ -1,5 +1,10 @@
 # Wordcraft · App Store
 
+> **Pitchword 6.0 (19.12.2026):** Die App heißt jetzt Pitchword. Vor der Einreichung offen:
+> Anbieterangaben in `src/core/legal.js` eintragen (dann erscheint das Impressum), Händlerstatus (EU/DSA) in App Store Connect,
+> Store-Texte und Screenshots für Pitchword neu, Markenprüfung „Pitchword“, Nutzungsrechte am Bild von Gründer und Roboter,
+> „Auf Mac verfügbar“ abschalten, Test auf iPad im Kompatibilitätsmodus. Die Texte unten beschreiben noch Wordcraft.
+
 Wordcraft erscheint ausschließlich als iPhone-App im Apple App Store. Bundle-ID: `com.wordcraft.vokabeln` (lässt sich nach dem Anlegen in App Store Connect nicht mehr ändern). Nur iPhone, nur Hochformat, ab iOS 15.
 
 ## Bauen

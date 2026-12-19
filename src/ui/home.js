@@ -3,7 +3,7 @@ import { S, today, weekKey } from '../core/store.js'
 import { stage, stages, stageIndex, stageAt, progress, money } from '../core/valuation.js'
 import { haptic, speak } from '../core/feedback.js'
 import { loadDeck } from '../content/categories.js'
-import { groups, games, gameById } from '../games/registry.js'
+import { groups, games, gameById, shownGames, perkLabel } from '../games/registry.js'
 import { E, toast, sheet } from './dom.js'
 import { play } from '../app.js'
 
@@ -44,7 +44,7 @@ export function home (main) {
    <div class="row"><span class="kick">Stufe ${i + 1} von ${stages.length}</span><small class="num">Daily KPI ${Math.min(kpi, s.prefs.goal)}/${s.prefs.goal}</small></div>
    <div class="row"><strong>${E(st.name)}${next ? ` <span class="muted">→ ${E(next.name)}</span>` : ''}</strong><small class="num">${next ? Math.round(p * 100) + ' %' : 'Ziel erreicht'}</small></div>
    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p * 100)}" aria-label="Fortschritt bis ${E(next?.name || 'IPO')}"><i style="width:${Math.round(p * 100)}%"></i></div>
-   <small>${next ? `Noch <b class="num">${money(next.min - s.valuation)}</b> bis ${E(next.name)} · schaltet frei: ${E(next.perk)}` : 'Glückwunsch: Du bist an der Börse.'}</small>
+   <small>${next ? `Noch <b class="num">${money(next.min - s.valuation)}</b> bis ${E(next.name)}${perkLabel(next) ? ` · schaltet frei: ${E(perkLabel(next))}` : ''}` : 'Glückwunsch: Du bist an der Börse.'}</small>
   </section>
   <div class="duo">
    <button class="glass big ${standupDone ? 'done' : ''}" data-tone="lime" data-act="standup">
@@ -56,9 +56,9 @@ export function home (main) {
     <button class="info" data-act="srsInfo" aria-label="So funktioniert die Wiederholung"><span>i</span></button>
    </div>
   </div>
-  ${groups.map(gr => `<section class="group" data-tone="${gr.tone}" aria-label="${E(gr.name)}: ${E(gr.sub)}">
+  ${groups.filter(gr => shownGames().some(g => g.group === gr.id)).map(gr => `<section class="group" data-tone="${gr.tone}" aria-label="${E(gr.name)}: ${E(gr.sub)}">
    <h2>${E(gr.name)} <small>${E(gr.sub)}</small></h2>
-   <div class="grid">${games.filter(g => g.group === gr.id).map(g => tile(g, g === wotw)).join('')}</div>
+   <div class="grid">${shownGames().filter(g => g.group === gr.id).map(g => tile(g, g === wotw)).join('')}</div>
   </section>`).join('')}`
   // Begriff des Tages: täglich wechselnd, für alle gleich (nach Tagesnummer über alle Karten)
   loadDeck().then(deck => {

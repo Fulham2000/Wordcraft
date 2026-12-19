@@ -4,7 +4,7 @@ import { pick } from '../core/srs.js'
 import { money, stages, stageIndex } from '../core/valuation.js'
 import { speak, haptic } from '../core/feedback.js'
 import { loadDeck } from '../content/categories.js'
-import { gameById, loadGame } from '../games/registry.js'
+import { gameById, loadGame, perkLabel } from '../games/registry.js'
 import { createRound, medalName } from '../games/_engine.js'
 import { E, icon, toast, sheet } from './dom.js'
 import { show, play } from '../app.js'
@@ -88,7 +88,7 @@ function ceremony (st) {
   sheet({
     title: ipo ? 'Ding ding ding! Du bist an der Börse.' : `Funding-Runde: ${st.name}`,
     cls: 'ceremony',
-    html: `<div class="cereArt" aria-hidden="true"><img src="src/img/pw-founder.webp" alt="" width="285" height="640"><span class="badge">${ipo ? '🔔' : st.id === 'unicorn' ? '🦄' : '🏆'}</span><img src="src/img/pw-robot.webp" alt="" width="288" height="640"></div><p>Dein Unternehmen ist jetzt <b>${money(st.min)}</b> wert. Neu freigeschaltet: <b>${E(st.perk)}</b>.</p>`,
+    html: `<div class="cereArt" aria-hidden="true"><img src="src/img/pw-founder.webp" alt="" width="285" height="640"><span class="badge">${ipo ? '🔔' : st.id === 'unicorn' ? '🦄' : '🏆'}</span><img src="src/img/pw-robot.webp" alt="" width="288" height="640"></div><p>Dein Unternehmen ist jetzt <b>${money(st.min)}</b> wert.${perkLabel(st) ? ` Neu freigeschaltet: <b>${E(perkLabel(st))}</b>.` : ''}</p>`,
     buttons: [{ label: ipo ? 'Glocke läuten' : 'Weiter bauen', primary: true }]
   })
 }

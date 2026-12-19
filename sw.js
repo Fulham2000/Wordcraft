@@ -1,6 +1,6 @@
 // Pitchword – Service Worker für die Webversion (Offline). Die iPhone-App braucht ihn nicht.
-const C='pitchword-3';
-const core=['/','/index.html','/manifest.webmanifest','/src/app.js','/src/core/store.js','/src/core/srs.js','/src/core/valuation.js','/src/core/feedback.js',
+const C='pitchword-4';
+const core=['/','/index.html','/manifest.webmanifest','/src/app.js','/src/core/store.js','/src/core/srs.js','/src/core/valuation.js','/src/core/feedback.js','/src/core/legal.js',
  '/src/ui/tokens.css','/src/ui/app.css','/src/ui/dom.js','/src/ui/home.js','/src/ui/pages.js','/src/ui/play.js',
  '/src/games/registry.js','/src/games/_engine.js','/src/games/pitch-duel.js','/src/games/merge-conflict.js','/src/games/speed-run.js',
  '/src/content/categories.js','/src/content/ai.json','/src/content/biz.json','/src/content/growth.json','/src/content/slang.json','/src/content/product.json',

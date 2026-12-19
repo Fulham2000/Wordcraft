@@ -23,13 +23,21 @@ export const games = [
   { id: 'slang-or-formal', name: 'Slang or Formal?', group: 'scale', unlock: 'series-a', icon: '👔', desc: 'Board-Meeting oder Kaffeeküche?' },
   { id: 'prompt-craft', name: 'Prompt Craft', group: 'scale', unlock: 'series-a', icon: '✨', desc: 'Den KI-Prompt mit dem passenden Fachwort vervollständigen.' },
   { id: 'whiteboard', name: 'Whiteboard', group: 'scale', unlock: 'series-a', icon: '🖍️', desc: 'Begriffe aus Emoji-Hinweisen erraten.' },
-  { id: 'shark-tank', name: 'Shark Tank', group: 'exit', unlock: 'series-b', icon: '🦈', desc: 'Wöchentliche Boss-Runde: 15 Fragen aus allen Kategorien.' },
+  { id: 'demo-day', name: 'Demo Day', group: 'exit', unlock: 'series-b', icon: '🎤', desc: 'Wöchentliche Boss-Runde vor der Investoren-Jury: 15 Fragen aus allen Kategorien.' },
   { id: 'unicorn-hunt', name: 'Unicorn Hunt', group: 'exit', unlock: 'series-c', icon: '🦄', desc: 'Seltene C1-Karten mit fünffacher Valuation.' },
   { id: 'hackathon', name: 'Hackathon', group: 'exit', unlock: 'unicorn', icon: '💡', desc: '24 Runden zu je fünf Sekunden.' },
   { id: 'roadmap', name: 'Roadmap', group: 'exit', unlock: 'global', icon: '🗺️', desc: 'Etappenrennen über fünf Tage.' },
   { id: 'ipo-roadshow', name: 'IPO Roadshow', group: 'exit', unlock: 'ipo', icon: '🔔', desc: 'Zehn Städte, zehn Kategorien. Fehler kosten Kursprozente.' }
 ]
 export const gameById = id => games.find(g => g.id === id)
+
+// In der iPhone-App erscheinen nur fertige Spiele (keine Platzhalter, App Store 2.1).
+// Die Webversion ist die Testversion und zeigt alle 20 Spiele mit „bald“.
+export const native = !!globalThis.Capacitor?.isNativePlatform?.()
+export const available = g => !!g.built || !native
+export const shownGames = () => games.filter(available)
+// Freischaltung einer Stufe nur nennen, wenn dort ein verfügbares Spiel freigeschaltet wird
+export const perkLabel = st => games.some(g => g.unlock === st.id && available(g)) || st.id === 'garage' ? st.perk : ''
 
 // Spielmodule werden erst beim Start geladen
 export function loadGame (id) {

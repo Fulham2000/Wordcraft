@@ -8,7 +8,7 @@ export const stages = [
   { id: 'pre-seed', name: 'Pre-Seed', min: 50e3, rate: 5000, perk: 'alle Build-Spiele' },
   { id: 'seed', name: 'Seed', min: 500e3, rate: 25e3, perk: 'alle Ship-Spiele' },
   { id: 'series-a', name: 'Series A', min: 5e6, rate: 100e3, perk: 'Scale-Spiele' },
-  { id: 'series-b', name: 'Series B', min: 25e6, rate: 300e3, perk: 'Boss: Shark Tank' },
+  { id: 'series-b', name: 'Series B', min: 25e6, rate: 300e3, perk: 'Boss: Demo Day' },
   { id: 'series-c', name: 'Series C', min: 100e6, rate: 1.5e6, perk: 'Unicorn Hunt' },
   { id: 'unicorn', name: 'Unicorn', min: 1e9, rate: 8e6, perk: 'Hackathon' },
   { id: 'global', name: 'Global Expansion', min: 5e9, rate: 20e6, perk: 'Roadmap' },

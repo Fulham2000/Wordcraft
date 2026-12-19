@@ -1,5 +1,16 @@
 # Changelog
 
+## 19.12.2026 – Pitchword 6.0: App-Store-Prüfung
+- iPhone-App zeigt nur fertige Spiele (keine Platzhalter „bald“); Freischaltungen nennen nur verfügbare Spiele. Die Webversion zeigt weiterhin alle 20.
+- Datenschutz öffnet sich als Ansicht in der App mit „Schließen“; Datenschutzerklärung auf Pitchword umgeschrieben, mit Link zurück zur App.
+- Impressum erscheint, sobald die Anbieterangaben in `src/core/legal.js` eingetragen sind.
+- „Wordcraft Classic“ nur noch in der Webversion (in der App gab es keinen Weg zurück).
+- Backup in der iPhone-App als echte Datei über das Teilen-Menü.
+- Große Textgrößen: Kopfzeile, Tab-Leiste (feste Größe wie bei iOS), Optionen, Spielraster, Portfolio und Sprechblase laufen nicht mehr über.
+- Startbild dunkel mit Schriftzug, dunkler App-Hintergrund ohne weißes Aufblitzen.
+- Boss-Spiel heißt „Demo Day“ statt eines geschützten Sendungsnamens.
+- iOS: Version 6.0, Gerätevoraussetzung arm64.
+
 ## 19.12.2026 – App-Icon
 - Neues App-Icon: Gründer und Roboter mit dem Schriftzug „Pitchword“ (iPhone und Web).
 - Name unter dem Icon auf dem iPhone: Pitchword (App-Kennung bleibt gleich).

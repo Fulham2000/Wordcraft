@@ -3,7 +3,8 @@ import { S, save, today, shiftDay, uptime, replaceState, resetState, KEY } from 
 import { stages, stageIndex, stageAt, money, trophies } from '../core/valuation.js'
 import { speak, haptic, canSpeak } from '../core/feedback.js'
 import { isLearned } from '../core/srs.js'
-import { groups, games, gameById } from '../games/registry.js'
+import { groups, gameById, shownGames, perkLabel, native } from '../games/registry.js'
+import { legalContact } from '../core/legal.js'
 import { categories, loadDeck, deckNow } from '../content/categories.js'
 import { E, toast, sheet } from './dom.js'
 import { show, play, applyLook, renderTop } from '../app.js'
@@ -13,8 +14,8 @@ const medalIcon = m => ['–', '🥉', '🥈', '🥇'][m] || '–'
 
 export function gamesPage (main) {
   const s = S()
-  main.innerHTML = `<h1 class="pageTitle">Spiele</h1>` + groups.map(gr => `<h2 class="section">${E(gr.name)} · ${E(gr.sub)}</h2>
-   <div class="glass list" data-tone="${gr.tone}">${games.filter(g => g.group === gr.id).map(g => {
+  main.innerHTML = `<h1 class="pageTitle">Spiele</h1>` + groups.filter(gr => shownGames().some(g => g.group === gr.id)).map(gr => `<h2 class="section">${E(gr.name)} · ${E(gr.sub)}</h2>
+   <div class="glass list" data-tone="${gr.tone}">${shownGames().filter(g => g.group === gr.id).map(g => {
     const rec = s.records[g.id], open = unlocked(g), st = stages[stageAt(g.unlock)]
     return `<button data-game="${g.id}"><span style="font-size:1.5rem" aria-hidden="true">${open ? g.icon : '🔒'}</span><span class="lbl"><b>${E(g.name)}</b><small>${E(g.desc)}</small><small class="num">${!open ? 'Freigeschaltet ab ' + E(st.name) : !g.built ? 'In Entwicklung' : rec ? `Rekord ${rec.best} · ${medalIcon(rec.medal)} · ${rec.plays}× gespielt` : 'Noch nicht gespielt'}</small></span></button>`
   }).join('')}</div>`).join('')
@@ -33,7 +34,7 @@ export async function portfolio (main) {
   <section class="glass chart" aria-label="Unternehmenswert der letzten 30 Tage"><div class="funding" style="padding:0;margin:0"><span class="kick">Unternehmenswert</span><div class="row"><strong class="num">${money(s.valuation)}</strong><small>${E(stages[i].name)}</small></div></div>${chart()}</section>
   <div class="glass stats" style="margin-top:12px"><div><b class="num" id="learned">–</b><small>Gelernt</small></div><div><b class="num">${acc} %</b><small>Treffer</small></div><div><b class="num">${uptime()}</b><small>Uptime</small></div></div>
   <h2 class="section">Funding-Runden</h2>
-  <ol class="glass list ladder">${stages.map((st, k) => `<li class="${k < i ? 'done' : k === i ? 'now' : ''}"><span class="st" aria-hidden="true">${k < i ? '✓' : k + 1}</span><span class="lbl"><b>${E(st.name)}</b><small>${money(st.min)} · ${E(st.perk)}</small></span>${k === i ? '<small class="muted">jetzt</small>' : ''}</li>`).join('')}</ol>
+  <ol class="glass list ladder">${stages.map((st, k) => `<li class="${k < i ? 'done' : k === i ? 'now' : ''}"><span class="st" aria-hidden="true">${k < i ? '✓' : k + 1}</span><span class="lbl"><b>${E(st.name)}</b><small>${money(st.min)}${perkLabel(st) ? ' · ' + E(perkLabel(st)) : ''}</small></span>${k === i ? '<small class="muted">jetzt</small>' : ''}</li>`).join('')}</ol>
   <h2 class="section">Trophäen</h2>
   <div class="trophies">${trophies.map(t => { const has = s.trophies.includes(t.id); return `<div class="glass trophy ${has ? '' : 'off'}" aria-label="${E(t.name)}: ${E(t.text)}${has ? '' : ' (noch nicht erreicht)'}"><span aria-hidden="true">${t.icon}</span><b>${E(t.name)}</b></div>` }).join('')}</div>
   <h2 class="section">Kategorien</h2>
@@ -96,9 +97,10 @@ export function options (main) {
   <input type="file" accept="application/json,.json" id="importFile" hidden>
   <h2 class="section">Über</h2>
   <div class="glass list">
-   <a href="privacy.html" style="color:inherit;text-decoration:none"><span class="lbl">Datenschutz<small>Alles bleibt auf deinem Gerät. Kein Konto, kein Tracking.</small></span></a>
-   <a href="wordcraft.html" style="color:inherit;text-decoration:none"><span class="lbl">Wordcraft Classic öffnen<small>Die bisherige App mit deinem alten Lernstand</small></span></a>
-   <div><span class="lbl">Pitchword · Phase 1<small>Umbau von Wordcraft, Stand 19.12.2026</small></span></div>
+   <button data-act="privacy"><span class="lbl">Datenschutz<small>Alles bleibt auf deinem Gerät. Kein Konto, kein Tracking.</small></span><span aria-hidden="true">›</span></button>
+   ${legalContact.name ? '<button data-act="imprint"><span class="lbl">Impressum<small>Anbieter und Kontakt</small></span><span aria-hidden="true">›</span></button>' : ''}
+   ${native ? '' : '<a href="wordcraft.html" style="color:inherit;text-decoration:none"><span class="lbl">Wordcraft Classic öffnen<small>Die bisherige Webversion mit deinem alten Lernstand</small></span></a>'}
+   <div><span class="lbl">Pitchword ${APP_VERSION}<small>Englisch für Tech und Startups · ohne Konto, ohne Werbung</small></span></div>
   </div>`
   main.onclick = async e => {
     const s = S()
@@ -119,6 +121,8 @@ export function options (main) {
     if (!act) return
     if (act.dataset.act === 'test') return speak('Ship it! We have fourteen months of runway.')
     if (act.dataset.act === 'export') return exportBackup()
+    if (act.dataset.act === 'privacy') return showPrivacy()
+    if (act.dataset.act === 'imprint') return showImprint()
     if (act.dataset.act === 'import') return main.querySelector('#importFile').click()
     if (act.dataset.act === 'reset') {
       const ok = await sheet({ title: 'Alles zurücksetzen?', html: '<p>Valuation, Rekorde, Trophäen und Lernstand werden gelöscht. Sichere vorher ein Backup, wenn du sie behalten willst.</p>', buttons: [{ label: 'Abbrechen', value: false }, { label: 'Zurücksetzen', primary: true, value: true }] })
@@ -137,7 +141,38 @@ export function options (main) {
   }
 }
 
+export const APP_VERSION = '6.0'
+
+// Datenschutz als Ansicht in der App (kein Seitenwechsel, damit es immer einen Weg zurück gibt)
+async function showPrivacy () {
+  let html = '<p>Alles bleibt auf deinem Gerät. Kein Konto, keine Werbung, kein Tracking.</p>'
+  try {
+    const doc = new DOMParser().parseFromString(await (await fetch('privacy.html')).text(), 'text/html')
+    const m = doc.querySelector('main'); m.querySelector('h1')?.remove(); html = m.innerHTML
+  } catch {}
+  sheet({ title: 'Datenschutz', html: `<div class="legal">${html}</div>`, buttons: [{ label: 'Schließen', primary: true }] })
+}
+function showImprint () {
+  const c = legalContact
+  sheet({ title: 'Impressum', html: `<div class="legal"><p>${[c.name, c.address].filter(Boolean).map(E).join('<br>')}</p>${c.email ? `<p>E-Mail: <a href="mailto:${E(c.email)}">${E(c.email)}</a></p>` : ''}</div>`, buttons: [{ label: 'Schließen', primary: true }] })
+}
+
+// Backup: in der iPhone-App als Datei über das Teilen-Menü (Capacitor Filesystem + Share), im Web per Web Share oder Download
 async function exportBackup () {
+  const Cap = globalThis.Capacitor?.Plugins || {}
+  if (native) {
+    const body = JSON.stringify({ app: 'pitchword', v: 1, date: new Date().toISOString(), state: S() })
+    const name = `pitchword-backup-${today()}.json`
+    if (!Cap.Filesystem || !Cap.Share) return toast('Backup ist auf diesem Gerät nicht möglich.')
+    try {
+      const r = await Cap.Filesystem.writeFile({ path: name, data: body, directory: 'CACHE', encoding: 'utf8' })
+      await Cap.Share.share({ title: 'Pitchword-Backup', dialogTitle: 'Backup speichern', files: [r.uri] })
+    } catch (e) { if (!/cancel/i.test(String(e?.message || e))) toast('Backup nicht möglich.') }
+    return
+  }
+  return exportBackupWeb()
+}
+async function exportBackupWeb () {
   const body = JSON.stringify({ app: 'pitchword', v: 1, date: new Date().toISOString(), state: S() })
   const name = `pitchword-backup-${today()}.json`
   try {
