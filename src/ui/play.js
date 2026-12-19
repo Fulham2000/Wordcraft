@@ -88,7 +88,7 @@ function ceremony (st) {
   sheet({
     title: ipo ? 'Ding ding ding! Du bist an der Börse.' : `Funding-Runde: ${st.name}`,
     cls: 'ceremony',
-    html: `<div class="big" aria-hidden="true">${ipo ? '🔔' : st.id === 'unicorn' ? '🦄' : '🏆'}</div><p>Dein Unternehmen ist jetzt <b>${money(st.min)}</b> wert. Neu freigeschaltet: <b>${E(st.perk)}</b>.</p>`,
+    html: `<div class="cereArt" aria-hidden="true"><img src="src/img/pw-founder.webp" alt="" width="285" height="640"><span class="badge">${ipo ? '🔔' : st.id === 'unicorn' ? '🦄' : '🏆'}</span><img src="src/img/pw-robot.webp" alt="" width="288" height="640"></div><p>Dein Unternehmen ist jetzt <b>${money(st.min)}</b> wert. Neu freigeschaltet: <b>${E(st.perk)}</b>.</p>`,
     buttons: [{ label: ipo ? 'Glocke läuten' : 'Weiter bauen', primary: true }]
   })
 }

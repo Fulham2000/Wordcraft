@@ -1,5 +1,9 @@
 # Changelog
 
+## 19.12.2026 – Garage-Crew
+- Startseite: Gründer und Roboter als Garage-Szene mit „Begriff des Tages“ (täglich neu, antippen zum Anhören).
+- Die Feier bei einer neuen Funding-Runde zeigt beide Figuren mit Pokal.
+
 ## 19.12.2026 – Pitchword Phase 1
 - Wordcraft wird zu **Pitchword**: Englisch für Tech, Startups und das Silicon Valley. Die bisherige App bleibt als „Wordcraft Classic“ (wordcraft.html) erreichbar.
 - Fortschritt als Unternehmenswert: neun Funding-Runden von Garage bis IPO, jede schaltet Spiele frei. Combos (×1,5 / ×2 / ×3), Daily KPI, Uptime-Serie mit einem Wartungsfenster pro Woche, Trophäen.

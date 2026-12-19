@@ -28,7 +28,25 @@ h1,h2,h3,p{margin:0}
 .glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,var(--edge),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 
 /* Funding-Leiste */
-.funding{padding:14px 16px;margin:8px 0 12px}
+.funding{padding:14px 16px;margin:0 0 12px}
+/* Garage-Szene: Gründer und Roboter mit Begriff des Tages */
+.crew{position:relative;height:172px;margin:8px 0 12px;overflow:hidden;padding:0;
+ background:radial-gradient(120% 90% at 78% 100%,color-mix(in srgb,var(--cyan) 22%,transparent),transparent 60%),radial-gradient(80% 80% at 0% 0%,color-mix(in srgb,var(--violet) 18%,transparent),transparent 70%),var(--surface)}
+.crew .duoArt{position:absolute;right:-6px;bottom:0;height:100%;width:62%;pointer-events:none}
+.crew .duoArt img{position:absolute;top:10px;height:250px;width:auto;filter:drop-shadow(0 8px 14px rgb(0 0 0 / .35))}
+.crew .founder{right:44%}
+.crew .robot{right:0;animation:hover 4s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-4px)}}
+.crew .bubble{position:absolute;left:12px;top:14px;z-index:1;display:grid;gap:2px;max-width:min(46%,190px);padding:10px 12px;border-radius:16px 16px 16px 4px;text-align:left;
+ background:var(--bg2);color:var(--ink);border:1px solid var(--edge);box-shadow:0 6px 18px rgb(0 0 0 / .18)}
+.crew .bubble::after{content:"";position:absolute;right:-7px;top:22px;border:7px solid transparent;border-left-color:var(--bg2);border-right:0}
+.crew .bubble .k{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.crew .bubble b{font-size:1.05rem;line-height:1.2;overflow-wrap:anywhere}
+.crew .bubble small{font-size:.8rem;color:var(--ink2);line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:359px){.crew{height:160px}.crew .duoArt{width:56%}.crew .duoArt img{height:220px}.crew .bubble{max-width:52%;padding:9px 10px}.crew .bubble b{font-size:.98rem}}
+.cereArt{display:flex;align-items:flex-end;justify-content:center;gap:0;height:150px;overflow:hidden;margin:4px 0 6px;position:relative}
+.cereArt img{height:210px;width:auto;align-self:flex-start}
+.cereArt .badge{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:2.4rem;filter:drop-shadow(0 4px 8px rgb(0 0 0 / .3))}
 .funding .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .funding .kick{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
 .funding strong{font-size:1.15rem;letter-spacing:-.01em}

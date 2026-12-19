@@ -1,7 +1,8 @@
 // Pitchword – Startseite: Funding-Leiste, Daily Standup, Review Queue und alle 20 Spiele im Raster
 import { S, today, weekKey } from '../core/store.js'
 import { stage, stages, stageIndex, stageAt, progress, money } from '../core/valuation.js'
-import { haptic } from '../core/feedback.js'
+import { haptic, speak } from '../core/feedback.js'
+import { loadDeck } from '../content/categories.js'
 import { groups, games, gameById } from '../games/registry.js'
 import { E, toast, sheet } from './dom.js'
 import { play } from '../app.js'
@@ -35,6 +36,10 @@ export function home (main) {
   const due = dueNow(), tomorrow = dueTomorrowCount(), wotw = gameOfWeek()
   const kpi = s.days[today()]?.ok || 0
   main.innerHTML = `
+  <section class="glass crew" aria-label="Begriff des Tages">
+   <button class="bubble" data-act="wotd" aria-live="polite"><span class="k">Begriff des Tages</span><b lang="en" id="wotdEn">…</b><small id="wotdDe"></small></button>
+   <div class="duoArt" aria-hidden="true"><img class="founder" src="src/img/pw-founder.webp" alt="" width="285" height="640" decoding="async"><img class="robot" src="src/img/pw-robot.webp" alt="" width="288" height="640" decoding="async"></div>
+  </section>
   <section class="glass funding" aria-label="Funding-Fortschritt">
    <div class="row"><span class="kick">Stufe ${i + 1} von ${stages.length}</span><small class="num">Daily KPI ${Math.min(kpi, s.prefs.goal)}/${s.prefs.goal}</small></div>
    <div class="row"><strong>${E(st.name)}${next ? ` <span class="muted">→ ${E(next.name)}</span>` : ''}</strong><small class="num">${next ? Math.round(p * 100) + ' %' : 'Ziel erreicht'}</small></div>
@@ -55,9 +60,18 @@ export function home (main) {
    <h2>${E(gr.name)} <small>${E(gr.sub)}</small></h2>
    <div class="grid">${games.filter(g => g.group === gr.id).map(g => tile(g, g === wotw)).join('')}</div>
   </section>`).join('')}`
+  // Begriff des Tages: täglich wechselnd, für alle gleich (nach Tagesnummer über alle Karten)
+  loadDeck().then(deck => {
+    const list = [...deck].sort((a, b) => a.id.localeCompare(b.id)), c = list[Math.floor(Date.parse(today()) / 864e5) % list.length]
+    const en = main.querySelector('#wotdEn'), de = main.querySelector('#wotdDe')
+    if (!en || !c) return
+    en.textContent = c.en; de.textContent = c.de
+    main.querySelector('.bubble').setAttribute('aria-label', `Begriff des Tages: ${c.en}, ${c.de}. Antippen zum Anhören`)
+  }).catch(() => { const b = main.querySelector('.crew'); if (b) b.hidden = true })
   main.onclick = e => {
     const t = e.target.closest('[data-game],[data-act]'); if (!t) return
     haptic('tap')
+    if (t.dataset.act === 'wotd') { const en = main.querySelector('#wotdEn').textContent; if (en && en !== '…') speak(en); return }
     if (t.dataset.act === 'standup') return play('pitch-duel', { mode: 'standup' })
     if (t.dataset.act === 'review') return play('pitch-duel', { mode: 'review' })
     if (t.dataset.act === 'srsInfo') return sheet({ title: 'So funktioniert die Wiederholung', html: `<p>Jede Karte hat eine Stufe von 0 bis 5. Richtig beantwortet steigt sie, und die Karte kommt erst nach <b>1, 3, 7, 14 und 30 Tagen</b> wieder. Falsch beantwortet fällt sie auf 0 und kommt morgen wieder.</p><p>Fällige Karten erscheinen in jedem Spiel zuerst. In der Review Queue übst du nur sie.</p>`, buttons: [{ label: 'Verstanden', primary: true }] })
